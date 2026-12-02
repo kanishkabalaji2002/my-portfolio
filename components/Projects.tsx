@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Inter } from "next/font/google";
 import Link from "next/link";
 import { useMemo } from "react";
 import type { CSSProperties } from "react";
@@ -64,9 +65,8 @@ const SPOTLIGHT_MEDIA_INSET = 12;
 /** Matte aligned to telefonica-project-lockup.png center field (electric blue, not the lighter frame) */
 const TELEFONICA_LOCKUP_BG = "#0066FF";
 
-/** SafeYelli spotlight — local files (same as case study hero); avoids blocked/offline Blob CDN. */
-const SAFEYELLI_SPOTLIGHT_MP4 = "/safeyelli2.mp4";
-const SAFEYELLI_SPOTLIGHT_MOV = "/safeyelli2.mov";
+/** Work SafeYelli card only; case study still uses `/safeyelli2.mp4`. */
+const SAFEYELLI_WORK_CARD_MP4 = "/safeyelli-work-card-recording.mp4";
 
 function spotlightMediaOuterShell(bg = "#fafafa", extra?: CSSProperties): CSSProperties {
   return {
@@ -81,6 +81,10 @@ function spotlightMediaOuterShell(bg = "#fafafa", extra?: CSSProperties): CSSPro
     overflow: "hidden",
     ...extra,
   };
+}
+
+function isYouTubeEmbedSrc(src: string): boolean {
+  return src.includes("youtube.com/embed/");
 }
 
 function spotlightMediaInsetFrame(innerBg: string, extra?: CSSProperties): CSSProperties {
@@ -99,6 +103,26 @@ function spotlightMediaInsetFrame(innerBg: string, extra?: CSSProperties): CSSPr
   };
 }
 
+/** Spotlight case-study cards — Inter on copy via `article` className */
+const spotlightCopyFont = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const otherProjectsFont = Inter({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+});
+
+/** CDN previews that don’t depend on Vercel Blob (often 403 locally). */
+const NAMMA_METRO_CARD_VIDEO =
+  "https://res.cloudinary.com/dxhmwsshp/video/upload/q_auto/f_auto/v1777858591/grok-video-50cd8fed-84da-49ba-bf3b-a26b7327a753_kl245g.mp4";
+
+/** Mini golf — YouTube embed (loop requires playlist=id for single videos). */
+const MINI_GOLF_YOUTUBE_EMBED =
+  "https://www.youtube.com/embed/Q-DxdNfsdSo?autoplay=1&mute=1&loop=1&playlist=Q-DxdNfsdSo&playsinline=1&controls=0&modestbranding=1&rel=0";
+const MINI_GOLF_YOUTUBE_WATCH = "https://www.youtube.com/watch?v=Q-DxdNfsdSo";
+
 const projects: Project[] = [
   {
     id: 1,
@@ -109,8 +133,7 @@ const projects: Project[] = [
     leftTextDark: true,
     rightBg: "#ffffff",
     image: "/safeyelli3.png",
-    video: SAFEYELLI_SPOTLIGHT_MP4,
-    videoFallback: SAFEYELLI_SPOTLIGHT_MOV,
+    video: SAFEYELLI_WORK_CARD_MP4,
     link: "/safeyelli",
     role: "Product Designer & Service Designer",
     stats: [{ value: "~15K", label: "Active Users" }],
@@ -143,6 +166,19 @@ const projects: Project[] = [
     tags: ["Chrome Extension", "Gemini AI", "Competitive UX", "Chrome Web Store"],
   },
   {
+    id: 10,
+    shortTitle: "Fortune",
+    description:
+      "Designed a productivity app for students experiencing ADHD – helping them build sustainable habits through intelligent scheduling and emotionally aware notifications.",
+    leftBg: "#ffffff",
+    leftTextDark: true,
+    rightBg: "#F8F6F1",
+    link: "/fortune",
+    role: "UX Researcher & Product Designer",
+    stats: [{ value: "4", label: "designers · UW MHCI+D" }],
+    tags: ["UX Research", "Product Design", "iOS", "Generative + Evaluative"],
+  },
+  {
     id: 5,
     shortTitle: "Adding Google Pay to payment methods",
     description:
@@ -163,7 +199,7 @@ const projects: Project[] = [
     leftBg: "#ffffff",
     leftTextDark: true,
     rightBg: "#0f172a",
-    video: publicBlobVideo("grok-video-50cd8fed-84da-49ba-bf3b-a26b7327a753_l9mtys.mp4"),
+    video: NAMMA_METRO_CARD_VIDEO,
     link: "/namma-metro-case-study_21.html",
     role: "UX Researcher",
     stats: [{ value: "6+ lakh", label: "daily riders (context)" }],
@@ -213,9 +249,9 @@ const otherProjects: OtherProjectCard[] = [
     id: "mini-golf",
     title: "Mini golf course",
     tag: "Experience · Mixed media",
-    href: publicBlobVideo("ocean_explorers-2-2_v3fnis.mp4"),
+    href: MINI_GOLF_YOUTUBE_WATCH,
     newTab: true,
-    video: publicBlobVideo("ocean_explorers-2-2_v3fnis.mp4"),
+    video: MINI_GOLF_YOUTUBE_EMBED,
   },
 ];
 
@@ -245,6 +281,7 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
             const isNammaMetro = project.id === 7;
             const isSafeYelliResearch = project.id === 8;
             const isScout = project.id === 9;
+            const isFortune = project.id === 10;
             const spotlightVideoSrc = project.video;
             const isSpotlightCard =
               isNotelify ||
@@ -253,7 +290,8 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
               isSignalUX ||
               isNammaMetro ||
               isSafeYelliResearch ||
-              isScout;
+              isScout ||
+              isFortune;
             const textPrimary   = dark ? "text-gray-950"     : "text-white";
             const textSecondary = dark ? "text-gray-800"     : "text-white/70";
             const textMuted     = dark ? "text-gray-600"     : "text-white/40";
@@ -268,9 +306,12 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                     display: "grid" as const,
                     gridTemplateColumns: "minmax(0, 35%) minmax(0, 65%)",
                     flex: 1,
+                    width: "100%",
+                    minHeight: "100%",
                     overflow: "hidden",
                     borderRadius: 24,
                     alignItems: "stretch" as const,
+                    alignSelf: "stretch" as const,
                     minWidth: 0,
                   }
                 : {
@@ -282,7 +323,7 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                   };
             const cardContent = (
               <article
-                className={`project-card-shell transition-all duration-300 ease-in-out ${project.comingSoon ? "" : "hover:scale-[1.01] hover:shadow-[0_12px_48px_rgba(0,0,0,0.14)]"}`}
+                className={`project-card-shell transition-all duration-300 ease-in-out ${project.comingSoon ? "" : "hover:scale-[1.01] hover:shadow-[0_12px_48px_rgba(0,0,0,0.14)]"}${isSpotlightCard ? ` ${spotlightCopyFont.className}` : ""}`}
                 style={{
                   display: "flex",
                   flexDirection: "row",
@@ -307,7 +348,7 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                     zIndex: 10,
                     background: "#1a1a2e",
                     color: "#fff",
-                    fontFamily: "'General Sans', sans-serif",
+                    fontFamily: "'Inter', sans-serif",
                     fontSize: "0.75rem",
                     fontWeight: 600,
                     letterSpacing: "0.1em",
@@ -323,7 +364,7 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                 <div style={spotlightInnerStyle} className={isSpotlightCard ? "spotlight-card-inner" : undefined}>
                 {/* Left column */}
                 <div
-                  className={`project-card-copy-col flex flex-col gap-2 p-4 sm:p-6`}
+                  className={`project-card-copy-col flex flex-col gap-2 p-4 sm:p-6${isSpotlightCard ? " h-full min-h-0" : ""}`}
                   style={{
                     ...(isSpotlightCard
                       ? {
@@ -339,7 +380,7 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                   {isSpotlightCard ? (
                     <div className="flex flex-col gap-1.5">
                       <div className="flex items-center gap-2">
-                        <span className="tracking-widest uppercase" style={{ fontSize: "0.69rem", fontWeight: 600, color: "rgba(17,24,39,0.5)", fontFamily: "'General Sans', sans-serif" }}>
+                        <span className="tracking-widest uppercase" style={{ fontSize: "0.69rem", fontWeight: 600, color: "rgba(17,24,39,0.5)" }}>
                           {isScout
                             ? "Chrome extension · Live on Chrome Web Store"
                             : isTelefonica
@@ -350,14 +391,16 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                                   ? "UX Research program"
                                   : isSignalUX
                                     ? "Work in progress"
-                                    : isNotelify
-                                      ? "UX Research & Product Design"
-                                      : "Product Design & Service Design"}
+                                    : isFortune
+                                      ? "UX Research & Product Design · iOS"
+                                      : isNotelify
+                                        ? "UX Research & Product Design"
+                                        : "Product Design & Service Design"}
                         </span>
                       </div>
                     </div>
                   ) : project.role ? (
-                    <span className={`self-start font-semibold px-3 py-1 rounded-full border ${borderColor} ${textSecondary}`} style={{ fontSize: "1rem", fontFamily: "'General Sans', sans-serif" }}>
+                    <span className={`self-start font-semibold px-3 py-1 rounded-full border ${borderColor} ${textSecondary}`} style={{ fontSize: "1rem", fontFamily: "'Inter', sans-serif" }}>
                       {project.role}
                     </span>
                   ) : null}
@@ -367,7 +410,6 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                     <div style={{ marginBottom: "1.25rem" }}>
                       <div
                         style={{
-                          fontFamily: "'General Sans', sans-serif",
                           fontWeight: 600,
                           fontSize: "clamp(1.6rem, 2.85vw, 2.2rem)",
                           color: "#111827",
@@ -382,7 +424,6 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                       {isSafeYelliCard ? (
                         <p
                           className="mb-4 text-base font-normal leading-relaxed text-gray-600"
-                          style={{ fontFamily: "'General Sans', sans-serif" }}
                         >
                           Led end-to-end design for map-first safety reporting; live scale includes{" "}
                           <span className="font-semibold text-gray-900">25K+ safety reports</span>
@@ -391,7 +432,6 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                       ) : isScout ? (
                         <p
                           className="mb-4 text-base font-normal leading-relaxed text-gray-600"
-                          style={{ fontFamily: "'General Sans', sans-serif" }}
                         >
                           Owned design and build end to end: interaction model, in-tab analysis flow,
                           and shipping to the{" "}
@@ -401,7 +441,6 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                       ) : (
                         <p
                           className="mb-4 text-base font-normal leading-relaxed text-gray-600"
-                          style={{ fontFamily: "'General Sans', sans-serif" }}
                         >
                           {project.description}
                         </p>
@@ -415,8 +454,8 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                       >
                         {project.stats?.map((stat) => (
                           <div key={stat.label} className="min-w-0">
-                            <p className={`font-semibold leading-none ${textPrimary}`} style={{ fontFamily: "'General Sans', sans-serif", fontSize: "1.8rem" }}>{stat.value}</p>
-                            <p className={`mt-0.5 ${textSecondary}`} style={{ fontFamily: "'General Sans', sans-serif", fontSize: "0.85rem", fontWeight: 400, lineHeight: 1.45 }}>{stat.label}</p>
+                            <p className={`font-semibold leading-none ${textPrimary}`} style={{ fontSize: "1.8rem" }}>{stat.value}</p>
+                            <p className={`mt-0.5 ${textSecondary}`} style={{ fontSize: "0.85rem", fontWeight: 400, lineHeight: 1.45 }}>{stat.label}</p>
                           </div>
                         ))}
                       </div>
@@ -424,7 +463,7 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                   ) : (
                     <h3
                       className={`leading-tight ${textPrimary}`}
-                      style={{ fontSize: "2.8rem", fontFamily: "'General Sans', sans-serif", fontWeight: 600 }}
+                      style={{ fontSize: "2.8rem", fontFamily: "'Inter', sans-serif", fontWeight: 600 }}
                     >
                       {project.shortTitle}
                     </h3>
@@ -432,7 +471,7 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
 
                   {/* FROM THE CASE STUDY label */}
                   {!isSpotlightCard && (
-                    <p className={`font-semibold tracking-[0.18em] uppercase ${textMuted}`} style={{ fontSize: "0.85rem", fontFamily: "'General Sans', sans-serif" }}>
+                    <p className={`font-semibold tracking-[0.18em] uppercase ${textMuted}`} style={{ fontSize: "0.85rem", fontFamily: "'Inter', sans-serif" }}>
                       From the case study
                     </p>
                   )}
@@ -449,8 +488,8 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                     <div className={`flex divide-x ${divideColor} mt-1`}>
                       {project.stats.map((stat) => (
                         <div key={stat.label} className="flex-1 pr-4 first:pl-0 pl-4">
-                          <p className={`font-semibold leading-none ${textPrimary}`} style={{ fontFamily: "'General Sans', sans-serif", fontSize: "1.8rem" }}>{stat.value}</p>
-                          <p className={`mt-0.5 ${textSecondary}`} style={{ fontFamily: "'General Sans', sans-serif", fontSize: "1rem" }}>{stat.label}</p>
+                          <p className={`font-semibold leading-none ${textPrimary}`} style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.8rem" }}>{stat.value}</p>
+                          <p className={`mt-0.5 ${textSecondary}`} style={{ fontFamily: "'Inter', sans-serif", fontSize: "1rem" }}>{stat.label}</p>
                         </div>
                       ))}
                     </div>
@@ -458,7 +497,7 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
 
                   {/* Duration & team */}
                   {(project.duration || project.team) && (
-                    <div className={`flex gap-4 text-[10px] ${textMuted}`} style={{ fontFamily: "'General Sans', sans-serif" }}>
+                    <div className={`flex gap-4 text-[10px] ${textMuted}`} style={{ fontFamily: "'Inter', sans-serif" }}>
                       {project.duration && <span>⏱ {project.duration}</span>}
                       {project.team     && <span>👥 {project.team}</span>}
                     </div>
@@ -466,11 +505,15 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
 
                   {/* Skill tags */}
                   {project.tags && (
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className={`flex flex-wrap gap-1.5${isSpotlightCard ? " mt-auto pt-2" : ""}`}>
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className={`font-semibold px-2.5 py-1 rounded-full border ${borderColor} ${textSecondary}`} style={{ fontSize: "1rem", fontFamily: "'General Sans', sans-serif" }}
+                          className={`font-semibold px-2.5 py-1 rounded-full border ${borderColor} ${textSecondary}`}
+                          style={{
+                            fontSize: "1rem",
+                            ...(isSpotlightCard ? {} : { fontFamily: "'Inter', sans-serif" }),
+                          }}
                         >
                           {tag}
                         </span>
@@ -485,7 +528,7 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                         className={`self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold tracking-wide transition-colors ${ctaClass}`}
                         style={{
                           fontSize: "1.1rem",
-                          fontFamily: "'General Sans', sans-serif",
+                          fontFamily: "'Inter', sans-serif",
                         }}
                       >
                         Explore →
@@ -516,7 +559,6 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                     }}>
                       <div style={{ fontSize: 48, lineHeight: 1 }}>✦</div>
                       <p style={{
-                        fontFamily: "'General Sans', sans-serif",
                         fontWeight: 600,
                         fontSize: "1.6rem",
                         color: "#f5f5f7",
@@ -526,7 +568,6 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                         Notelify
                       </p>
                       <p style={{
-                        fontFamily: "'General Sans', sans-serif",
                         fontWeight: 400,
                         fontSize: "0.8rem",
                         color: "rgba(255,255,255,0.35)",
@@ -544,7 +585,8 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                   isSignalUX ||
                   isNammaMetro ||
                   isSafeYelliResearch ||
-                  isScout ? (
+                  isScout ||
+                  isFortune ? (
                   <div
                     className="project-card-media-col"
                     style={{
@@ -609,6 +651,28 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                           >
                             <source src={project.video} type="video/mp4" />
                           </video>
+                        </div>
+                      </div>
+                    ) : isFortune ? (
+                      <div style={spotlightMediaOuterShell("#f0f2f5")}>
+                        <div
+                          style={{
+                            ...spotlightMediaInsetFrame("#f0f2f5"),
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          }}
+                        >
+                          <Image
+                            src="/fortune-card.png"
+                            alt="Fortune app – hand holding iPhone showing AI voice interface"
+                            fill
+                            sizes="(max-width: 900px) 90vw, 55vw"
+                            style={{
+                              objectFit: "cover",
+                              objectPosition: "center center",
+                            }}
+                          />
                         </div>
                       </div>
                     ) : isTelefonica ? (
@@ -867,7 +931,9 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                               ? "Open SafeYelli Research case study"
                               : isScout
                                 ? "Open Scout case study"
-                                : undefined
+                                : isFortune
+                                  ? "Open Fortune case study"
+                                  : undefined
                 }
               >
                 {cardContent}
@@ -877,7 +943,10 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
             return cardElement;
           })}
           <div style={{ maxWidth: 1200, margin: "0 auto", width: "100%" }}>
-            <section aria-label="Other projects" className="mt-8 md:mt-10">
+            <section
+              aria-label="Other projects"
+              className={`mt-8 md:mt-10 ${otherProjectsFont.className}`}
+            >
               <p
                 className="mb-4 md:mb-5 tracking-[0.14em] uppercase text-gray-500"
                 style={{ fontSize: "0.74rem", fontWeight: 600 }}
@@ -895,10 +964,10 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                     aria-label={`Open ${other.title} project`}
                   >
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b1020]">
-                      {other.id === "crave" && other.video ? (
+                      {other.video && isYouTubeEmbedSrc(other.video) ? (
                         <iframe
                           src={other.video}
-                          title="Crave pitch video preview"
+                          title={`${other.title} preview`}
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                           loading="lazy"
                           className="absolute inset-0 h-full w-full border-0"
@@ -919,10 +988,10 @@ export default function Projects({ workLens = "product", onWorkLensChange }: Pro
                       ) : null}
                     </div>
                     <div className="p-4">
-                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gray-500" style={{ fontFamily: "'General Sans', sans-serif" }}>{other.tag}</p>
+                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gray-500">{other.tag}</p>
                       <h4
-                        className="mt-2 text-xl font-semibold text-gray-900"
-                        style={{ fontFamily: "'General Sans', sans-serif", letterSpacing: "-0.01em" }}
+                        className="mt-2 text-xl font-semibold tracking-tight text-gray-900"
+                        style={{ letterSpacing: "-0.01em" }}
                       >
                         {other.title}
                       </h4>

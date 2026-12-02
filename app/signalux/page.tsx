@@ -92,7 +92,7 @@ export default function SignaluxPage() {
       <Navbar />
       <div
         className="fixed inset-x-0 top-14 bottom-0 z-40 flex flex-col bg-[#fafafa] md:flex-row"
-        style={{ fontFamily: "'General Sans', system-ui, sans-serif" }}
+        style={{ fontFamily: "'Inter', system-ui, sans-serif" }}
       >
       <aside className="flex max-h-[38vh] w-full shrink-0 flex-col bg-white md:max-h-none md:h-full md:w-[260px] md:shrink-0">
         <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 justify-start px-3 py-3 md:px-5 md:pt-6 md:pb-2">

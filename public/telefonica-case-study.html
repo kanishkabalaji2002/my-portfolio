@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Google Pay as a payment method · Telefónica | Kanishka Balaji</title>
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -20,7 +22,7 @@
   --surface-soft:#f5f5f5;
   --white:#fff;
   --sidebar-w:260px;
-  --font:'General Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
   --nav-scroll-gap:20px;
 }
 html{
@@ -348,7 +350,7 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
     <div class="intro-hero-wrap">
       <video
         class="intro-hero-video"
-        src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/addpayment_r0dhz6.mov"
+        src="/herotele.mov"
         autoplay
         muted
         loop
@@ -356,7 +358,7 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
         preload="auto"
         aria-label="Telefónica · Google Pay case study overview"
       >
-        <p>Your browser does not support embedded video. <a href="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/addpayment_r0dhz6.mov" target="_blank" rel="noopener noreferrer">Download the clip</a>.</p>
+        <p>Your browser does not support embedded video. <a href="/herotele.mov">Download the clip</a>.</p>
       </video>
     </div>
     <p class="intro-eyebrow">Case study</p>
@@ -533,10 +535,10 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
         disablePictureInPicture
         controlsList="nodownload noplaybackrate"
         data-src-hifi="/addpaymentad.mov"
-        data-src-lofi="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/herotele_cwwcpy.mov"
+        data-src-lofi="/addpayment.mov"
         aria-label="Desktop walkthrough: add payment method (hi-fi recording)"
       >
-        <p>Your browser does not support embedded video. <a href="/addpaymentad.mov">Download hi-fi</a> · <a href="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/herotele_cwwcpy.mov" target="_blank" rel="noopener noreferrer">Download low-fi</a></p>
+        <p>Your browser does not support embedded video. <a href="/addpaymentad.mov">Download hi-fi</a> · <a href="/addpayment.mov">Download low-fi</a></p>
       </video>
     </div>
     <div class="wire-video-toolbar">
@@ -651,7 +653,7 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
   var toggle = document.getElementById('wire-fidelity-toggle');
   if (!v || !toggle) return;
   var hifi = v.getAttribute('data-src-hifi') || '/addpaymentad.mov';
-  var lofi = v.getAttribute('data-src-lofi') || 'https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/herotele_cwwcpy.mov';
+  var lofi = v.getAttribute('data-src-lofi') || '/addpayment.mov';
   toggle.querySelectorAll('.wire-toggle-btn').forEach(function(btn){
     btn.addEventListener('click', function(){
       var fid = btn.getAttribute('data-fidelity');

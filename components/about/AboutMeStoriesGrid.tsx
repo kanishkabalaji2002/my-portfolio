@@ -27,6 +27,9 @@ function EntryBody({ entry }: { entry: MeBookEntry }) {
                 : "video/mp4"
             }
           />
+          {entry.srcFallback ? (
+            <source src={entry.srcFallback} type="video/quicktime" />
+          ) : null}
         </video>
         <TextOnImage>
           <h3 className="text-[17px] font-semibold leading-snug text-white">{entry.title}</h3>

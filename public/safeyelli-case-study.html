@@ -4,10 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SafeYelli: UX Case Study</title>
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --font-sans: 'General Sans', sans-serif;
+    --font-sans: 'Inter', sans-serif;
     --yellow: #F5C518;
     --yellow-light: #FFF8D6;
     --yellow-dark: #D4A800;
@@ -451,56 +453,75 @@
     font-weight: 600;
   }
 
-  #glance .display {
-    font-size: clamp(28px, 3.6vw, 44px);
+  /* Executive summary (inside Introduction) */
+  #hero .hero-glance {
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  #hero .hero-glance .chapter-label {
+    margin-bottom: 14px;
+  }
+
+  #hero .hero-glance-title {
     margin-bottom: 16px;
   }
 
-  #glance .glance-kw,
+  #hero .hero-glance-story {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--mid);
+    margin-bottom: 0;
+    max-width: none;
+  }
+
+  #hero .hero-glance .glance-kw,
   #framing .glance-kw {
     color: var(--black);
     font-weight: 600;
   }
 
-  #glance .body-text {
-    font-size: 18px;
-    line-height: 1.78;
+  #hero .hero-glance .glance-stats-block {
+    margin-top: 32px;
   }
 
-  #glance .glance-block {
-    margin-bottom: 28px;
-  }
-
-  #glance .glance-heading {
+  #hero .hero-glance .glance-stat-title {
     font-family: var(--font-sans);
     font-size: 18px;
     font-weight: 600;
     color: var(--black);
-    margin: 0 0 12px;
+    margin-top: 8px;
+    line-height: 1.35;
     letter-spacing: -0.01em;
-    line-height: 1.3;
   }
 
-  #glance .glance-block .body-text {
-    margin-bottom: 0;
-    margin-top: 0;
+  #hero .hero-glance .glance-stat-desc {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--mid);
+    margin-top: 4px;
+    line-height: 1.78;
   }
 
-  /* Problem & context + What's broken: same headline / body scale as Glance */
+  /* Story sections: shared headline / body scale */
+  #hero .hero-glance .display,
   #problem .display,
   #tension .display,
   #insights .display,
-  #direction .display,
+  #ia .display,
   #solution .display,
   #outcome .display {
     font-size: clamp(28px, 3.6vw, 44px);
     margin-bottom: 16px;
   }
 
+  #hero .hero-glance .body-text,
   #problem .body-text,
   #tension .body-text,
   #insights .body-text,
-  #direction .body-text,
+  #ia .body-text,
   #solution .body-text,
   #outcome .body-text {
     font-size: 18px;
@@ -603,6 +624,26 @@
       grid-template-columns: 1fr;
       gap: 28px;
     }
+  }
+
+  .framing-compare,
+  .tension-compare {
+    margin-top: clamp(20px, 2.5vw, 32px);
+    max-width: min(760px, 100%);
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .framing-compare img,
+  .tension-compare img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  #tension .body-text:last-of-type {
+    margin-bottom: 0;
   }
 
   .glance-stats-block {
@@ -1518,121 +1559,15 @@
   }
   .finding:hover { transform: translateY(-2px); }
 
-  /* Design direction cards (also .principle for scroll/hover hooks) */
-  .principle {
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  }
-  .principle:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(0,0,0,0.07);
-    border-color: rgba(245, 197, 24, 0.45);
-  }
-
-  #direction .direction-block {
-    margin-top: 8px;
-    margin-bottom: 8px;
-  }
-
-  #direction .direction-block-label {
-    font-family: var(--font-sans);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-
-  #direction .direction-principles-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    margin-top: 28px;
-  }
-
-  #direction .direction-principle-card {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 26px 28px;
-    border-radius: 14px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    align-items: stretch;
-  }
-
-  #direction .direction-principle-head {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-  }
-
-  #direction .direction-principle-index {
-    font-family: var(--font-sans);
-    font-size: clamp(26px, 2.8vw, 34px);
-    font-weight: 600;
-    color: var(--yellow);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    flex-shrink: 0;
-  }
-
-  #direction .direction-principle-head-text h3 {
-    font-family: var(--font-sans);
-    font-size: 17px;
-    font-weight: 600;
-    margin: 0 0 8px;
-    line-height: 1.28;
-    letter-spacing: -0.01em;
-    color: var(--black);
-  }
-
-  #direction .direction-principle-tagline {
-    font-family: var(--font-sans);
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--yellow-dark);
-    margin: 0;
-    line-height: 1.4;
-  }
-
-  #direction .direction-principle-body {
-    font-family: var(--font-sans);
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--mid);
-    line-height: 1.68;
-    margin: 0;
-  }
-
-  @media (max-width: 720px) {
-    #direction .direction-principles-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  #direction .direction-ia-heading {
-    font-family: var(--font-sans);
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-    color: var(--black);
-    margin: 6px 0 12px;
-  }
-
-  #direction .direction-ia-svg-wrap {
+  #ia .direction-ia-svg-wrap {
     max-width: 800px;
-    margin: 32px auto;
+    margin: 32px auto 0;
     padding: 0;
-    background: none;
-    border: none;
-    border-radius: 0;
     color: var(--black);
     box-sizing: border-box;
   }
 
-  #direction .direction-ia-svg-wrap svg {
+  #ia .direction-ia-svg-wrap svg {
     display: block;
     width: 100%;
     height: auto;
@@ -1677,7 +1612,7 @@
   }
 
   #outcome .outcome-hero-stats,
-  #glance .outcome-hero-stats {
+  #hero .hero-glance .outcome-hero-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 32px;
@@ -1687,14 +1622,14 @@
 
   @media (max-width: 720px) {
     #outcome .outcome-hero-stats,
-    #glance .outcome-hero-stats {
+    #hero .hero-glance .outcome-hero-stats {
       grid-template-columns: 1fr;
       gap: 28px;
     }
   }
 
   #outcome .outcome-hero-stat-num,
-  #glance .outcome-hero-stat-num {
+  #hero .hero-glance .outcome-hero-stat-num {
     font-family: var(--font-sans);
     font-weight: 600;
     font-size: clamp(36px, 3.8vw, 48px);
@@ -1704,7 +1639,7 @@
   }
 
   #outcome .outcome-metrics-heading,
-  #glance .outcome-metrics-heading {
+  #hero .hero-glance .outcome-metrics-heading {
     font-family: var(--font-sans);
     font-size: 18px;
     font-weight: 600;
@@ -1718,14 +1653,17 @@
     margin-bottom: 20px;
   }
 
-  #glance .glance-stats-block > .outcome-metrics-heading {
-    margin-bottom: 20px;
+  #hero .hero-glance .glance-stats-block > .outcome-metrics-heading {
+    margin-bottom: 10px;
   }
 
-  #glance .glance-stats-block .outcome-hero-stats {
+  #hero .hero-glance .glance-stats-block .outcome-hero-stats {
     margin-top: 0;
     margin-bottom: 0;
+    gap: 20px;
   }
+
+
 
 </style>
 </head>
@@ -1739,11 +1677,10 @@
   </a>
   <div class="sidebar-nav-links">
     <a href="#hero">Introduction</a>
-    <a href="#glance">Project at a Glance</a>
     <a href="#problem">Problem &amp; context</a>
     <a href="#tension">What's broken</a>
     <a href="#insights">Key insights</a>
-    <a href="#direction">Design direction</a>
+    <a href="#ia">Information architecture</a>
     <a href="#solution">Solution</a>
     <a href="#outcome">Outcome</a>
   </div>
@@ -1796,7 +1733,7 @@
               </div>
               <div>
                 <span class="hero-panel-label">Timeline</span>
-                <div class="hero-panel-value">2021 to ongoing</div>
+                <div class="hero-panel-value">2021 to 2023</div>
               </div>
               <div>
                 <span class="hero-panel-label">Team</span>
@@ -1810,52 +1747,32 @@
           </div>
           <div class="hero-aside-block">
             <span class="hero-panel-label">What I did</span>
-            <p class="hero-aside-body">From IA through build: map-first layout, explore and report patterns, responsive UI, and usability testing when safety felt urgent.</p>
-            <ul class="hero-aside-list">
-              <li>Shipped the responsive site in code</li>
-              <li>Research-led IA and map-first flows</li>
-              <li>Personas, journeys, and multi-round usability validation</li>
-            </ul>
-            <p class="hero-aside-body">I joined SafeYelli after the initial layout was established. My work focused on taking the existing structure forward, refining the map-first experience, improving reporting flows, and validating decisions with real users across multiple rounds of testing.</p>
+            <p class="hero-aside-body">I joined SafeYelli after the initial layout was established and carried it from IA through build, refining map-first exploration and reporting, shipping the responsive site in code, and validating flows through personas, journeys, and multi-round usability sessions when safety carried real urgency.</p>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── PROJECT AT A GLANCE ─── -->
-  <section id="glance">
-    <div class="section-inner fade-in">
-      <div class="chapter-label">Executive Summary</div>
-      <h2 class="display">Project at a <em>Glance</em></h2>
-      <p class="lead">SafeYelli is an information website that empowers women to navigate urban India safely through real-time incident reporting, interactive heat mapping, and community-verified safety intelligence.</p>
-
-      <div class="glance-block">
-        <div class="glance-heading">The Challenge:</div>
-        <div class="body-text">Choosing a route through <span class="glance-kw">unfamiliar or high-risk areas</span> meant guessing with incomplete information. There was no single place for <span class="glance-kw">comprehensive, real-time safety data</span> that matched how decisions are made on the ground. Existing tools didn&apos;t capture the lived reality of navigating urban streets, especially after dark.</div>
-      </div>
-      <div class="glance-block">
-        <div class="glance-heading">Our Response:</div>
-        <div class="body-text">We designed a <span class="glance-kw">citizen-centric platform</span> where the community can <span class="glance-kw">report, verify, and share</span> what happens where they live and work, so discrete incidents add up to <span class="glance-kw">collective intelligence</span> everyone can plan from.</div>
-      </div>
-
-      <div class="glance-stats-block">
-        <h3 class="outcome-metrics-heading">By the numbers</h3>
-        <div class="outcome-hero-stats">
-          <div>
-            <div class="outcome-hero-stat-num">~15K</div>
-            <div style="font-family:var(--font-sans);font-size:18px;font-weight:600;color:var(--black);margin-top:8px;line-height:1.35;letter-spacing:-0.01em;">Active Users</div>
-            <div style="font-family:var(--font-sans);font-size:18px;font-weight:400;color:var(--mid);margin-top:4px;line-height:1.78;">Approximate, based on available analytics at time of departure</div>
-          </div>
-          <div>
-            <div class="outcome-hero-stat-num">25K+</div>
-            <div style="font-family:var(--font-sans);font-size:18px;font-weight:600;color:var(--black);margin-top:8px;line-height:1.35;letter-spacing:-0.01em;">Safety Reports</div>
-            <div style="font-family:var(--font-sans);font-size:18px;font-weight:400;color:var(--mid);margin-top:4px;line-height:1.78;">Community contributions visible on the map</div>
-          </div>
-          <div>
-            <div class="outcome-hero-stat-num">10+</div>
-            <div style="font-family:var(--font-sans);font-size:18px;font-weight:600;color:var(--black);margin-top:8px;line-height:1.35;letter-spacing:-0.01em;">Usability Sessions</div>
-            <div style="font-family:var(--font-sans);font-size:18px;font-weight:400;color:var(--mid);margin-top:4px;line-height:1.78;">Informal testing rounds across the design process</div>
+          <div class="hero-glance fade-in">
+            <div class="chapter-label">Executive Summary</div>
+            <h2 class="display hero-glance-title">Project at a <em>Glance</em></h2>
+            <p class="body-text hero-glance-story">Choosing routes through <span class="glance-kw">unfamiliar or high-risk areas</span> meant guessing without <span class="glance-kw">comprehensive, real-time safety data</span> matched to how people decide on the ground, especially after dark. We built a <span class="glance-kw">citizen-centric platform</span> where the community can <span class="glance-kw">report, verify, and share</span> local signal, so discrete incidents become <span class="glance-kw">collective intelligence</span> everyone can plan from.</p>
+            <div class="glance-stats-block">
+              <h3 class="outcome-metrics-heading">By the numbers <span style="font-weight:400;color:var(--mid);">during 2023</span></h3>
+              <div class="outcome-hero-stats">
+                <div>
+                  <div class="outcome-hero-stat-num">~15K</div>
+                  <div class="glance-stat-title">Active Users</div>
+                  <div class="glance-stat-desc">Approximately 15k users during 2023</div>
+                </div>
+                <div>
+                  <div class="outcome-hero-stat-num">~10K</div>
+                  <div class="glance-stat-title">Safety Reports</div>
+                  <div class="glance-stat-desc">10k safety reports on the map during 2023</div>
+                </div>
+                <div>
+                  <div class="outcome-hero-stat-num">10+</div>
+                  <div class="glance-stat-title">Usability Sessions</div>
+                  <div class="glance-stat-desc">Informal testing rounds during 2023</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1869,7 +1786,7 @@
       <div class="chapter-label">Problem &amp; context</div>
       <h2 class="display">A map that doesn&apos;t answer the <em>real</em> question</h2>
       <p class="lead">Women moving through Indian cities plan around a layer that doesn&apos;t exist on Google: which streets feel safe <em>right now</em>, for <em>someone like them</em>, at <em>this hour</em>.</p>
-      <p class="body-text">Official crime data is sparse, delayed, and disconnected from what people ask before they leave the house or the office: &ldquo;Is this route worth it tonight?&rdquo; That gap shows up as changed plans, longer commutes, money spent on cabs, and endless check-ins with family: small decisions that add up to a hidden tax on mobility and peace of mind.</p>
+      <p class="body-text">Official crime data is sparse, delayed, and disconnected from what people actually ask before they leave the house. That gap shows up as changed plans, longer commutes, money spent on cabs, and a hidden tax on mobility and peace of mind.</p>
 
       <div class="glance-stats-block" style="margin-top:40px;">
         <div class="glance-grid no-stagger">
@@ -1901,10 +1818,19 @@
           <h2 class="bridge-headline">Maps answer minutes and meters, not whether a street feels okay tonight.</h2>
         </div>
         <div class="bridge-body">
-          <p>I kept hearing a question that speed and distance alone never answer: whether a route would feel acceptable for someone like them, at that hour. For me, the gap between sparse official data and that <span class="glance-kw">lived decision</span> was the real <span class="glance-kw">design problem</span>, not something a single feature could patch.</p>
-          <p>I set out to hold community-grounded reporting on a map people already know how to read, without turning pain into spectacle. I wasn&apos;t trying to replace judgment with charts; I wanted peer signal, time, and place clear enough that safer planning felt possible. What kept surfacing in my interviews and survey work became the backbone of information architecture and the <span class="glance-kw">map-first experience</span>, from first load through reporting back.</p>
+          <p>I kept hearing a question that speed and distance alone never answer: whether a route would feel acceptable for someone like them, at that hour. The gap between sparse official data and that <span class="glance-kw">lived decision</span> was the real <span class="glance-kw">design problem</span>. I wanted peer signal, time, and place clear enough that safer planning felt possible, on a map people already know how to read, without turning pain into spectacle. What surfaced in interviews and survey work became the backbone of the <span class="glance-kw">map-first experience</span>, from first load through reporting back.</p>
         </div>
       </div>
+      <figure class="framing-compare">
+        <img
+          src="/safeyelli-navigation-compare.png"
+          alt="Comparison: standard navigation answers how fast and how far with route efficiency only; SafeYelli answers whether a street is okay tonight using time, place, and community signal."
+          width="920"
+          height="520"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
     </div>
   </section>
 
@@ -1914,7 +1840,16 @@
       <h2 class="display">Navigation tools ignore <em>time</em> and <em>trust</em></h2>
       <p class="lead">The problem wasn&apos;t &ldquo;no safety app.&rdquo; It was that the products people already use for directions treat safety as out of scope.</p>
       <p class="body-text">A street can be fast and well lit on the map and still feel hostile after dark. Users weren&apos;t asking for more charts; they needed lived, time-aware, place-based intelligence that matched how fear actually shows up in a week, not how crime is filed on a form.</p>
-      <p class="body-text">Across interviews and a broad survey, the same pattern held: people constantly adapt routes, timing, and mode using informal knowledge and word of mouth. When that breaks down (new city, new job, late night), they improvise. <strong>Existing tools optimized for efficiency, not for the temporal, social reality of moving through public space as a woman.</strong></p>
+      <figure class="tension-compare">
+        <img
+          src="/safeyelli-time-compare.png"
+          alt="Same street at 4 PM with no community reports and route looks clear, versus 10 PM with six community reports and suggestion to consider an alternate route."
+          width="760"
+          height="420"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
     </div>
   </section>
 
@@ -1940,65 +1875,12 @@
     </div>
   </section>
 
-  <section id="direction">
+  <section id="ia">
     <div class="section-inner fade-in">
-      <div class="chapter-label">Design direction</div>
-      <h2 class="display">Principles I used to judge <em>every</em> iteration</h2>
-      <p class="lead">Temporal safety and peer trust were inputs; four checks gated layout, flow, and defaults before build.</p>
-
-      <div class="direction-block">
-        <p class="direction-block-label">Framework</p>
-        <p class="body-text" style="margin-bottom:0;">Each principle is a <strong>decision gate</strong>: orientation, time and place in filters, trust on the map, reporting that protects the sharer, not polish.</p>
-      </div>
-
-      <div class="direction-principles-grid">
-        <article class="principle direction-principle-card" aria-labelledby="dir-p1-title">
-          <div class="direction-principle-head">
-            <span class="direction-principle-index" aria-hidden="true">01</span>
-            <div class="direction-principle-head-text">
-              <h3 id="dir-p1-title">Map first, readable in seconds</h3>
-              <p class="direction-principle-tagline">Stress-first entry</p>
-            </div>
-          </div>
-          <p class="direction-principle-body">Under stress, the <strong>map</strong> carries the first read of the area: no hero walls or intros before context.</p>
-        </article>
-        <article class="principle direction-principle-card" aria-labelledby="dir-p2-title">
-          <div class="direction-principle-head">
-            <span class="direction-principle-index" aria-hidden="true">02</span>
-            <div class="direction-principle-head-text">
-              <h3 id="dir-p2-title">Time and place are inputs, not filters buried in settings</h3>
-              <p class="direction-principle-tagline">Match the research</p>
-            </div>
-          </div>
-          <p class="direction-principle-body">Same street, different hour, different risk. Filters lead with <strong>when and where</strong>, not a buried category list.</p>
-        </article>
-        <article class="principle direction-principle-card" aria-labelledby="dir-p3-title">
-          <div class="direction-principle-head">
-            <span class="direction-principle-index" aria-hidden="true">03</span>
-            <div class="direction-principle-head-text">
-              <h3 id="dir-p3-title">Trust you can interrogate</h3>
-              <p class="direction-principle-tagline">Plain language, visible provenance</p>
-            </div>
-          </div>
-          <p class="direction-principle-body">Say how corroboration works: recency, locality, uncertainty, so people can <strong>trust or challenge</strong> the map, not a black box.</p>
-        </article>
-        <article class="principle direction-principle-card" aria-labelledby="dir-p4-title">
-          <div class="direction-principle-head">
-            <span class="direction-principle-index" aria-hidden="true">04</span>
-            <div class="direction-principle-head-text">
-              <h3 id="dir-p4-title">Privacy and control as part of the emotional design</h3>
-              <p class="direction-principle-tagline">Reporting that feels safe</p>
-            </div>
-          </div>
-          <p class="direction-principle-body">Anonymity and precision control mattered for willingness to report; the flow had to feel <strong>emotionally safe</strong> before tech privacy could help.</p>
-        </article>
-      </div>
-
-      <div class="direction-block" style="margin-top:48px;">
-        <p class="direction-block-label">Information architecture</p>
-        <h3 class="direction-ia-heading">How the three loops connect</h3>
-        <p class="body-text" style="margin-bottom:0;">The IA was built around three distinct user modes named explore, report, and act, each with its own entry point and flow, but all feeding back into the same live map layer. This loop structure meant every report made the product more useful for the next person.</p>
-        <div class="direction-ia-svg-wrap">
+      <div class="chapter-label">Information architecture</div>
+      <h2 class="display">How the three loops connect</h2>
+      <p class="body-text" style="margin-bottom:0;">The IA was built around three distinct user modes named explore, report, and act, each with its own entry point and flow, but all feeding back into the same live map layer. This loop structure meant every report made the product more useful for the next person.</p>
+      <div class="direction-ia-svg-wrap">
           <svg width="100%" viewBox="0 0 680 580" role="img" style="display:block; margin: 0 auto;">
             <title>SafeYelli information architecture</title>
             <defs>
@@ -2082,9 +1964,9 @@
 
           </svg>
         </div>
-      </div>
     </div>
   </section>
+
 
   <section id="solution" class="alt">
     <div class="section-inner fade-in solution-wide">
@@ -2286,7 +2168,7 @@
       <div class="video-annotate-wrap" style="margin-top:20px;">
           <video
             id="reporting-video"
-            src="/safeyelli2.mp4"
+            src="/safeyelli-reporting-recording.mp4"
             autoplay
             muted
             loop
@@ -2297,7 +2179,6 @@
           <div class="video-annotate-layer" role="group" aria-label="Reporting walkthrough: hover or focus each pin for more detail">
             <div class="anno-tag anno-center" tabindex="0" role="button" aria-label="1. Anonymous reporting. Defaults that lower the social cost of speaking up." style="left: 50%; top: 20%;"><span class="anno-num" aria-hidden="true">1</span><div class="anno-text" aria-hidden="true"><span class="anno-title">Anonymous reporting</span><span class="anno-detail">Defaults that lower the social cost of speaking up.</span></div></div>
             <div class="anno-tag anno-center" tabindex="0" role="button" aria-label="2. Map pin. Place the incident with control over how precise the location is." style="left: 50%; top: 48%;"><span class="anno-num" aria-hidden="true">2</span><div class="anno-text" aria-hidden="true"><span class="anno-title">Map pin</span><span class="anno-detail">Place the incident with control over how precise the location is.</span></div></div>
-            <div class="anno-tag anno-center" tabindex="0" role="button" aria-label="3. Context fields. Type, time, and optional detail so reports stay structured." style="left: 50%; top: 78%;"><span class="anno-num" aria-hidden="true">3</span><div class="anno-text" aria-hidden="true"><span class="anno-title">Context fields</span><span class="anno-detail">Type, time, and optional detail so reports stay structured.</span></div></div>
           </div>
       </div>
 
@@ -2335,19 +2216,15 @@
         <div style="display:flex; flex-direction:column; gap:16px;">
           <div class="solution-media-frame">
             <video
+              src="/safeyelli-community-ground-recording.mp4"
               autoplay
               muted
               loop
               playsinline
               preload="auto"
               style="width:100%; height:auto; display:block; vertical-align:top;"
-              aria-label="Community mapping initiatives, SafeYelli"
-            >
-              <source
-                src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/Screen_Recording_2026-04-22_at_2.05.44_AM_oamdkl.mov"
-                type="video/quicktime"
-              />
-            </video>
+              aria-label="Community mapping initiatives: neighborhood workshops and grassroots mapping"
+            ></video>
           </div>
           <div style="background:var(--yellow-light); border-left:3px solid var(--yellow); border-radius:0 10px 10px 0; padding:16px 20px;">
             <span style="font-family:var(--font-sans); font-size:18px; font-weight:600; line-height:1.78; color:var(--dark);">Why it mattered: </span>
@@ -2372,17 +2249,17 @@
         <div>
           <div class="outcome-hero-stat-num">~15K</div>
           <div style="font-family:var(--font-sans);font-size:18px;font-weight:600;color:var(--black);margin-top:8px;line-height:1.35;letter-spacing:-0.01em;">Active Users</div>
-          <div style="font-family:var(--font-sans);font-size:18px;font-weight:400;color:var(--mid);margin-top:4px;line-height:1.78;">Approximate, based on available analytics at time of departure</div>
+          <div style="font-family:var(--font-sans);font-size:18px;font-weight:400;color:var(--mid);margin-top:4px;line-height:1.78;">Approximately 15k users during 2023</div>
         </div>
         <div>
-          <div class="outcome-hero-stat-num">25K+</div>
+          <div class="outcome-hero-stat-num">~10K</div>
           <div style="font-family:var(--font-sans);font-size:18px;font-weight:600;color:var(--black);margin-top:8px;line-height:1.35;letter-spacing:-0.01em;">Safety Reports</div>
-          <div style="font-family:var(--font-sans);font-size:18px;font-weight:400;color:var(--mid);margin-top:4px;line-height:1.78;">Community contributions visible on the map</div>
+          <div style="font-family:var(--font-sans);font-size:18px;font-weight:400;color:var(--mid);margin-top:4px;line-height:1.78;">10k safety reports on the map during 2023</div>
         </div>
         <div>
           <div class="outcome-hero-stat-num">10+</div>
           <div style="font-family:var(--font-sans);font-size:18px;font-weight:600;color:var(--black);margin-top:8px;line-height:1.35;letter-spacing:-0.01em;">Usability Sessions</div>
-          <div style="font-family:var(--font-sans);font-size:18px;font-weight:400;color:var(--mid);margin-top:4px;line-height:1.78;">Informal testing rounds across the design process</div>
+          <div style="font-family:var(--font-sans);font-size:18px;font-weight:400;color:var(--mid);margin-top:4px;line-height:1.78;">Informal testing rounds during 2023</div>
         </div>
       </div>
 
@@ -2500,8 +2377,8 @@
     animObserver.observe(el);
   });
 
-  // Fade left on step lists and principle lists
-  document.querySelectorAll('.step-item, .principle, .homepage-feature').forEach((el, i) => {
+  // Fade left on step lists and homepage features
+  document.querySelectorAll('.step-item, .homepage-feature').forEach((el, i) => {
     el.classList.add('fade-left');
     el.style.transitionDelay = `${i * 0.07}s`;
     animObserver.observe(el);

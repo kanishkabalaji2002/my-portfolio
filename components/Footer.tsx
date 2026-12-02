@@ -2,10 +2,17 @@
 
 import React from "react";
 import Image from "next/image";
+import { Inter } from "next/font/google";
 import { pickRandomJoke } from "@/lib/jokes";
+
+const footerFont = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
 export default function Footer() {
   return (
-    <footer className="bg-white py-12">
+    <footer className={`bg-white py-12 ${footerFont.className}`}>
       <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
         <p className="text-gray-500 text-sm">
           © 2026 Kanishka Balaji. Designed, coded, and built with care.
@@ -41,23 +48,23 @@ export default function Footer() {
 
 export function ContactSection() {
   return (
-    <section className="bg-white px-4 py-14 sm:px-6 sm:py-16 md:py-20">
+    <section className={`bg-white px-4 py-14 sm:px-6 sm:py-16 md:py-20 ${footerFont.className}`}>
       <div className="mx-auto max-w-[680px] px-0">
-        <h2 style={{ fontFamily: "'General Sans', sans-serif", fontSize: "clamp(22px, 5vw, 42px)", fontWeight: 600, color: "#111827", letterSpacing: "-0.03em", marginBottom: "clamp(24px, 6vw, 40px)" }}>Let&apos;s talk design. Or food. Preferably both.</h2>
+        <h2 style={{ fontSize: "clamp(22px, 5vw, 42px)", fontWeight: 600, color: "#111827", letterSpacing: "-0.03em", marginBottom: "clamp(24px, 6vw, 40px)" }}>Let&apos;s talk design. Or food. Preferably both.</h2>
         <div style={{ background: "#fff", borderRadius: "16px", padding: "clamp(20px, 5vw, 32px)" }}>
           <ChatAnimation />
         </div>
         <div style={{ marginTop: "32px" }}>
           <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-            <span style={{ fontFamily: "'General Sans', sans-serif", fontSize: "14px", color: "#9ca3af" }}>Mail</span>
-            <a href="mailto:kanishkabalaji2002@gmail.com" className="break-all text-right sm:text-left" style={{ fontFamily: "'General Sans', sans-serif", fontSize: "14px", color: "#111827", textDecoration: "none" }}>kanishkabalaji2002@gmail.com</a>
+            <span style={{ fontSize: "14px", color: "#9ca3af" }}>Mail</span>
+            <a href="mailto:kanishkabalaji2002@gmail.com" className="break-all text-right sm:text-left" style={{ fontSize: "14px", color: "#111827", textDecoration: "none" }}>kanishkabalaji2002@gmail.com</a>
           </div>
           <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-            <span style={{ fontFamily: "'General Sans', sans-serif", fontSize: "14px", color: "#9ca3af" }}>Socials</span>
+            <span style={{ fontSize: "14px", color: "#9ca3af" }}>Socials</span>
             <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-              <a href="https://linkedin.com/in/kanishkabalaji" target="_blank" rel="noopener" style={{ fontFamily: "'General Sans', sans-serif", fontSize: "14px", color: "#111827", fontWeight: 600, textDecoration: "underline" }}>LinkedIn</a>
+              <a href="https://linkedin.com/in/kanishkabalaji" target="_blank" rel="noopener" style={{ fontSize: "14px", color: "#111827", fontWeight: 600, textDecoration: "underline" }}>LinkedIn</a>
               <span style={{ color: "#9ca3af" }}>·</span>
-              <a href="https://medium.com/@kanishkabalaji2002" target="_blank" rel="noopener" style={{ fontFamily: "'General Sans', sans-serif", fontSize: "14px", color: "#111827", fontWeight: 600, textDecoration: "underline" }}>Medium</a>
+              <a href="https://medium.com/@kanishkabalaji2002" target="_blank" rel="noopener" style={{ fontSize: "14px", color: "#111827", fontWeight: 600, textDecoration: "underline" }}>Medium</a>
             </div>
           </div>
         </div>
@@ -127,7 +134,7 @@ function ChatAnimation() {
         <div style={{ display: "flex", alignItems: "flex-start", gap: "12px", marginBottom: "16px", animation: "fadeSlideUp 0.4s ease" }}>
           <Avatar />
           <div style={{ background: "#f3f4f6", borderRadius: "18px 18px 18px 4px", padding: "10px 16px" }}>
-            <p style={{ fontFamily: "'General Sans', sans-serif", fontSize: "14px", color: "#111827", margin: 0 }}>Want to work together? Just want to chat?</p>
+            <p style={{ fontSize: "14px", color: "#111827", margin: 0 }}>Want to work together? Just want to chat?</p>
           </div>
         </div>
       )}
@@ -150,7 +157,7 @@ function ChatAnimation() {
           <Avatar />
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <div style={{ background: "#f3f4f6", borderRadius: "18px 18px 18px 4px", padding: "10px 16px" }}>
-              <p style={{ fontFamily: "'General Sans', sans-serif", fontSize: "14px", color: "#111827", margin: 0 }}>
+              <p style={{ fontSize: "14px", color: "#111827", margin: 0 }}>
                 Email me at:{" "}
                 <a href="mailto:kanishkabalaji2002@gmail.com" style={{ color: "#111827", fontWeight: 600, textDecoration: "underline" }}>
                   kanishkabalaji2002@gmail.com
@@ -181,7 +188,7 @@ function ChatAnimation() {
         <div style={{ display: "flex", alignItems: "flex-start", gap: "12px", animation: "fadeSlideUp 0.4s ease" }}>
           <Avatar />
           <div style={{ background: "#f3f4f6", borderRadius: "18px 18px 18px 4px", padding: "10px 16px" }}>
-            <p style={{ fontFamily: "'General Sans', sans-serif", fontSize: "14px", color: "#111827", margin: 0 }}>{closingLine || "\u00a0"}</p>
+            <p style={{ fontSize: "14px", color: "#111827", margin: 0 }}>{closingLine || "\u00a0"}</p>
           </div>
         </div>
       )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Inter } from "next/font/google";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -8,6 +9,11 @@ import { ResumeDropdown } from "@/components/ResumeDropdown";
 import type { WorkLens } from "@/lib/portfolioLens";
 import { parseWorkLensParam } from "@/lib/portfolioLens";
 import { readScoutReturnLens } from "@/lib/scoutReturnLens";
+
+const navFont = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
 
 /** Match `public/play.html`: `/about` and `/about/` both count as About. */
 function normalizePath(pathname: string | null): string {
@@ -43,8 +49,7 @@ function NavbarChrome({ homeHref, workHref }: NavbarChromeProps) {
 
   return (
     <nav
-      className="fixed top-0 right-0 left-0 z-50 overflow-visible bg-white/95 backdrop-blur-sm"
-      style={{ fontFamily: "'General Sans', sans-serif" }}
+      className={`${navFont.className} fixed top-0 right-0 left-0 z-50 overflow-visible bg-white/95 backdrop-blur-sm`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 overflow-visible px-4 py-3 sm:px-6 sm:py-4 md:px-12">
         <Link

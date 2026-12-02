@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { EducationSchoolHoverLink } from "@/components/EducationSchoolHoverLink";
@@ -10,6 +11,11 @@ export const metadata: Metadata = {
   description:
     "Product designer — experience, education, and skills. Seattle, WA · MHCI+D @ UW.",
 };
+
+const resumeFont = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
 
 const WORK = [
   {
@@ -152,7 +158,7 @@ function renderInsightText(text: string) {
 
 export default function ResumePage() {
   return (
-    <div className="min-h-dvh bg-white font-sans text-gray-900 antialiased">
+    <div className={`min-h-dvh bg-white text-gray-900 antialiased ${resumeFont.className}`}>
       <Navbar />
 
       <main className="mx-auto max-w-2xl px-4 pt-24 pb-20 sm:px-6 md:px-8 md:pt-28">

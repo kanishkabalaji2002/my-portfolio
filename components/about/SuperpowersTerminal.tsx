@@ -1,13 +1,18 @@
 "use client";
 
-import { SuperpowersDotGrid } from "@/components/about/SuperpowersDotGrid";
-import { JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
-const jetbrainsMono = JetBrains_Mono({
+const terminalFont = Inter({
   subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
+});
+
+const aboutHeadingFont = Inter({
+  subsets: ["latin"],
+  weight: ["500"],
 });
 
 const FIRST_LINE = "> scanning kanishka.exe...";
@@ -97,12 +102,14 @@ type ScanTyping =
 export function SuperpowersTerminal() {
   const sectionRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLDivElement>(null);
   const hasStartedRef = useRef(false);
   const runIdRef = useRef(0);
 
   const [scanLines, setScanLines] = useState<string[]>([]);
   const [typingScan, setTypingScan] = useState<ScanTyping | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [terminalBodyHeight, setTerminalBodyHeight] = useState<number | null>(null);
 
   const scrollBottom = useCallback(() => {
     const el = scrollRef.current;
@@ -124,8 +131,22 @@ export function SuperpowersTerminal() {
     setTypingScan(null);
   }, [reducedMotion]);
 
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = measureRef.current;
+      if (!el) return;
+      // Include a small buffer so the last line/cursor never clips.
+      setTerminalBodyHeight(Math.ceil(el.scrollHeight + 8));
+    };
+
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+
   useEffect(() => {
     if (reducedMotion) return;
+    if (terminalBodyHeight === null) return;
 
     const section = sectionRef.current;
     if (!section) return;
@@ -181,7 +202,7 @@ export function SuperpowersTerminal() {
 
     io.observe(section);
     return () => io.disconnect();
-  }, [reducedMotion, scrollBottom]);
+  }, [reducedMotion, scrollBottom, terminalBodyHeight]);
 
   useLayoutEffect(() => {
     scrollBottom();
@@ -244,21 +265,25 @@ export function SuperpowersTerminal() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-white px-4 py-[100px] md:px-6"
+      className="relative mx-auto w-full max-w-[620px] pb-20 pt-16"
       aria-labelledby="superpowers-terminal-heading"
     >
-      <SuperpowersDotGrid sectionRef={sectionRef} />
-
-      <div className="relative z-10">
+      <div className="relative z-10 text-center">
+        <h2
+          className={`mb-4 leading-[1.08] tracking-[-0.03em] text-gray-900 ${aboutHeadingFont.className}`}
+          style={{ fontSize: "clamp(22px, 2.8vw, 36px)", fontWeight: 500 }}
+        >
+          honestly though.
+        </h2>
         <p
           id="superpowers-terminal-heading"
-          className="mb-8 text-center text-[11px] font-semibold uppercase tracking-[0.15em] text-gray-400"
+          className="mb-8 text-[11px] font-semibold uppercase tracking-[0.15em] text-gray-400"
         >
           SUPERPOWERS
         </p>
 
         <div
-          className={`relative z-10 mx-auto max-w-[680px] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-[0_8px_30px_rgba(0,0,0,0.06)] ${jetbrainsMono.className}`}
+          className={`relative z-10 mx-auto max-w-[560px] overflow-hidden rounded-xl border border-gray-200 bg-white text-left shadow-[0_8px_30px_rgba(0,0,0,0.06)] ${terminalFont.className}`}
         >
           <div className="flex shrink-0 items-center gap-2 border-b border-gray-200 bg-[#f4f4f5] px-4 py-2.5 font-sans">
             <span className="h-3 w-3 shrink-0 rounded-full bg-[#ff5f57]" aria-hidden />
@@ -273,7 +298,10 @@ export function SuperpowersTerminal() {
             <div
               ref={scrollRef}
               className="max-h-[min(70vh,480px)] overflow-y-auto overscroll-y-contain px-4 py-4 text-[12px] md:text-[14px]"
-              style={{ color: TEXT }}
+              style={{
+                color: TEXT,
+                height: terminalBodyHeight ? `${terminalBodyHeight}px` : undefined,
+              }}
               aria-live="polite"
               aria-relevant="additions"
             >
@@ -292,6 +320,20 @@ export function SuperpowersTerminal() {
               aria-hidden
             />
           </div>
+        </div>
+      </div>
+
+      <div
+        ref={measureRef}
+        className={`pointer-events-none invisible fixed -left-[9999px] top-0 w-[calc(100%-2rem)] max-w-[560px] px-4 py-4 text-[12px] md:text-[14px] ${terminalFont.className}`}
+        aria-hidden
+      >
+        <div className="flex flex-col gap-1">
+          {[FIRST_LINE, ...CHECK_LINES, FINAL_LINE].map((line, i) => (
+            <div key={`measure-${i}`} className="whitespace-pre-wrap break-words leading-relaxed">
+              {line}
+            </div>
+          ))}
         </div>
       </div>
     </section>

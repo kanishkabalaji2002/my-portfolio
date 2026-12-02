@@ -9,6 +9,8 @@ type SiteNavIframeShellProps = {
   iframeClassName?: string;
   /** Optional accessible name (in addition to title) */
   "aria-label"?: string;
+  /** iframe `allow` attribute (e.g. autoplay for embedded video) */
+  allow?: string;
 };
 
 /**
@@ -20,6 +22,7 @@ export function SiteNavIframeShell({
   shellClassName,
   iframeClassName,
   "aria-label": ariaLabel,
+  allow,
 }: SiteNavIframeShellProps) {
   return (
     <>
@@ -31,6 +34,7 @@ export function SiteNavIframeShell({
           title={title}
           src={src}
           aria-label={ariaLabel}
+          allow={allow}
           className={`block h-full w-full border-0 ${iframeClassName ?? ""}`}
         />
       </div>

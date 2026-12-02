@@ -34,7 +34,7 @@
     ROOT_ID +
     " { --pfd-accent: " +
     ACCENT +
-    "; font-family: 'General Sans', Arial, sans-serif; }\n" +
+    "; font-family: 'Inter', ui-sans-serif, sans-serif; }\n" +
     "#" +
     ROOT_ID +
     " .pfd-wrap { max-width: 380px; margin: 0 auto; }\n" +
@@ -158,7 +158,7 @@
     "  max-width: 1120px; margin: 0 auto; padding: 0 40px;\n" +
     "  display: grid; grid-template-columns: 1fr 1fr;\n" +
     "  gap: clamp(32px, 5vw, 56px); align-items: start;\n" +
-    "  font-family: 'General Sans', Arial, sans-serif;\n" +
+    "  font-family: 'Inter', ui-sans-serif, sans-serif;\n" +
     "}\n" +
     ".play-site-footer__left { min-width: 0; max-width: 680px; }\n" +
     ".play-site-footer__right { min-width: 0; }\n" +

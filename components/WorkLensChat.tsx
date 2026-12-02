@@ -1,12 +1,17 @@
 "use client";
 
+import { Inter } from "next/font/google";
 import { lensProjectCount, type WorkLens } from "@/lib/portfolioLens";
+
+const workLensFont = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
 
 const LENS_OPTIONS: { id: WorkLens; label: string }[] = [
   { id: "product", label: "Product" },
   { id: "research", label: "Research" },
   { id: "shipped", label: "Shipped" },
-  { id: "ai-builds", label: "AI builds" },
 ];
 
 type WorkLensChatProps = {
@@ -18,11 +23,10 @@ type WorkLensChatProps = {
 export default function WorkLensChat({ workLens, onWorkLensChange }: WorkLensChatProps) {
   return (
     <div
-      className="mb-3 flex w-full flex-wrap justify-start gap-2 md:mb-4"
+      className={`${workLensFont.className} mb-3 flex w-full flex-wrap justify-start gap-2 md:mb-4`}
       role="group"
       aria-label="Filter work by focus"
       style={{
-        fontFamily: "'General Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
         WebkitFontSmoothing: "antialiased",
       }}
     >

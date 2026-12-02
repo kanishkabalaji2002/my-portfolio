@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Scout: Competitive UX Intelligence · Kanishka Balaji</title>
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@mux/mux-player@2/dist/mux-player.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -23,7 +24,7 @@
   --surface-soft:#fafafa;
   --white:#fff;
   --sidebar-w:260px;
-  --font:'General Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
   --nav-scroll-gap:20px;
 }
 html{
@@ -154,6 +155,10 @@ main{max-width:1100px;margin:0 auto;padding:48px 40px 120px}
   border:0!important;outline:none!important;box-shadow:none!important;background:#000;
   -webkit-tap-highlight-color:transparent;
 }
+#product .scout-video-annotate-wrap mux-player.scout-product-video{
+  aspect-ratio:1145/742;
+  --media-object-fit:contain;
+}
 #product .scout-video-annotate-wrap .scout-product-video:focus{outline:none}
 #product .scout-anno-timed{
   position:absolute;left:0;right:0;bottom:0;z-index:3;
@@ -166,19 +171,12 @@ main{max-width:1100px;margin:0 auto;padding:48px 40px 120px}
   display:flex;align-items:flex-start;gap:12px;max-width:100%;
   font-family:var(--font);
 }
-#product .scout-anno-timed-badge{
-  flex-shrink:0;min-width:48px;height:28px;padding:0 10px;border-radius:8px;
-  background:rgba(201,74,42,.95);color:#fff;font-size:11px;font-weight:600;letter-spacing:.04em;
-  display:inline-flex;align-items:center;justify-content:center;
-  border:none;
-}
 #product .scout-anno-timed-text{
   font-size:clamp(13px,1.9vw,15px);line-height:1.45;color:#f8fafc;font-weight:500;
   text-shadow:0 1px 2px rgba(0,0,0,.35);
 }
 @media(max-width:640px){
   #product .scout-anno-timed{padding:12px 14px 14px}
-  #product .scout-anno-timed-badge{min-width:44px;height:26px;font-size:10px}
 }
 
 #reflection .story-lead{font-size:18px;line-height:1.65}
@@ -212,7 +210,7 @@ main{max-width:1100px;margin:0 auto;padding:48px 40px 120px}
 .scout-chrome-review-avatar svg{width:28px;height:28px;opacity:.72}
 .scout-chrome-review-who{margin:0;padding-top:2px}
 .scout-chrome-review-name{
-  font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;font-weight:700;color:var(--ink);
+  font-family:var(--font);font-size:1.25rem;font-weight:700;color:var(--ink);
   margin:0 0 4px;line-height:1.2;letter-spacing:-.02em;
 }
 .scout-chrome-review-sub{
@@ -405,13 +403,12 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
         preload="auto"
         aria-label="Scout Chrome extension: walkthrough of analyze flow and results"
       >
-        <source src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/Screen_Recording_2026-04-15_at_2.39.42_PM_kewble.mov" type="video/mp4" />
-        <source src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/Screen_Recording_2026-04-15_at_2.39.42_PM_kewble.mov" type="video/quicktime" />
-        <source src="/scout-hero.mp4" type="video/mp4" />
-        <source src="/scout-hero.mov" type="video/quicktime" />
+        <source src="/scout-hero-screen-recording-2026-04-15.mp4" type="video/mp4" />
+        <source src="https://res.cloudinary.com/drajdxssq/video/upload/f_mp4/v1776289473/Screen_Recording_2026-04-15_at_2.39.42_PM_kewble.mov" type="video/mp4" />
+        <source src="https://res.cloudinary.com/drajdxssq/video/upload/v1776289473/Screen_Recording_2026-04-15_at_2.39.42_PM_kewble.mov" type="video/quicktime" />
         <p style="position:absolute;bottom:0;left:0;right:0;padding:20px;color:rgba(248,250,252,.75);font-size:13px;line-height:1.5;text-align:center;background:linear-gradient(transparent,rgba(15,23,42,.9))">
           Your browser can&rsquo;t play this video inline.
-          <a href="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/Screen_Recording_2026-04-15_at_2.39.42_PM_kewble.mov" target="_blank" rel="noopener noreferrer" style="color:#f0ece3;font-weight:600">Open recording</a>
+          <a href="/scout-hero-screen-recording-2026-04-15.mp4" target="_blank" rel="noopener noreferrer" style="color:#f0ece3;font-weight:600">Open recording</a>
         </p>
       </video>
       <div class="intro-hero-scout intro-hero-fallback" id="scout-hero-fallback" aria-hidden="true">
@@ -621,8 +618,9 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
           preload="auto"
           aria-label="Screen recording: exporting or viewing the Scout downloadable PNG report"
         >
-          <source src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/Screen_Recording_2026-04-22_at_9.23.02_PM_vj0vck" type="video/mp4">
-          <source src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/Screen_Recording_2026-04-22_at_9.23.02_PM_vj0vck.mov" type="video/quicktime">
+          <source src="https://res.cloudinary.com/drajdxssq/video/upload/f_mp4/v1776918550/Screen_Recording_2026-04-22_at_9.23.02_PM_vj0vck.mov" type="video/mp4" />
+          <source src="/scout-downloadable-report-recording.mov" type="video/quicktime" />
+          <source src="https://res.cloudinary.com/drajdxssq/video/upload/v1776918550/Screen_Recording_2026-04-22_at_9.23.02_PM_vj0vck.mov" type="video/quicktime" />
         </video>
       </div>
     </article>
@@ -648,23 +646,22 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
       <p class="story-lead">Everything runs locally in the extension workflow (analysis, overlay, export), with no account and no API key for the user.</p>
     </header>
     <div class="scout-video-annotate-wrap">
-      <video
+      <mux-player
         id="product-scout-demo-video"
         class="scout-product-video"
+        playback-id="MXxYdLog6zr9d1vS0100c001O5NXG1cZzNnC6P008VjHpuc"
+        metadata-video-title="scoutvideo-3"
+        stream-type="on-demand"
         autoplay
         muted
         loop
         playsinline
         controls
-        preload="auto"
+        style="width:100%;border:none;"
         aria-label="Screen recording: Scout extension on a web page"
-      >
-        <source src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/scoutvideo-2-2_vuhxe7" type="video/mp4">
-        <source src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/scoutvideo-2-2_vuhxe7.mov" type="video/quicktime">
-      </video>
+      ></mux-player>
       <div id="scout-product-anno-timed" class="scout-anno-timed" aria-live="polite" hidden>
         <div class="scout-anno-timed-inner">
-          <span class="scout-anno-timed-badge" id="scout-product-anno-badge">-</span>
           <span class="scout-anno-timed-text" id="scout-product-anno-text"></span>
         </div>
       </div>
@@ -745,15 +742,17 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
 
 <script>
 (function () {
-  var video = document.getElementById('product-scout-demo-video');
+  var player = document.getElementById('product-scout-demo-video');
   var bar = document.getElementById('scout-product-anno-timed');
-  var badge = document.getElementById('scout-product-anno-badge');
   var text = document.getElementById('scout-product-anno-text');
-  if (!video || !bar || !badge || !text) return;
+  if (!player || !bar || !text) return;
+
+  function media() {
+    return player.media != null ? player.media : player;
+  }
 
   /** Reference timeline (seconds) for scoutvideo-product-annotations.vtt, scaled to this clip's duration */
   var REF = 59.551;
-  var TOTAL = 9;
   var BULLETS = [
     '',
     'One-click competitive analysis on any website',
@@ -781,18 +780,19 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
   ];
 
   function mapT(tRef) {
-    var d = video.duration;
+    var d = media().duration;
     if (!d || !isFinite(d)) return 0;
     return tRef * (d / REF);
   }
 
   function update() {
-    var d = video.duration;
+    var v = media();
+    var d = v.duration;
     if (!d || !isFinite(d)) {
       bar.setAttribute('hidden', '');
       return;
     }
-    var t = video.currentTime;
+    var t = v.currentTime;
     var cue = null;
     for (var i = 0; i < CUES.length; i++) {
       var s = mapT(CUES[i].start);
@@ -812,15 +812,14 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
       bar.setAttribute('hidden', '');
       return;
     }
-    badge.textContent = cue.n + '/' + TOTAL;
     text.textContent = BULLETS[cue.n] || '';
     bar.removeAttribute('hidden');
   }
 
-  video.addEventListener('timeupdate', update);
-  video.addEventListener('seeked', update);
-  video.addEventListener('loadedmetadata', update);
-  video.addEventListener('play', update);
+  player.addEventListener('timeupdate', update);
+  player.addEventListener('seeked', update);
+  player.addEventListener('loadedmetadata', update);
+  player.addEventListener('play', update);
 })();
 </script>
 

@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "General Sans", ui-sans-serif, sans-serif;
-  --font-mono: ui-monospace, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-inter), ui-monospace, monospace;
 }
 
 html {
@@ -20,8 +20,15 @@ html {
 html, body {
   background: #ffffff;
   color: var(--foreground);
-  font-family: "General Sans", sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, sans-serif;
   font-weight: 400;
+}
+
+/* Spotlight cards: copy column fills card height so tags sit at the bottom */
+@media (min-width: 1024px) {
+  .spotlight-card-inner {
+    height: 100%;
+  }
 }
 
 /* Stack spotlight / project cards before lg breakpoint so tablets stay readable */
@@ -200,3 +207,4 @@ html {
     transform: none !important;
   }
 }
+

@@ -4,7 +4,9 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 <title>Notelify : Demo Walkthrough</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -16,8 +18,8 @@
   --r:12px;--rsm:8px;
 }
 html.walkthrough-embed{height:100%;background:var(--bg)}
-html.walkthrough-embed body{font-family:'General Sans', sans-serif;display:flex;flex-direction:column;height:100%;min-height:100%;margin:0;padding:0;width:100%;background:var(--bg);overflow:hidden}
-body{font-family:'General Sans', sans-serif;background:var(--bg);margin:0;padding:0;width:100%;overflow:hidden}
+html.walkthrough-embed body{font-family:'Inter', sans-serif;display:flex;flex-direction:column;height:100%;min-height:100%;margin:0;padding:0;width:100%;background:var(--bg);overflow:hidden}
+body{font-family:'Inter', sans-serif;background:var(--bg);margin:0;padding:0;width:100%;overflow:hidden}
 
 /* browser chrome */
 .demo-wrap{position:relative;width:100%;zoom:1}
@@ -28,10 +30,10 @@ html.walkthrough-embed .browser{box-shadow:none;width:100%;flex:1;display:flex;f
 .b-dots{display:flex;gap:5px}
 .b-dot{width:10px;height:10px;border-radius:50%}
 .b-dot.r{background:#ff5f57}.b-dot.y{background:#febc2e}.b-dot.g{background:#28c840}
-.b-url{flex:1;background:#fff;border-radius:6px;padding:5px 12px;font-size:12px;color:#666;margin:0 12px;font-family:'General Sans', sans-serif}
+.b-url{flex:1;background:#fff;border-radius:6px;padding:5px 12px;font-size:12px;color:#666;margin:0 12px;font-family:'Inter', sans-serif}
 
 /* app layout */
-.app{display:flex;height:440px;font-family:'General Sans', sans-serif;font-size:12px;overflow:hidden}
+.app{display:flex;height:440px;font-family:'Inter', sans-serif;font-size:12px;overflow:hidden}
 html.walkthrough-embed .app{flex:1;height:auto;min-height:0}
 
 /* sidebar */
@@ -54,7 +56,7 @@ html.walkthrough-embed .app{flex:1;height:auto;min-height:0}
 .mode-tab{padding:12px 28px;border-radius:8px 8px 0 0;border:none;background:transparent;color:var(--text2);font-size:18px;font-family:inherit;font-weight:600;position:relative;bottom:-1px;border-bottom:2px solid transparent}
 .mode-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
 .editor{flex:1;overflow:hidden;padding:20px 24px}
-.note-title-el{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text);line-height:1.15;letter-spacing:-.3px;margin-bottom:4px}
+.note-title-el{font-family:'Inter',sans-serif;font-size:22px;font-weight:600;color:var(--text);line-height:1.15;letter-spacing:-.3px;margin-bottom:4px}
 .hi-hint{font-size:10px;color:var(--text3);margin-bottom:14px;display:flex;align-items:center;gap:4px}
 .hi-hint::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--accent-m);display:inline-block}
 .b-h2{font-size:13px;font-weight:600;color:var(--text);margin-bottom:5px}
@@ -129,14 +131,14 @@ html.walkthrough-embed .app{flex:1;height:auto;min-height:0}
 
 /* controls */
 .controls{display:flex;align-items:center;gap:12px;margin-top:12px}
-.ctrl-btn{padding:8px 18px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);font-size:13px;font-family:'General Sans', sans-serif;cursor:pointer;transition:background .15s;font-weight:600}
+.ctrl-btn{padding:8px 18px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);font-size:13px;font-family:'Inter', sans-serif;cursor:pointer;transition:background .15s;font-weight:600}
 .ctrl-btn:hover{background:rgba(255,255,255,.18)}
 .ctrl-btn.pri{background:var(--accent);color:#fff}
 .ctrl-btn.pri:hover{background:#b8421d}
 .step-dots{display:flex;gap:6px;align-items:center}
 .step-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);transition:background .3s}
 .step-dot.active{background:var(--accent)}
-.step-label{color:rgba(255,255,255,.4);font-size:12px;font-family:'General Sans', sans-serif}
+.step-label{color:rgba(255,255,255,.4);font-size:12px;font-family:'Inter', sans-serif}
 
 /* dots anim */
 .dots span{animation:dotA 1.2s infinite;opacity:0}
@@ -337,7 +339,7 @@ function showBadge(text, color='#D4522A') {
     badge.id = 'feature-badge';
     badge.style.cssText = `position:absolute;top:54px;left:50%;transform:translateX(-50%) translateY(-8px);
       background:${color};color:#fff;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
-      padding:4px 14px;border-radius:20px;z-index:200;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;font-family:'General Sans', sans-serif`;
+      padding:4px 14px;border-radius:20px;z-index:200;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;font-family:'Inter', sans-serif`;
     document.querySelector('.app').appendChild(badge);
   }
   badge.style.background = color;

@@ -1,10 +1,7 @@
 "use client";
 
-import { publicBlobVideo } from "@/lib/publicBlobVideos";
-
-/** Public Blob: MP4 variant + QuickTime fallback for Scout spotlight. */
-const SCOUT_CARD_VIDEO_MP4 = publicBlobVideo("Screen_Recording_2026-04-16_at_1.31.34_PM_sep6pv");
-const SCOUT_CARD_VIDEO_MOV = publicBlobVideo("Screen_Recording_2026-04-16_at_1.31.34_PM_sep6pv.mov");
+/** Work card only; case study still uses `scout-hero-screen-recording-2026-04-15.mp4`. */
+const SCOUT_CARD_VIDEO_MP4 = "/scout-work-card-recording.mp4";
 
 /** Fills the parent (position: relative, min-height set in Projects). No inset padding or inner “frame”. */
 export default function ScoutCardVideo() {
@@ -37,7 +34,6 @@ export default function ScoutCardVideo() {
       }}
     >
       <source src={SCOUT_CARD_VIDEO_MP4} type="video/mp4" />
-      <source src={SCOUT_CARD_VIDEO_MOV} type="video/quicktime" />
     </video>
   );
 }

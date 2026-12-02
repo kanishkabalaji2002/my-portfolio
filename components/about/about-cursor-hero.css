@@ -1,0 +1,139 @@
+@keyframes cursor-hero-drift {
+  /* Quick fade in (~0.4s of total), long hold, quick fade out (~1.5s) — timing via % */
+  0% {
+    opacity: 0;
+    transform: translateY(8px) rotate(var(--cursor-hero-rot, 0deg));
+  }
+  5% {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--cursor-hero-rot, 0deg));
+  }
+  81.25% {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--cursor-hero-rot, 0deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(30px) rotate(var(--cursor-hero-rot, 0deg));
+  }
+}
+
+/* Outer unit: photo + caption — duration set inline per spawn (random “go” timing). */
+.cursor-hero-spawn {
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+.cursor-hero-spawn-photo {
+  border: none;
+  border-radius: 4px;
+  box-shadow: none;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.cursor-hero-spawn-photo img,
+.cursor-hero-spawn-photo video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.cursor-hero-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #111;
+  left: 0;
+  top: 0;
+  z-index: 999;
+  pointer-events: none;
+  transform: translate(-9999px, -9999px);
+}
+
+@keyframes cursor-hero-scroll-bob {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-6px);
+  }
+}
+
+.cursor-hero-scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  z-index: 11;
+  transform: translateX(-50%);
+  color: #bbb;
+  font-size: 15px;
+  pointer-events: none;
+  animation: cursor-hero-scroll-bob 2.4s ease-in-out infinite;
+}
+
+.cursor-hero-static-frame {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cursor-hero-static-inner {
+  position: relative;
+  width: min(92vw, 680px);
+  height: min(52vh, 520px);
+}
+
+.cursor-hero-static-print {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  transform-origin: center top;
+}
+
+.cursor-hero-static-photo {
+  border: none;
+  border-radius: 4px;
+  box-shadow: none;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.cursor-hero-static-photo img,
+.cursor-hero-static-photo video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.cursor-hero-static-caption {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #888;
+  text-align: center;
+  white-space: nowrap;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-hero-scroll-hint {
+    animation: none;
+  }
+}
