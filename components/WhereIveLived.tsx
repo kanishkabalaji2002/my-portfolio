@@ -8,6 +8,13 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { DM_Serif_Display } from "next/font/google";
+
+/** Same heading face as the Work case-study titles */
+const headingSerif = DM_Serif_Display({
+  subsets: ["latin"],
+  weight: "400",
+});
 
 /** world-dots.svg is an equirectangular map: lon -142..106, lat 66..-8, viewBox 1160 x 346. */
 const MAP_W = 1160;
@@ -215,7 +222,7 @@ export default function WhereIveLived({ children }: WhereIveLivedProps) {
     <section aria-label="Where I've lived">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-[clamp(1.25rem,3vw,1.875rem)] font-semibold tracking-[-0.03em] text-gray-900">
+          <h2 className={`${headingSerif.className} text-[clamp(1.25rem,3vw,1.875rem)] font-normal leading-[1.15] tracking-[-0.02em] text-gray-900`}>
             Next stop: your team?
           </h2>
           <p className="shrink-0 whitespace-nowrap text-xs tabular-nums text-gray-500 sm:text-sm">
