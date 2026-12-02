@@ -16,6 +16,8 @@ import {
 interface Project {
   id: number;
   shortTitle: string;
+  /** Shown under the title on the card, e.g. "2026" or "Jan – Aug 2026". */
+  date?: string;
   description: string;
   link: string;
   newTab?: boolean;
@@ -54,6 +56,7 @@ const projects: Project[] = [
   {
     id: 13,
     shortTitle: "Wroteback",
+    date: "2026",
     description:
       "Designing a job search workspace that learns from every application. It shows who replies, when to stop waiting, and what gets callbacks.",
     video: WROTEBACK_WORK_CARD_MP4,
@@ -64,7 +67,8 @@ const projects: Project[] = [
   },
   {
     id: 11,
-    shortTitle: "Copart's Cash for Cars",
+    shortTitle: "CashForCars",
+    date: "2026",
     description: "Redesigning the offer flow to drive vehicle acquisition",
     video: COPART_WORK_CARD_VIDEO,
     poster: "/copart-work-card-poster-v4.jpg",
@@ -75,6 +79,7 @@ const projects: Project[] = [
   {
     id: 1,
     shortTitle: "SafeYelli",
+    date: "2021 – 2023",
     description:
       "Led end-to-end design for map-first safety reporting; live scale includes 25K+ safety reports from the community.",
     image: "/safeyelli3.png",
@@ -98,6 +103,7 @@ const projects: Project[] = [
   {
     id: 9,
     shortTitle: "Scout",
+    date: "2025",
     description:
       "Owned design and build end to end: interaction model, in-tab analysis flow, and shipping to the Chrome Web Store.",
     poster: "/scout-work-card-poster.jpg",
@@ -108,6 +114,7 @@ const projects: Project[] = [
   {
     id: 5,
     shortTitle: "Adding Google Pay to payment methods",
+    date: "2025",
     description:
       "I designed for adoption of a new payment method in a system where users resist change.",
     video: "/google-pay-project-card.mp4",
@@ -138,6 +145,18 @@ const projects: Project[] = [
     link: "/direct-manipulation",
     tags: ["Vite plugin", "Live preview", "CSS writeback", "MCP"],
     mediaBg: "#ffffff",
+  },
+  {
+    id: 14,
+    shortTitle: "Automatic top-up",
+    date: "2025",
+    description:
+      "Redesigned automatic top-up so prepaid customers set it once and never run out of credit.",
+    video: "/topup-project-card.mp4",
+    poster: "/topup-card-poster.jpg",
+    autoplay: true,
+    link: "/topup",
+    mediaBg: "#e8ebf4",
   },
 ];
 
@@ -266,7 +285,7 @@ export default function Projects() {
   return (
     <section
       id="work"
-      className="scroll-mt-20 pb-0 sm:scroll-mt-24"
+      className="scroll-mt-20 pb-12 sm:scroll-mt-24"
       style={{ overflow: "hidden", background: "#ffffff", paddingTop: 0 }}
     >
       <div className="mx-auto w-full max-w-7xl px-0 sm:px-4 md:px-8 lg:px-12">
@@ -280,12 +299,19 @@ export default function Projects() {
                 <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-300 ease-out group-hover:shadow-[0_10px_32px_rgba(0,0,0,0.1)]">
                   <ProjectMedia project={project} />
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <h3
-                      className={`${caseSerif.className} text-[1.25rem] font-normal tracking-tight text-gray-950 sm:text-[1.4rem]`}
-                      style={{ letterSpacing: "-0.02em" }}
-                    >
-                      {project.shortTitle}
-                    </h3>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3
+                        className={`${caseSerif.className} text-[1.25rem] font-normal tracking-tight text-gray-950 sm:text-[1.4rem]`}
+                        style={{ letterSpacing: "-0.02em" }}
+                      >
+                        {project.shortTitle}
+                      </h3>
+                      {project.date ? (
+                        <p className="[font-family:'General_Sans',ui-sans-serif,sans-serif] shrink-0 whitespace-nowrap text-[13px] font-medium tracking-wide text-gray-500">
+                          {project.date}
+                        </p>
+                      ) : null}
+                    </div>
                     <p className="[font-family:'General_Sans',ui-sans-serif,sans-serif] mt-2 text-[15px] leading-relaxed text-gray-600 sm:text-base">
                       {project.description}
                     </p>

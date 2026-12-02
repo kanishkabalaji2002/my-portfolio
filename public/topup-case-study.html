@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatic top-up · Case study | Kanishka Balaji</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --tf-blue:#0066cc;
+  --tf-blue-soft:#e8f1fb;
+  --ink:#111827;
+  --ink2:#374151;
+  --muted:#6b7280;
+  --muted2:#9ca3af;
+  --border:#e5e7eb;
+  --border-hair:#ececec;
+  --bg:#ffffff;
+  --surface-soft:#f5f5f5;
+  --white:#fff;
+  --sidebar-w:260px;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --nav-scroll-gap:20px;
+}
+html{
+  scroll-behavior:smooth;
+  font-family:var(--font);
+  scroll-padding-top:var(--nav-scroll-gap);
+}
+@media(max-width:960px){
+  html{scroll-padding-top:72px}
+}
+body{font-family:var(--font);font-weight:400;background:var(--bg);color:var(--ink);line-height:1.6;margin:0}
+button{font-family:var(--font)}
+b,strong{font-weight:600;font-family:var(--font)}
+main section[id]{scroll-margin-top:var(--nav-scroll-gap)}
+@media(max-width:960px){
+  main section[id]{scroll-margin-top:72px}
+}
+.layout{
+  display:flex;
+  align-items:flex-start;
+  min-height:0;
+}
+/* Sidebar nav (aligned with SafeYelli case study) */
+.sidebar{
+  position:sticky;
+  top:0;left:auto;
+  width:var(--sidebar-w);
+  height:100vh;
+  flex-shrink:0;
+  padding:28px 20px 32px;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  background:var(--white);
+  z-index:100;
+  overflow-y:auto;
+}
+.sidebar-back{
+  flex-shrink:0;
+  align-self:flex-start;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:"General Sans",sans-serif;
+  font-size:14px;
+  font-weight:400;
+  color:#888884;
+  text-decoration:none;
+  padding:6px 0;
+  margin-bottom:8px;
+  transition:color .15s;
+  letter-spacing:.01em;
+}
+.sidebar-back:hover{color:var(--ink)}
+.sidebar-nav-links{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:stretch;
+  gap:6px;
+  width:100%;
+  min-height:0;
+  padding:20px 0 28px;
+  overflow-y:auto;
+}
+.sidebar-nav-links a{
+  font-family:"General Sans",sans-serif;
+  font-size:16px;
+  font-weight:400;
+  color:#aaa;
+  text-decoration:none;
+  padding:8px 0;
+  display:block;
+  width:100%;
+  text-align:left;
+  letter-spacing:0;
+  transition:color .15s;
+  line-height:1.35;
+}
+.sidebar-nav-links a:hover{color:var(--ink)}
+.sidebar-nav-links a.active{color:var(--ink);font-weight:600}
+
+main{max-width:none;width:100%;margin:0;padding:48px 52px 48px;min-width:0;flex:1 1 auto}
+
+.section-eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin-bottom:12px}
+.story-section{margin-top:56px;padding-top:48px;border-top:none}
+.story-section:first-of-type{margin-top:0;padding-top:0;border-top:none}
+.story-head{max-width:720px;margin-bottom:24px}
+.story-title{font-size:clamp(22px,3vw,28px);font-weight:600;letter-spacing:-.03em;color:var(--ink);line-height:1.15;margin-bottom:12px}
+.story-lead{font-size:15px;font-weight:600;color:var(--ink2);line-height:1.55;max-width:42rem}
+.story-prose{font-size:16px;color:#525252;line-height:1.75;max-width:720px}
+.story-prose p{margin-bottom:1rem}
+.story-prose p:last-child{margin-bottom:0}
+.story-prose strong{font-weight:600;color:var(--ink)}
+.story-prose h3{font-size:15px;font-weight:600;color:var(--ink);margin:28px 0 10px;letter-spacing:-.02em}
+.story-prose ul{margin:0 0 1rem;padding:0;list-style:none;max-width:720px}
+.story-prose ul:last-child{margin-bottom:0}
+.story-prose li{position:relative;padding:8px 0 8px 1.15rem;font-size:15px;color:#525252;line-height:1.55}
+.story-prose li:last-child{border-bottom:none}
+.story-prose li::before{content:'';position:absolute;left:0;top:1.05em;width:5px;height:5px;border-radius:50%;background:var(--tf-blue);opacity:.85}
+
+/* Problem section: larger type; lead reads as body weight, not a subhead block */
+#problem .story-lead{font-size:18px;line-height:1.62;font-weight:400;color:#525252}
+#problem .story-prose{font-size:19px;line-height:1.72}
+#problem .story-lead strong{font-weight:600;color:var(--ink)}
+
+/* Approach: larger type; lead is body weight (not full-paragraph bold from .story-lead) */
+#approach .story-lead{font-size:18px;line-height:1.62;font-weight:400;color:#525252}
+#approach .story-prose{font-size:18px;line-height:1.72}
+#approach .story-prose li{font-size:17px;line-height:1.6}
+/* Solution screens: heading, image, then description, with a small gap between blocks */
+#solution .solution-block{margin:0 0 32px}
+#solution .solution-block h3{margin:0 0 12px}
+#solution .solution-block figure{margin:0 0 14px}
+#solution .solution-block p{margin:0}
+/* Closing call to action */
+.contact-cta{display:inline-flex;align-items:center;padding:12px 22px;border-radius:999px;background:var(--tf-blue);color:#fff;font-family:"General Sans",sans-serif;font-size:15px;font-weight:500;text-decoration:none;transition:opacity .15s}
+.contact-cta:hover{opacity:.88}
+/* Flow: diagram sits full width under the lead, no frame or lines */
+.flow-diagram{margin:0;max-width:880px}
+.flow-diagram img{display:block;width:100%;height:auto;border:0;border-radius:0}
+/* Approach: five points side by side in two columns */
+.approach-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
+.approach-step h3{margin:0 0 8px}
+.approach-step p{margin:0}
+@media(max-width:720px){.approach-steps{grid-template-columns:1fr}}
+
+/* Flows: larger type; lead is body weight (not full-paragraph bold from .story-lead) */
+#flows .story-lead{font-size:18px;line-height:1.62;font-weight:400;color:#525252}
+#flows .story-prose{font-size:18px;line-height:1.72}
+.flow-figma-block .flow-figma-title{font-size:clamp(18px,2.35vw,22px)}
+.flow-figma-block .flow-figma-lead{font-size:15px;line-height:1.58}
+.flow-figma-block .flow-figma-foot{font-size:14px}
+
+/* Solution: larger type; lead is body weight */
+#solution .story-lead{font-size:18px;line-height:1.62;font-weight:400;color:#525252}
+#solution .story-prose{font-size:18px;line-height:1.72}
+#solution .story-prose h3{font-size:17px;margin:28px 0 10px}
+#solution .story-prose h3:first-of-type{margin-top:0}
+#solution .wire-video-label{font-size:clamp(18px,2.35vw,22px);margin-top:36px}
+#solution .solution-video-lead{font-size:16px;color:var(--muted);line-height:1.65;max-width:720px;margin:0 0 12px}
+
+/* Outcome / reflection: larger type; lead is body weight */
+#reflection .story-lead{font-size:18px;line-height:1.62;font-weight:400;color:#525252}
+#reflection .story-prose{font-size:18px;line-height:1.72}
+#reflection .story-prose li{font-size:17px;line-height:1.6}
+
+/* Intro — hero video: contain = full UI visible (no crop); 16:10 reads closer to laptop recordings */
+.intro-hero-wrap{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/10;
+  min-height:280px;
+  max-height:min(82vh, 720px);
+  margin-bottom:40px;
+  border-radius:16px;
+  overflow:hidden;
+  background:var(--tf-blue-soft);
+  line-height:0;
+}
+.intro-hero-video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center center;
+  border:0;
+  outline:none;
+  display:block;
+  background:var(--tf-blue-soft);
+}
+@media(max-width:640px){
+  .intro-hero-wrap{
+    aspect-ratio:16/10;
+    min-height:220px;
+    max-height:min(70vh, 520px);
+  }
+}
+/* Intro hero: same structure as the Wroteback case study (title + tagline, meta grid, stats) */
+.intro h1{font-size:clamp(30px,4vw,42px);font-weight:600;letter-spacing:-.03em;color:var(--ink);line-height:1.08;margin:0;max-width:none}
+.hero-detail-panel{padding:28px 0 0}
+.hero-detail-inner{max-width:min(var(--content-max,880px),100%);margin:0;display:flex;flex-direction:column;align-items:stretch}
+.hero-title-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(18px,3vw,42px);margin-bottom:14px}
+.hero-title-row .hero-case-title{margin:0;flex:1 1 100%}
+.hero-case-tagline{font-family:"General Sans",sans-serif;font-size:clamp(17px,2vw,19px);font-weight:400;line-height:1.65;color:#3c3c38;margin:0;flex:1 1 0;min-width:0;max-width:none;width:100%;padding-top:.15em}
+@media(max-width:640px){.hero-case-tagline{padding-top:0;flex:1 1 100%}}
+.hero-detail-meta-stack{display:flex;flex-direction:column;align-items:stretch;min-width:0;margin-top:36px;padding-top:36px;border-top:1px solid var(--border)}
+.hero-meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;align-items:start}
+@media(max-width:720px){.hero-meta-grid{grid-template-columns:1fr}}
+.hero-panel-label{font-family:"General Sans",sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#5f5f5b;margin-bottom:8px;display:block}
+.hero-panel-value{font-family:"General Sans",sans-serif;font-size:17px;font-weight:400;color:#2a2a27;line-height:1.65}
+.hero-aside-block{margin-top:28px;padding-top:28px;border-top:1px solid var(--border)}
+
+.outcome-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 16px;margin:0}
+@media(max-width:720px){.outcome-tiles{grid-template-columns:1fr}}
+.outcome-tile{background:var(--surface-soft);border-radius:14px;padding:22px 24px}
+.outcome-tile strong{display:block;font-family:"General Sans",sans-serif !important;font-size:clamp(18px,2.2vw,22px);font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}
+.outcome-tile span{font-family:"General Sans",sans-serif;font-size:15px;color:#525252;line-height:1.5}
+
+.insight-callout{margin:28px 0;padding:24px 26px;border-left:4px solid var(--tf-blue);background:var(--tf-blue-soft);border-radius:0 14px 14px 0;max-width:720px}
+.insight-callout p{font-size:17px;font-weight:600;color:var(--ink);line-height:1.5;margin:0;letter-spacing:-.01em}
+
+/* Scope grid */
+.brief-section-head{margin-bottom:28px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:16px}
+.brief-title{font-size:clamp(24px,3.2vw,31px);font-weight:600;letter-spacing:-.03em;color:var(--ink);line-height:1.15}
+.brief-title .brief-accent{color:var(--tf-blue)}
+.brief-body{max-width:720px}
+.brief-block{margin-bottom:36px}
+.brief-block h3{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9ca3af;margin-bottom:14px}
+.brief-list{list-style:none;padding:0;margin:0;max-width:52ch}
+.brief-list li{position:relative;padding:10px 0 10px 1.15rem;font-size:17px;color:#525252;line-height:1.55}
+.brief-list li:last-child{border-bottom:none}
+.brief-list li::before{content:'';position:absolute;left:0;top:1.15em;width:5px;height:5px;border-radius:50%;background:var(--tf-blue);opacity:.85}
+.brief-list--lane li::before{background:#94a3b8;opacity:.7}
+.brief-quad-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;align-items:start;margin-bottom:0}
+@media(max-width:720px){.brief-quad-grid{grid-template-columns:1fr}}
+.brief-quad-grid .brief-block{margin-bottom:0}
+@media(min-width:721px){
+  .brief-quad-grid .scope-card{margin-left:clamp(12px,3.5vw,28px)}
+}
+.scope-card{border-radius:14px;padding:22px 24px;border:none}
+.scope-card h3{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.scope-in{background:var(--tf-blue-soft)}
+.scope-in h3{color:#1e40af}
+.scope-in .brief-list li::before{background:var(--tf-blue)}
+.scope-out{background:var(--surface-soft)}
+.scope-out h3{color:#737373}
+.scope-out .brief-list li{border-color:rgba(0,0,0,.06)}
+
+/* Flows — Figma + video */
+.flow-figma-block{margin-top:8px;margin-bottom:40px}
+.flow-figma-title{font-size:clamp(17px,2.2vw,20px);font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.25;margin-bottom:8px}
+.flow-figma-lead{font-size:14px;color:var(--muted);line-height:1.55;max-width:720px;margin-bottom:16px}
+.flow-figma-wrap{border-radius:14px;overflow:hidden;background:var(--surface-soft);border:1px solid var(--border-hair);line-height:0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.flow-figma-wrap iframe{display:block;width:100%;height:min(85vh,1500px);min-height:560px;border:none;vertical-align:top}
+.flow-figma-foot{margin-top:12px;font-size:13px;color:var(--muted)}
+.flow-figma-foot a{color:var(--tf-blue);text-decoration:none;font-weight:600}
+.flow-figma-foot a:hover{text-decoration:underline}
+
+.wire-video-toolbar{display:flex;justify-content:center;margin-top:20px;margin-bottom:4px}
+.wire-toggle{width:100%;max-width:300px}
+.wire-toggle-track{position:relative;display:flex;width:100%;padding:4px;border-radius:999px;background:#e8e8e8;box-sizing:border-box}
+.wire-toggle-thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 2);border-radius:999px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.05);transition:left .22s ease;z-index:0;pointer-events:none}
+.wire-toggle--lofi .wire-toggle-thumb{left:4px}
+.wire-toggle--hifi .wire-toggle-thumb{left:calc(4px + (100% - 8px) / 2)}
+.wire-toggle-track .wire-toggle-btn{position:relative;z-index:1;flex:1;font-family:var(--font);font-size:14px;font-weight:400;padding:10px 16px;border:none;border-radius:999px;background:transparent;color:#9ca3af;cursor:pointer;transition:color .2s ease,font-weight .2s ease}
+.wire-toggle-track .wire-toggle-btn:focus-visible{outline:2px solid var(--tf-blue);outline-offset:2px}
+.wire-toggle--lofi .wire-toggle-btn[data-fidelity="lofi"],
+.wire-toggle--hifi .wire-toggle-btn[data-fidelity="hifi"]{color:var(--ink);font-weight:600}
+.wire-toggle--lofi .wire-toggle-btn[data-fidelity="hifi"],
+.wire-toggle--hifi .wire-toggle-btn[data-fidelity="lofi"]{color:#9ca3af;font-weight:400}
+.wire-video-wrap{
+  position:relative;
+  margin-top:12px;
+  border-radius:14px;
+  overflow:hidden;
+  background:var(--tf-blue-soft);
+  line-height:0;
+  aspect-ratio:16/10;
+  max-height:min(78vh,860px);
+  width:100%;
+}
+.wire-video-label{font-size:clamp(17px,2.2vw,20px);font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.25;margin-top:32px;margin-bottom:12px}
+.wire-video{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center center;
+  vertical-align:top;
+  background:var(--tf-blue-soft);
+  border:none;
+  outline:none;
+  box-shadow:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.wire-video::-webkit-media-controls-panel{display:none!important}
+.wire-video::-webkit-media-controls-start-playback-button{display:none!important}
+.wire-video::-webkit-media-controls-enclosure{display:none!important}
+
+.flow-figma-block{margin-top:40px}
+
+/* More projects (outside .layout so sticky sidebar ends after Outcome) */
+.more-projects{
+  margin:0 0 0 var(--sidebar-w);
+  padding:24px 40px 80px;
+  box-sizing:border-box;
+  width:calc(100% - var(--sidebar-w));
+  background:var(--bg);
+}
+.more-projects-heading{
+  font-family:var(--font);
+  font-size:clamp(1.5rem,3vw,1.875rem);
+  font-weight:600;
+  letter-spacing:-.03em;
+  color:var(--ink);
+  margin:0 auto 28px;
+  line-height:1.2;
+  text-transform:none;
+  max-width:1100px;
+}
+.more-projects-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin:0 auto;
+  max-width:1100px;
+}
+.more-project-card{
+  display:block;
+  overflow:hidden;
+  border-radius:24px;
+  border:1px solid #e5e7eb;
+  background:#fff;
+  box-shadow:0 8px 24px rgba(0,0,0,.06);
+  text-decoration:none;
+  color:inherit;
+  transition:transform .3s ease;
+}
+.more-project-card:hover{transform:scale(1.01)}
+.more-project-media{
+  position:relative;
+  aspect-ratio:16/10;
+  width:100%;
+  overflow:hidden;
+  background:#0b1020;
+}
+.more-project-media video,
+.more-project-media img,
+.more-project-media iframe{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+  object-fit:cover;
+  pointer-events:none;
+}
+.more-project-media img.more-project-media-contain{
+  object-fit:contain;
+  background:#0066ff;
+  padding:12px;
+}
+.more-project-meta{padding:16px}
+.more-project-tag{
+  margin:0;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#6b7280;
+}
+.more-project-title{
+  margin:8px 0 0;
+  font-size:20px;
+  font-weight:600;
+  letter-spacing:-.01em;
+  color:#111827;
+  line-height:1.25;
+}
+
+@media(max-width:960px){
+  body{margin-left:0;padding-top:56px}
+  .layout{display:block}
+  .sidebar{
+    position:fixed;
+    top:0;left:0;right:0;
+    width:100%;
+    height:auto;
+    flex-direction:row;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:8px 12px;
+    padding:14px 20px;
+    overflow:visible;
+    border-bottom:1px solid var(--border);
+  }
+  .sidebar-back{margin-bottom:0;flex-shrink:0}
+  .sidebar-nav-links{
+    flex:none;
+    flex-direction:row;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    padding:0;
+    gap:8px 14px;
+    width:auto;
+  }
+  .sidebar-nav-links a{
+    width:auto;
+    padding:6px 0;
+    font-size:14px;
+    white-space:nowrap;
+  }
+  main{padding:32px 20px 40px}
+  .more-projects{
+    margin-left:0;
+    width:100%;
+    padding:16px 20px 56px;
+  }
+  .more-projects-grid{grid-template-columns:1fr}
+}
+
+/* Typography and content width matched to the Wroteback case study:
+   DM Serif Display headings, General Sans body text, same sizes, 880px text column.
+   Small uppercase labels stay Inter, as they do in Wroteback. */
+main h1 {
+  font-family: "DM Serif Display", serif !important;
+  font-size: 32px !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 400 !important;
+}
+main h2 {
+  font-family: "DM Serif Display", serif !important;
+  font-size: 28px !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 400 !important;
+}
+main h3 {
+  font-family: "DM Serif Display", serif !important;
+  font-size: 18px !important;
+  line-height: 1.5 !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 400 !important;
+}
+main p:not(.section-eyebrow):not(.hero-case-tagline),
+main li {
+  font-family: "General Sans", sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  font-weight: 400 !important;
+}
+main strong,
+main b {
+  font-family: inherit !important;
+}
+main section.story-section > *,
+main .story-head,
+main .story-lead,
+main .story-prose,
+main .intro-deck,
+main .brief-body {
+  max-width: min(880px, 100%);
+}
+
+/* Placeholder slots for images that have not been added yet (same boxes the real images will fill) */
+.media-placeholder{display:flex;align-items:center;justify-content:center;width:100%;padding:24px;border-radius:14px;background:var(--surface-soft);border:1px dashed #cfd2d8;color:var(--muted);font-family:"General Sans",sans-serif;font-size:14px;line-height:1.4;letter-spacing:.02em;text-align:center}
+.media-placeholder--flow{aspect-ratio:1024/460}
+.media-placeholder--solution{aspect-ratio:2200/1160}
+/* Two screens stacked in one slot (error above, hint below) */
+.solution-figure img + img{margin-top:16px}
+/* Hero: same type scale and layout as the Wroteback case study */
+.hero-title-row{align-items:flex-start}
+.hero-title-row .hero-case-title{margin:0;flex:0 1 auto;font-family:"DM Serif Display",serif !important;font-size:32px !important;font-weight:400 !important;line-height:1.15 !important;letter-spacing:-0.02em !important}
+.hero-case-tagline{font-family:"General Sans",sans-serif;font-size:15px;font-weight:400;line-height:1.5;color:#3c3c38;margin:0;flex:1 1 320px;min-width:0;width:100%;max-width:none;padding-top:.15em}
+.hero-panel-label{font-family:"General Sans",sans-serif;font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#5f5f5b;margin-bottom:8px}
+.hero-panel-value{font-family:"General Sans",sans-serif;font-size:15px;font-weight:400;line-height:1.65;color:#2a2a27}
+@media(max-width:640px){.hero-case-tagline{padding-top:0;flex:1 1 100%}}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<nav class="sidebar" id="sidebar" aria-label="Case study sections">
+  <a href="/?lens=product#work" target="_top" rel="noopener noreferrer" class="sidebar-back" aria-label="Back to Work">← Back</a>
+  <div class="sidebar-nav-links">
+    <a href="#intro" class="active">Introduction</a>
+    <a href="#problem">Problem</a>
+    <a href="#approach">Approach</a>
+    <a href="#flows">Flows</a>
+    <a href="#solution">Solution</a>
+    <a href="#reflection">Reflection</a>
+  </div>
+</nav>
+
+<main>
+  <section id="intro" class="intro story-section">
+    <div class="intro-hero-wrap">
+      <video
+        class="intro-hero-video"
+        src="/topup-hero.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-label="Automatic top-up case study overview"
+      >
+        <p>Your browser does not support embedded video. <a href="/topup-hero.mp4">Download the clip</a>.</p>
+      </video>
+    </div>
+    <div class="hero-detail-panel">
+      <div class="hero-detail-inner">
+        <div class="hero-title-row">
+          <h1 class="hero-case-title">Top up automatically, without losing control</h1>
+          <p class="hero-case-tagline">I designed automatic top-up for Telefónica Germany's prepaid customers, so their balance never runs out by surprise. People choose to top up on a set day, when their balance drops below a limit, or both.</p>
+        </div>
+
+        <div class="hero-detail-meta-stack">
+          <div class="hero-meta-footer">
+            <div class="hero-meta-grid">
+              <div>
+                <span class="hero-panel-label">Role</span>
+                <div class="hero-panel-value">Product designer</div>
+              </div>
+              <div>
+                <span class="hero-panel-label">Client</span>
+                <div class="hero-panel-value">Telefónica</div>
+              </div>
+              <div>
+                <span class="hero-panel-label">Company</span>
+                <div class="hero-panel-value">BORN · Tech Mahindra</div>
+              </div>
+              <div>
+                <span class="hero-panel-label">Timeline</span>
+                <div class="hero-panel-value">7 months</div>
+              </div>
+              <div>
+                <span class="hero-panel-label">Team</span>
+                <div class="hero-panel-value">3 designers, 1 PM</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-aside-block">
+            <div class="outcome-tiles" aria-label="Key numbers">
+              <div class="outcome-tile">
+                <strong>13.8M</strong>
+                <span>prepaid lines on O2</span>
+              </div>
+              <div class="outcome-tile">
+                <strong>3</strong>
+                <span>ways to top up: by date, by balance, or both</span>
+              </div>
+              <div class="outcome-tile">
+                <strong>Every state</strong>
+                <span>designed, from setup to errors</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem" class="story-section">
+    <header class="story-head">
+      <p class="section-eyebrow">Problem</p>
+      <h2 class="story-title">An empty balance is a dead phone.</h2>
+      <p class="story-lead">Prepaid customers had to remember to top up by hand. When they forgot, calls and data stopped until they noticed, often at the worst moment.</p>
+    </header>
+    <div class="story-prose">
+      <p>It's a big audience to get right. O2 Telefónica had about 13.8 million prepaid lines in mid-2025, and prepaid made up about 27% of Germany's 109 million active SIMs at the end of 2024.</p>
+      <p>An empty balance costs the operator too. One carrier told analysts at Ovum that running out of funds is the biggest risk of losing a prepaid customer.</p>
+      <p><strong>The goal:</strong> keep people topped up automatically, without them ever feeling charged by surprise.</p>
+      <h3>Where trust breaks</h3>
+      <ul>
+        <li><strong>Charges you didn't expect:</strong> a top-up that turns on by itself, or for more than you meant.</li>
+        <li><strong>Rules you can't read:</strong> not knowing when the next top-up happens, or why.</li>
+        <li><strong>No easy way out:</strong> a setting that's hard to find, change or stop.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="approach" class="story-section">
+    <header class="story-head">
+      <p class="section-eyebrow">Approach</p>
+      <h2 class="story-title">Make automatic feel like you're still in charge.</h2>
+      <p class="story-lead">Every decision answered one question: would someone feel surprised by this charge? If the answer was yes, the design changed.</p>
+    </header>
+    <div class="story-prose">
+      <div class="approach-steps">
+        <div class="approach-step">
+          <h3>01 · Nothing starts on its own</h3>
+          <p>Both options start switched off, and their fields stay greyed out until someone flips the toggle. Nobody gets signed up for automatic charges by accident.</p>
+        </div>
+        <div class="approach-step">
+          <h3>02 · Let people choose how</h3>
+          <p>A set day suits people who budget by the month. A balance limit suits people whose usage swings, and turning on both gives extra cover.</p>
+        </div>
+        <div class="approach-step">
+          <h3>03 · Review before anything is charged</h3>
+          <p>The flow moves through three steps, with a progress bar showing where you are. Nothing is charged until people confirm on the summary, where every section has its own Edit link.</p>
+        </div>
+        <div class="approach-step">
+          <h3>04 · Say what happens next</h3>
+          <p>The summary spells out the result, such as "Next top-up of 30€ will be on the 15th." Pick a day that has already passed, and a hint explains that the first top-up moves to next month.</p>
+        </div>
+        <div class="approach-step">
+          <h3>05 · Make every mistake fixable</h3>
+          <p>Each error appears next to the field that needs it, naming the one thing missing. People fix it in a single step instead of hunting through the form.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flows" class="story-section">
+    <header class="story-head">
+      <p class="section-eyebrow">The flow</p>
+      <h2 class="story-title">From top-up settings to automatic top-up in five steps.</h2>
+      <p class="story-lead">People reach automatic top-up from the top-up page or a quick action. Missing details send them back to the step that needs fixing, never to the start.</p>
+    </header>
+    <figure class="flow-diagram">
+      <img src="/topup-flow@hi.png" width="1600" height="1000" alt="Automatic top-up flow: Top-up page, Set the rules, then All details filled? Yes goes to Choose payment, Review and confirm, and Saved in settings; No goes to Error, fix and retry, which loops back to Set the rules." />
+    </figure>
+  </section>
+
+  <section id="solution" class="story-section">
+    <header class="story-head">
+      <p class="section-eyebrow">Solution</p>
+      <h2 class="story-title">The screens.</h2>
+      <p class="story-lead">These are mid-fidelity wireframes, lightly adapted from the originals with the brand blurred. The final designs are under NDA.</p>
+    </header>
+    <div class="story-prose solution-block">
+      <h3>Choosing how to top up</h3>
+      <figure class="flow-diagram solution-figure">
+        <img src="/topup-solution-setup@hi.png" width="3287" height="1515" alt="Automatic top-up setup on desktop and mobile: by-date and by-threshold options, both switched off, with a filled by-date setup showing the chosen day and amount." />
+      </figure>
+      <p>Both options start off, and each one opens up only when its toggle is on. Amounts are big tap targets, not a dropdown, so the choice takes one tap.</p>
+    </div>
+
+    <div class="story-prose solution-block">
+      <h3>Reviewing before confirming</h3>
+      <figure class="flow-diagram solution-figure">
+        <img src="/topup-solution-summary@hi.png" width="3287" height="1515" alt="Automatic top-up summary on desktop and mobile: the rule in plain words and the payment account, with Edit links on each section and Back and Confirm buttons." />
+      </figure>
+      <p>The summary repeats the rule in plain words and shows the payment account. Every section can be edited without starting over.</p>
+    </div>
+    <div class="story-prose solution-block">
+      <h3>When something's missing</h3>
+      <figure class="flow-diagram solution-figure">
+        <img src="/topup-solution-error@hi.png" width="3287" height="1515" alt="Automatic top-up error state on desktop and mobile: a red error message sits next to the Day field, naming the one thing missing." />
+        <img class="solution-figure-stacked" src="/topup-solution-hint@hi.png" width="3287" height="1515" alt="Automatic top-up hint on desktop and mobile: a blue hint below the Day field explains that a past day moves the first top-up to next month." />
+      </figure>
+      <p>Each error names the one thing missing, right next to the field. Picking a past day shows a hint instead of an error, because it isn't a mistake.</p>
+    </div>
+    <div class="story-prose solution-block">
+      <h3>Managing it later</h3>
+      <figure class="flow-diagram solution-figure">
+        <img src="/topup-solution-settings@hi.png" width="3287" height="1515" alt="Automatic top-up saved in Top-Up settings on desktop and mobile: a success message confirms the setup, and the Automatic Top-Up card shows the rule and the account, with Edit and Delete." />
+      </figure>
+      <p>A success message confirms the setup, and it lives as a card in Top-Up settings. The card shows the rule and the account, with Edit and Delete one tap away.</p>
+    </div>
+
+  </section>
+
+  <section id="reflection" class="story-section">
+    <header class="story-head">
+      <p class="section-eyebrow">Reflection</p>
+      <h2 class="story-title">What I took away</h2>
+    </header>
+    <div class="story-prose">
+      <div class="approach-steps">
+        <div class="approach-step">
+          <h3>01 · Defaults are where trust is decided</h3>
+          <p>Whether automatic top-up felt safe came down to what was on before anyone touched it. Starting everything off did more for trust than any reassuring copy could.</p>
+        </div>
+        <div class="approach-step">
+          <h3>02 · Say the result, not the rule</h3>
+          <p>&quot;Next top-up of 30€ on the 15th&quot; is clearer than any combination of settings. Turning rules into plain outcomes became my default for anything automatic.</p>
+        </div>
+      </div>
+      <h3>What I'd do differently with AI now</h3>
+      <div class="approach-steps">
+        <div class="approach-step">
+          <h3>Test the rules with real usage</h3>
+          <p>I would use AI to simulate months of real balances and usage, to see which limits and amounts actually prevent an empty balance. That turns the threshold options into evidence instead of guesses.</p>
+        </div>
+        <div class="approach-step">
+          <h3>Write every message from one source</h3>
+          <p>I would keep every error, hint and summary line in one place and have AI check them for consistency in German and English. With this many states, a single source keeps the voice the same everywhere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="story-section">
+    <header class="story-head">
+      <h2 class="story-title">Want to see the final screens?</h2>
+      <p class="story-lead">The final designs are under NDA, so this case study uses adapted wireframes. I'm happy to walk you through the full work on a call.</p>
+    </header>
+    <a class="contact-cta" href="mailto:kanishkabalaji2002@gmail.com">Get in touch</a>
+  </section>
+</main>
+
+</div>
+
+
+<script>
+if(/\bembed=1\b/.test(location.search))document.documentElement.classList.add('embed');
+(function(){
+  var nav = document.querySelector('.sidebar-nav-links');
+  if(!nav) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+
+  function setActive(id){
+    links.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+    });
+  }
+
+  function scrollOffset(){
+    return window.matchMedia('(max-width:960px)').matches ? 72 : 24;
+  }
+
+  function currentSectionId(){
+    var y = window.scrollY + scrollOffset();
+    var id = sections.length ? sections[0].id : 'intro';
+    sections.forEach(function(sec){
+      var top = sec.getBoundingClientRect().top + window.scrollY;
+      if(top <= y + 2) id = sec.id;
+    });
+    return id;
+  }
+
+  function onScroll(){
+    setActive(currentSectionId());
+  }
+
+  function scrollToSectionId(id, smooth){
+    var target = document.getElementById(id);
+    if(!target) return false;
+    var top = target.getBoundingClientRect().top + window.scrollY - scrollOffset();
+    window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
+    setActive(id);
+    return true;
+  }
+
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      var hash = a.getAttribute('href');
+      if(!hash || hash.length < 2) return;
+      var id = hash.slice(1);
+      if(!document.getElementById(id)) return;
+      e.preventDefault();
+      scrollToSectionId(id, true);
+      if(window.history && window.history.replaceState){
+        window.history.replaceState(null, '', hash);
+      }
+    });
+  });
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('hashchange', function(){
+    if(location.hash && location.hash.length > 1){
+      scrollToSectionId(location.hash.slice(1), true);
+    }
+  });
+
+  if(location.hash && location.hash.length > 1){
+    requestAnimationFrame(function(){
+      scrollToSectionId(location.hash.slice(1), false);
+      onScroll();
+    });
+  } else {
+    onScroll();
+  }
+})();
+
+</script>
+</body>
+</html>

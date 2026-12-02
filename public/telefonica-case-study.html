@@ -477,6 +477,13 @@ main .intro-deck,
 main .brief-body {
   max-width: min(880px, 100%);
 }
+/* Hero: same type scale and layout as the Wroteback case study */
+.hero-title-row{align-items:flex-start}
+.hero-title-row .hero-case-title{margin:0;flex:0 1 auto;font-family:"DM Serif Display",serif !important;font-size:32px !important;font-weight:400 !important;line-height:1.15 !important;letter-spacing:-0.02em !important}
+.hero-case-tagline{font-family:"General Sans",sans-serif;font-size:15px;font-weight:400;line-height:1.5;color:#3c3c38;margin:0;flex:1 1 320px;min-width:0;width:100%;max-width:none;padding-top:.15em}
+.hero-panel-label{font-family:"General Sans",sans-serif;font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#5f5f5b;margin-bottom:8px}
+.hero-panel-value{font-family:"General Sans",sans-serif;font-size:15px;font-weight:400;line-height:1.65;color:#2a2a27}
+@media(max-width:640px){.hero-case-tagline{padding-top:0;flex:1 1 100%}}
 </style>
 </head>
 <body>

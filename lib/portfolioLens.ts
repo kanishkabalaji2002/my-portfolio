@@ -14,12 +14,12 @@ export function parseWorkLensParam(value: string | null | undefined): WorkLens |
 
 /**
  * Which project ids appear for each Work filter (order preserved).
- * - product: Wroteback, SafeYelli, Copart, Google Pay, Scout
+ * - product: Wroteback, CashForCars, SafeYelli, Google Pay, Automatic top-up, Scout
  * - shipped: Wroteback, Scout (Chrome extension, Web Store), Google Pay, SafeYelli (live product)
  * - ai-explorations: Direct Manipulation
  */
 const VISIBLE_IDS: Record<WorkLens, number[]> = {
-  product: [13, 1, 11, 5, 9],
+  product: [13, 11, 1, 5, 14, 9],
   shipped: [13, 9, 5, 1],
   "ai-explorations": [12],
 };
