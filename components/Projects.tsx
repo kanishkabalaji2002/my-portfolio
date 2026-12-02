@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { DM_Serif_Display, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { caseSerif } from "@/lib/fonts";
 import { publicBlobVideo } from "@/lib/publicBlobVideos";
 import { projectsForLens } from "@/lib/portfolioLens";
 import ScoutCardVideo from "@/components/ScoutCardVideo";
@@ -30,12 +31,6 @@ interface Project {
   mediaBg?: string;
 }
 
-
-/** Case study heading font (DM Serif Display) for Work card titles */
-const caseSerif = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: "400",
-});
 
 const cardFont = Inter({
   subsets: ["latin"],
