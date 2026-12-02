@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/site-footer.css" />
 <title>play : kanishka</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>
@@ -22,7 +24,7 @@
     width: 100%;
     min-height: 100%;
     background: var(--paper);
-    font-family: "General Sans", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 400;
     color: var(--ink);
   }
@@ -30,7 +32,7 @@
   /* ── Nav ── */
   nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: none; }
   .nav-inner { max-width: 1280px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .nav-logo { font-family: "General Sans", sans-serif; font-size: 16px; font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: -0.025em; transition: color 0.2s; }
+  .nav-logo { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: -0.025em; transition: color 0.2s; }
   .nav-logo:hover { color: var(--green); }
   .nav-links { margin-left: auto; display: flex; align-items: center; gap: 4px; }
   .nav-tab {
@@ -38,7 +40,7 @@
     align-items: center;
     border-radius: 9999px;
     padding: 8px 16px;
-    font-family: "General Sans", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 12px;
     font-weight: 400;
     color: var(--muted);
@@ -85,258 +87,192 @@
   }
   .nav-resume-menu a:hover { background: #f9fafb; }
   html.nav-embed nav { display: none !important; }
-  html.nav-embed .page { padding-top: 48px; }
-  @media (min-width: 768px) {
-    html.nav-embed .page { padding-top: 64px; }
-  }
 
   /* ── Page layout ── */
-  /* Match .nav-inner (1280 / 48px) */
   .page {
-    max-width: 1280px;
+    max-width: 720px;
     margin: 0 auto;
-    padding: 112px 48px 80px;
+    padding: 112px 24px 64px;
   }
 
-  /* Match Hero.tsx blockquote (“I design for one person…”) */
-  .play-intro {
-    max-width: 1100px;
-    margin: 0 auto 36px;
-    font-family: "General Sans", sans-serif;
-    font-size: clamp(1.05rem, 3.8vw, 1.7rem);
-    line-height: 1.375;
-    font-weight: 400;
-    color: #374151;
-    letter-spacing: -0.01em;
-    text-align: left;
-    text-wrap: pretty;
-    hyphens: none;
+  html.nav-embed .page {
+    padding: 32px 20px 48px;
   }
+
   @media (min-width: 768px) {
-    .play-intro { line-height: 1.5; }
-  }
-  @media (min-width: 1024px) {
-    .play-intro { line-height: 1.55; }
+    html.nav-embed .page {
+      padding: 40px 24px 56px;
+    }
   }
 
-  /* ── Gallery grid (masonry columns; centered in the page) ── */
-  .gallery {
-    columns: 3;
+  .writing-header {
+    margin-bottom: 8px;
+  }
+
+  .writing-header__title {
+    font-size: clamp(1.75rem, 4vw, 2.125rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+
+  .writing-header__bio {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 36rem;
+  }
+
+  /* ── Lab writing boxes: masonry 2-up (no row gaps) ── */
+  .medium-feed {
+    margin-top: 24px;
+    column-count: 1;
     column-gap: 14px;
-    column-fill: balance;
-    width: 100%;
-    max-width: 1100px;
-    margin-left: auto;
-    margin-right: auto;
   }
-  @media (max-width: 860px) { .gallery { columns: 2; max-width: 860px; } }
-  @media (max-width: 520px) { .gallery { columns: 1; max-width: 520px; } }
 
-  /* ── Base item ── */
-  .g-item {
+  @media (min-width: 640px) {
+    .medium-feed {
+      column-count: 2;
+    }
+  }
+
+  .medium-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
     break-inside: avoid;
-    margin-bottom: 14px;
-    border-radius: 10px;
-    overflow: hidden;
-    position: relative;
-    cursor: pointer;
-    border: 1px solid var(--border);
-    display: block;
+    -webkit-column-break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 0 0 14px;
+    display: inline-block;
+    width: 100%;
+  }
+
+
+  .medium-card__link {
+    display: flex;
+    flex-direction: column;
     text-decoration: none;
     color: inherit;
   }
 
-  /* ── Visual item (project with image/color) ── */
-  .g-visual .g-thumb {
-    width: 100%;
-    display: block;
-    transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  .medium-card__link:hover .medium-card__title {
+    opacity: 0.7;
   }
-  .g-item:hover .g-thumb { transform: scale(1.04); }
 
-  .g-visual .g-thumb-inner {
+  .medium-card__thumb {
     width: 100%;
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+    background: #f3f4f6;
+    border-radius: 12px;
+    position: relative;
+  }
+
+  .medium-card--portrait .medium-card__thumb { aspect-ratio: 4 / 5; }
+  .medium-card--landscape .medium-card__thumb { aspect-ratio: 16 / 10; }
+  .medium-card--wide .medium-card__thumb { aspect-ratio: 16 / 11; }
+  .medium-card--tall .medium-card__thumb { aspect-ratio: 3 / 4; }
+  .medium-card--square .medium-card__thumb { aspect-ratio: 5 / 4; }
+  .medium-card--compact .medium-card__thumb { aspect-ratio: 16 / 12; }
+
+  .medium-card__thumb img,
+  .medium-card__thumb video,
+  .medium-card__thumb iframe {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border: 0;
+  }
+
+  .medium-card__thumb iframe {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .medium-card__thumb--placeholder {
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
-  }
-  .g-visual .g-thumb-inner img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
-  .g-item:hover .g-thumb-inner img { transform: scale(1.04); }
-
-  .g-visual .g-thumb-inner--video {
-    display: block;
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #0f0f0f;
-    overflow: hidden;
-  }
-  .g-visual .g-thumb-inner--video iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    pointer-events: none;
-  }
-  .g-visual .g-thumb-inner--video video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    object-fit: cover;
-    display: block;
-    pointer-events: none;
-    transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
-  .g-item:hover .g-thumb-inner--video video {
-    transform: scale(1.04);
-  }
-
-  /* overlay on visual items */
-  .g-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(17,24,39,0.78) 0%, rgba(17,24,39,0.08) 55%, transparent 100%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 16px 14px 14px;
-  }
-  .g-item:hover .g-overlay { opacity: 1; }
-  .g-overlay-tag {
-    font-family: "General Sans", sans-serif;
-    font-size: 8px;
-    font-weight: 600;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.55);
-    margin-bottom: 4px;
-  }
-  .g-overlay-title {
-    font-family: "General Sans", sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: #fff;
-    line-height: 1.35;
-  }
-  .g-arrow {
-    position: absolute;
-    top: 10px; right: 10px;
-    width: 26px; height: 26px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.3);
-    display: flex; align-items: center; justify-content: center;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
     font-size: 11px;
-    color: #fff;
-    font-family: "General Sans", sans-serif;
-  }
-  .g-item:hover .g-arrow { opacity: 1; }
-
-  /* stub below visual items */
-  .g-stub {
-    padding: 9px 12px 11px;
-    border-top: 1px solid var(--border);
-    background: var(--paper);
-  }
-  .g-stub-title {
-    font-family: "General Sans", sans-serif;
-    font-size: 11.5px;
-    line-height: 1.45;
-    color: var(--ink);
     font-weight: 600;
-  }
-  .g-stub-tag {
-    font-family: "General Sans", sans-serif;
-    font-size: 9px;
-    color: var(--faint);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-top: 4px;
+    color: #9ca3af;
+    text-align: center;
+    padding: 8px;
+    line-height: 1.3;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
   }
 
-  /* ── Article item (text-only, inverts on hover) ── */
-  .g-article {
-    background: var(--paper);
-    padding: 20px 18px 18px;
-    min-height: 130px;
+  .medium-card__body {
+    padding: 10px 2px 0;
+  }
+
+  .medium-card__author,
+  .medium-card__subtitle {
+    display: none;
+  }
+
+  .medium-card__title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: #111827;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: opacity 0.15s ease;
+  }
+
+  .medium-card__meta {
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: background 0.22s ease;
-  }
-  .g-article:hover { background: var(--ink); }
-
-  .g-article-tag {
-    font-family: "General Sans", sans-serif;
-    font-size: 8px;
-    font-weight: 600;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-    color: var(--green);
-    transition: color 0.22s ease;
-  }
-  .g-article:hover .g-article-tag { color: #9aacdc; }
-
-  .g-article-title {
-    font-family: "General Sans", sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.4;
-    margin-top: 9px;
-    transition: color 0.22s ease;
-  }
-  .g-article:hover .g-article-title { color: #fff; }
-
-  .g-article-meta {
-    font-family: "General Sans", sans-serif;
-    font-size: 9px;
-    color: var(--faint);
-    margin-top: 12px;
-    transition: color 0.22s ease;
-  }
-  .g-article:hover .g-article-meta { color: rgba(255,255,255,0.35); }
-
-  /* ── Section divider ── */
-  .section-divider {
-    margin: 56px 0 40px;
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-  }
-  .section-divider h2 {
-    font-family: "General Sans", sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-    letter-spacing: -0.01em;
-  }
-  .section-divider p {
-    font-family: "General Sans", sans-serif;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
     font-size: 12px;
-    font-weight: 400;
-    color: var(--muted);
+    color: #6b6b6b;
   }
-  .section-divider-line {
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-    margin-left: 8px;
-    align-self: center;
+
+  .medium-card__meta-dot {
+    color: #c4c4c4;
+  }
+
+  .medium-more {
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 4px 0 0;
+    display: inline-block;
+    width: 100%;
+    padding: 8px 0 4px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #6b6b6b;
+    text-align: center;
+  }
+
+  .medium-more a {
+    color: #242424;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #d1d5db;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .medium-more a:hover {
+    text-decoration-color: #242424;
   }
 
 </style>
@@ -352,7 +288,7 @@
     <a class="nav-logo" href="/" target="_top" rel="noopener">Kanishka Balaji</a>
     <div class="nav-links">
       <a class="nav-tab" href="/#work" target="_top" rel="noopener">Work</a>
-      <a class="nav-tab is-active" href="/play" target="_top" rel="noopener">Writing</a>
+      <a class="nav-tab is-active" href="/play" target="_top" rel="noopener">Lab</a>
       <a class="nav-tab" href="/about" target="_top" rel="noopener">About</a>
       <details class="nav-resume">
         <summary class="nav-tab nav-resume-summary">
@@ -360,7 +296,7 @@
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="nav-resume-menu">
-          <a href="/resume" target="_top" rel="noopener">View Online</a>
+          <a href="/about#resume" target="_top" rel="noopener">View Online</a>
           <a href="https://drive.google.com/file/d/1Wi-JJnj_sCc7eBWzbIc9209QFb-eRGpC/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download</a>
         </div>
       </details>
@@ -370,220 +306,216 @@
 
 <div class="page">
 
-  <p class="play-intro">My little corner of the internet where I write notes</p>
+  <header class="writing-header">
+    <h1 class="writing-header__title">Lab</h1>
+    <p class="writing-header__bio">Experiments, side builds, and writing on design.</p>
+  </header>
 
-  <!-- Gallery grid -->
-  <div class="gallery">
+  <div class="medium-feed">
 
-    <!-- Article 1: tall-ish color block + text -->
-    <a class="g-item g-visual" data-play-kind="article" href="https://medium.com/@kanishkabalaji2002/how-ai-tools-are-shaping-and-shaking-my-design-workflow-7c3459acb9fa" target="_blank" rel="noopener noreferrer">
-      <div class="g-thumb">
-        <div class="g-thumb-inner" style="aspect-ratio:16/9;">
-          <img src="/play/ai-design-workflow.png" alt="Illustration of a robotic hand reaching toward a monitor in a futuristic design workspace, teal and coral tones." loading="lazy" decoding="async" />
+    <article class="medium-card medium-card--landscape">
+      <a class="medium-card__link" href="https://medium.com/@kanishkabalaji2002/how-ai-tools-are-shaping-and-shaking-my-design-workflow-7c3459acb9fa" target="_blank" rel="noopener noreferrer">
+        <div class="medium-card__thumb">
+          <img src="/play/ai-design-workflow.png" alt="" loading="lazy" decoding="async" />
         </div>
-      </div>
-      <div class="g-overlay">
-        <span class="g-overlay-tag">Design</span>
-        <span class="g-overlay-title">How AI Tools Are Shaping (and Shaking) My Design Workflow</span>
-      </div>
-      <div class="g-arrow">↗</div>
-      <div class="g-stub">
-        <div class="g-stub-title">How AI Tools Are Shaping (and Shaking) My Design Workflow</div>
-        <div class="g-stub-tag">Design</div>
-      </div>
-    </a>
-
-    <!-- Article 2 -->
-    <a class="g-item g-visual" data-play-kind="article" href="https://medium.com/@kanishkabalaji2002/designing-for-everyone-why-taking-an-accessibility-course-changed-how-i-think-about-ux-b6525fa66838" target="_blank" rel="noopener noreferrer">
-      <div class="g-thumb">
-        <div class="g-thumb-inner" style="aspect-ratio:2/1;">
-          <img src="/play/designing-for-everyone.png" alt="Colorful grid of eight icons representing digital accessibility: cognitive, hearing, visual, motor, web, mobile, and communication." loading="lazy" decoding="async" />
+        <div class="medium-card__body">
+          <h2 class="medium-card__title">How AI Tools Are Shaping (and Shaking) My Design Workflow</h2>
+          <div class="medium-card__meta">
+            <span>Design</span>
+            <span class="medium-card__meta-dot" aria-hidden="true">·</span>
+            <span>Read on Medium</span>
+          </div>
         </div>
-      </div>
-      <div class="g-overlay">
-        <span class="g-overlay-tag">UX</span>
-        <span class="g-overlay-title">Designing for Everyone: Why Taking an Accessibility Course Changed How I Think About UX</span>
-      </div>
-      <div class="g-arrow">↗</div>
-      <div class="g-stub">
-        <div class="g-stub-title">Designing for Everyone: Why Taking an Accessibility Course Changed How I Think About UX</div>
-        <div class="g-stub-tag">Article</div>
-      </div>
-    </a>
+      </a>
+    </article>
 
-    <!-- Article: What is UX Research, Really? -->
-    <a class="g-item g-visual" data-play-kind="article" href="https://medium.com/@kanishkabalaji2002/what-is-ux-research-really-4cf4bd8e917f" target="_blank" rel="noopener noreferrer">
-      <div class="g-thumb">
-        <div class="g-thumb-inner" style="aspect-ratio:2/1;">
-          <img src="/play/ux-research-really.png" alt="Isometric illustration of UX research tools: magnifying glass, notebook, pen, sticky notes, and colorful cubes on a light blue background with blue shadows." loading="lazy" decoding="async" />
+    <article class="medium-card medium-card--compact">
+      <a class="medium-card__link" href="/notelify" target="_top" rel="noopener noreferrer">
+        <div class="medium-card__thumb" style="background:#f5f4f0">
+          <video
+            src="/notelify-work-card-recording.mp4"
+            poster="/notelify-work-card-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="Notelify preview"
+          ></video>
         </div>
-      </div>
-      <div class="g-overlay">
-        <span class="g-overlay-tag">UX Research</span>
-        <span class="g-overlay-title">What is UX Research, Really?</span>
-      </div>
-      <div class="g-arrow">↗</div>
-      <div class="g-stub">
-        <div class="g-stub-title">What is UX Research, Really?</div>
-        <div class="g-stub-tag">Article</div>
-      </div>
-    </a>
-
-    <!-- Article 4 -->
-    <a class="g-item g-visual" data-play-kind="article" href="https://medium.com/@kanishkabalaji2002/the-difference-between-ux-research-and-ux-design-6c9d659c46ce" target="_blank" rel="noopener noreferrer">
-      <div class="g-thumb">
-        <div class="g-thumb-inner" style="aspect-ratio:1024/834;">
-          <img src="/play/ux-research-vs-ux-design.png" alt="Infographic comparing UX Researcher and UX Designer: split brain and lightbulb graphic with skills, activities, and backgrounds for each role." loading="lazy" decoding="async" />
+        <div class="medium-card__body">
+          <h2 class="medium-card__title">Notelify</h2>
+          <div class="medium-card__meta">
+            <span>UX research</span>
+            <span class="medium-card__meta-dot" aria-hidden="true">·</span>
+            <span>Claude AI</span>
+          </div>
         </div>
-      </div>
-      <div class="g-overlay">
-        <span class="g-overlay-tag">UX</span>
-        <span class="g-overlay-title">The Difference Between UX Research and UX Design</span>
-      </div>
-      <div class="g-arrow">↗</div>
-      <div class="g-stub">
-        <div class="g-stub-title">The Difference Between UX Research and UX Design</div>
-        <div class="g-stub-tag">Article</div>
-      </div>
-    </a>
+      </a>
+    </article>
 
-    <!-- Article 5 -->
-    <a class="g-item g-visual" data-play-kind="article" href="https://medium.com/@kanishkabalaji2002/applying-to-the-mhci-d-program-at-uw-part-1-4ec8de04bc01" target="_blank" rel="noopener noreferrer">
-      <div class="g-thumb">
-        <div class="g-thumb-inner" style="aspect-ratio:4/3;">
-          <img src="/play/mhcid-uw-part1.png" alt="At the University of Washington campus: seated at the base of the large W statue, brick plaza and trees behind." loading="lazy" decoding="async" style="object-position:center 35%;" />
+    <article class="medium-card medium-card--landscape">
+      <a class="medium-card__link" href="https://medium.com/@kanishkabalaji2002/designing-for-everyone-why-taking-an-accessibility-course-changed-how-i-think-about-ux-b6525fa66838" target="_blank" rel="noopener noreferrer">
+        <div class="medium-card__thumb">
+          <img src="/play/designing-for-everyone.png" alt="" loading="lazy" decoding="async" />
         </div>
-      </div>
-      <div class="g-overlay">
-        <span class="g-overlay-tag">Grad School</span>
-        <span class="g-overlay-title">Applying to the MHCI+D Program at UW: Part 1</span>
-      </div>
-      <div class="g-arrow">↗</div>
-      <div class="g-stub">
-        <div class="g-stub-title">Applying to the MHCI+D Program at UW: Part 1</div>
-        <div class="g-stub-tag">Article</div>
-      </div>
-    </a>
-
-    <!-- Article: MHCI+D at UW Part 2 -->
-    <a class="g-item g-visual" data-play-kind="article" href="https://medium.com/@kanishkabalaji2002/applying-to-the-mhci-d-program-at-uw-part-2-ff9e96c1f892" target="_blank" rel="noopener noreferrer">
-      <div class="g-thumb">
-        <div class="g-thumb-inner" style="aspect-ratio:4/3;">
-          <img src="/play/mhcid-uw-part2.png" alt="Rainier Vista at the University of Washington in autumn: Drumheller Fountain, fall foliage, and Mount Rainier in the distance." loading="lazy" decoding="async" style="object-position:center center;" />
+        <div class="medium-card__body">
+          <h2 class="medium-card__title">Designing for Everyone: Why Taking an Accessibility Course Changed How I Think About UX</h2>
+          <div class="medium-card__meta">
+            <span>UX</span>
+            <span class="medium-card__meta-dot" aria-hidden="true">·</span>
+            <span>Read on Medium</span>
+          </div>
         </div>
-      </div>
-      <div class="g-overlay">
-        <span class="g-overlay-tag">Grad School</span>
-        <span class="g-overlay-title">Applying to the MHCI+D Program at UW: Part 2</span>
-      </div>
-      <div class="g-arrow">↗</div>
-      <div class="g-stub">
-        <div class="g-stub-title">Applying to the MHCI+D Program at UW: Part 2</div>
-        <div class="g-stub-tag">Article</div>
-      </div>
-    </a>
+      </a>
+    </article>
 
-    <!-- Article 6 -->
-    <a class="g-item g-article" data-play-kind="article" href="https://medium.com/@kanishkabalaji2002/i-thought-getting-into-mhci-d-was-the-hard-part-i-was-wrong-f92baf38af42" target="_blank" rel="noopener noreferrer">
-      <div>
-        <span class="g-article-tag">Grad School</span>
-        <p class="g-article-title">I Thought Getting Into MHCI+D Was the Hard Part. I Was Wrong.</p>
-      </div>
-      <span class="g-article-meta">Article</span>
-    </a>
+    <article class="medium-card medium-card--landscape">
+      <a class="medium-card__link" href="/direct-manipulation" target="_top" rel="noopener noreferrer">
+        <div class="medium-card__thumb" style="background:#f4f4f2">
+          <video
+            src="/direct-manipulation-hero.mp4"
+            poster="/direct-manipulation-hero-poster.png"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="Direct Manipulation preview"
+          ></video>
+        </div>
+        <div class="medium-card__body">
+          <h2 class="medium-card__title">Direct Manipulation</h2>
+          <div class="medium-card__meta">
+            <span>Vite plugin</span>
+            <span class="medium-card__meta-dot" aria-hidden="true">·</span>
+            <span>Live preview</span>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <article class="medium-card medium-card--wide">
+      <a class="medium-card__link" href="https://medium.com/@kanishkabalaji2002/what-is-ux-research-really-4cf4bd8e917f" target="_blank" rel="noopener noreferrer">
+        <div class="medium-card__thumb">
+          <img src="/play/ux-research-really.png" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="medium-card__body">
+          <h2 class="medium-card__title">What is UX Research, Really?</h2>
+          <div class="medium-card__meta">
+            <span>UX Research</span>
+            <span class="medium-card__meta-dot" aria-hidden="true">·</span>
+            <span>Read on Medium</span>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <article class="medium-card medium-card--landscape">
+      <a class="medium-card__link" href="https://devpost.com/software/crave-nx2e7r" target="_blank" rel="noopener noreferrer">
+        <div class="medium-card__thumb" style="background:#0b1020">
+          <iframe
+            src="https://www.youtube.com/embed/tBODXzcn_2s?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=tBODXzcn_2s&amp;playsinline=1&amp;controls=0&amp;modestbranding=1&amp;rel=0"
+            title="Crave preview"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            loading="lazy"
+            tabindex="-1"
+            aria-hidden="true"
+          ></iframe>
+        </div>
+        <div class="medium-card__body">
+          <h2 class="medium-card__title">Crave</h2>
+          <div class="medium-card__meta">
+            <span>Product design</span>
+            <span class="medium-card__meta-dot" aria-hidden="true">·</span>
+            <span>FigBuild 2025</span>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <article class="medium-card medium-card--square">
+      <a class="medium-card__link" href="https://medium.com/@kanishkabalaji2002/the-difference-between-ux-research-and-ux-design-6c9d659c46ce" target="_blank" rel="noopener noreferrer">
+        <div class="medium-card__thumb">
+          <img src="/play/ux-research-vs-ux-design.png" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="medium-card__body">
+          <h2 class="medium-card__title">The Difference Between UX Research and UX Design</h2>
+          <div class="medium-card__meta">
+            <span>UX</span>
+            <span class="medium-card__meta-dot" aria-hidden="true">·</span>
+            <span>Read on Medium</span>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <article class="medium-card medium-card--compact">
+      <a class="medium-card__link" href="https://medium.com/@kanishkabalaji2002/applying-to-the-mhci-d-program-at-uw-part-1-4ec8de04bc01" target="_blank" rel="noopener noreferrer">
+        <div class="medium-card__thumb">
+          <img src="/play/mhcid-uw-part1.png" alt="" loading="lazy" decoding="async" style="object-position:center 35%;" />
+        </div>
+        <div class="medium-card__body">
+          <h2 class="medium-card__title">Applying to the MHCI+D Program at UW: Part 1</h2>
+          <div class="medium-card__meta">
+            <span>Grad School</span>
+            <span class="medium-card__meta-dot" aria-hidden="true">·</span>
+            <span>Read on Medium</span>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <p class="medium-more">
+      Want to read more? <a href="https://medium.com/@kanishkabalaji2002" target="_blank" rel="noopener noreferrer">Here&apos;s my Medium</a>.
+    </p>
 
   </div>
 </div>
 
 
-<!-- Contact Section (matches app ContactSection) -->
-<section style="background:#ffffff;padding:56px 16px;">
-  <div style="max-width:680px;margin:0 auto;padding:0;">
-    <h2 style="font-family:'General Sans',sans-serif;font-size:clamp(22px,5vw,42px);font-weight:600;color:#111827;letter-spacing:-0.03em;margin-bottom:clamp(24px,6vw,40px);">Let&apos;s talk design. Or food. Preferably both.</h2>
-    <div style="background:#fff;border-radius:16px;padding:clamp(20px,5vw,32px);">
-      <div data-matcha-chat data-bounce-name="bounce"></div>
-    </div>
-    <div style="margin-top:32px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;">
-        <span style="font-family:'General Sans',sans-serif;font-size:14px;color:#9ca3af;">Mail</span>
-        <a href="mailto:kanishkabalaji2002@gmail.com" style="font-family:'General Sans',sans-serif;font-size:14px;color:#111827;text-decoration:none;">kanishkabalaji2002@gmail.com</a>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;">
-        <span style="font-family:'General Sans',sans-serif;font-size:14px;color:#9ca3af;">Socials</span>
-        <div style="display:flex;gap:12px;align-items:center;">
-          <a href="https://linkedin.com/in/kanishkabalaji" target="_blank" rel="noopener noreferrer" style="font-family:'General Sans',sans-serif;font-size:14px;color:#111827;font-weight:600;text-decoration:underline;">LinkedIn</a>
-          <span style="color:#9ca3af;">·</span>
-          <a href="https://medium.com/@kanishkabalaji2002" target="_blank" rel="noopener noreferrer" style="font-family:'General Sans',sans-serif;font-size:14px;color:#111827;font-weight:600;text-decoration:underline;">Medium</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Footer (matches app Footer) -->
-<footer class="play-page-footer">
-  <div class="play-page-footer__inner">
-    <p class="play-page-footer__copy">© 2026 Kanishka Balaji. Designed, coded, and built with care.</p>
-    <div class="play-page-footer__links">
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <h2 class="site-footer__title">Let&apos;s talk</h2>
+    <p class="site-footer__lede">I&apos;d love to hear about what you&apos;re building.</p>
+    <div class="site-footer__links">
+      <a href="mailto:kanishkabalaji2002@gmail.com">kanishkabalaji2002@gmail.com</a>
       <a href="https://linkedin.com/in/kanishkabalaji" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://medium.com/@kanishkabalaji2002" target="_blank" rel="noopener noreferrer">Medium</a>
-      <a href="mailto:kanishkabalaji2002@gmail.com">Email</a>
     </div>
   </div>
 </footer>
-<style>
-@keyframes bounce {
-  0%, 60%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-5px); }
-}
-.play-page-footer {
-  padding: 3rem 0;
-  background: #fff;
-}
-.play-page-footer__inner {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-@media (min-width: 768px) {
-  .play-page-footer__inner {
-    flex-direction: row;
+
+<script>
+(function () {
+  if (!/\bembed=1\b/.test(location.search)) return;
+
+  function postHeight() {
+    var height = Math.max(
+      document.documentElement.scrollHeight,
+      document.body.scrollHeight,
+      document.documentElement.offsetHeight
+    );
+    parent.postMessage({ type: "portfolio-iframe-height", height: height }, "*");
   }
-}
-.play-page-footer__copy {
-  margin: 0;
-  color: #6b7280;
-  font-size: 0.875rem;
-  text-align: center;
-  font-family: "General Sans", sans-serif;
-}
-@media (min-width: 768px) {
-  .play-page-footer__copy {
-    text-align: left;
+
+  window.addEventListener("load", postHeight);
+  window.addEventListener("resize", postHeight);
+
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(postHeight).observe(document.documentElement);
   }
-}
-.play-page-footer__links {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
-.play-page-footer__links a {
-  font-family: "General Sans", sans-serif;
-  color: #9ca3af;
-  font-size: 0.875rem;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-.play-page-footer__links a:hover {
-  color: #000000;
-}
-</style>
-<script src="/matcha-chat.js"></script>
+
+  document.querySelectorAll("img, video").forEach(function (el) {
+    if (el.tagName === "IMG" && !el.complete) {
+      el.addEventListener("load", postHeight, { once: true });
+    }
+    if (el.tagName === "VIDEO") {
+      el.addEventListener("loadeddata", postHeight, { once: true });
+    }
+  });
+})();
+</script>
 
 </body>
 </html>

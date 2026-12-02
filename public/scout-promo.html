@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0f172a" />
 <title>Scout: Promo</title>
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,600&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -16,7 +18,7 @@
     --slate: #0f172a;
     --slate2: #1e293b;
     --green-dim: rgba(27, 42, 107, 0.25);
-    --font: "General Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   }
   html, body {
     height: 100%;
@@ -164,7 +166,7 @@
     border-radius: 6px;
     background: #111827;
     text-align: left;
-    font-family: ui-monospace, monospace;
+    font-family: var(--font);
   }
   .browser-page {
     position: relative;

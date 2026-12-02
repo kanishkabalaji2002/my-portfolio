@@ -1,13 +1,19 @@
 "use client";
 
+import { Inter } from "next/font/google";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 
-import { ResumeDropdown } from "@/components/ResumeDropdown";
+import { RESUME_PDF_URL } from "@/lib/resumeUrl";
 import type { WorkLens } from "@/lib/portfolioLens";
 import { parseWorkLensParam } from "@/lib/portfolioLens";
 import { readScoutReturnLens } from "@/lib/scoutReturnLens";
+
+const navFont = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
 
 /** Match `public/play.html`: `/about` and `/about/` both count as About. */
 function normalizePath(pathname: string | null): string {
@@ -24,7 +30,6 @@ type NavbarChromeProps = {
 
 function NavbarChrome({ homeHref, workHref }: NavbarChromeProps) {
   const path = normalizePath(usePathname());
-  const [resumeMenuOpen, setResumeMenuOpen] = useState(false);
 
   const isWork = path === "/";
   const isPlay = path === "/play";
@@ -36,15 +41,13 @@ function NavbarChrome({ homeHref, workHref }: NavbarChromeProps) {
   const inactiveTabClass = "text-gray-500 hover:bg-gray-50 hover:text-gray-900";
 
   const routeTabClass = (routeActive: boolean) =>
-    `${tabBaseClass} ${resumeMenuOpen ? inactiveTabClass : routeActive ? activeTabClass : inactiveTabClass}`;
+    `${tabBaseClass} ${routeActive ? activeTabClass : inactiveTabClass}`;
 
-  const routeAriaCurrent = (routeActive: boolean) =>
-    !resumeMenuOpen && routeActive ? ("page" as const) : undefined;
+  const routeAriaCurrent = (routeActive: boolean) => (routeActive ? ("page" as const) : undefined);
 
   return (
     <nav
-      className="fixed top-0 right-0 left-0 z-50 overflow-visible bg-white/95 backdrop-blur-sm"
-      style={{ fontFamily: "'General Sans', sans-serif" }}
+      className={`${navFont.className} fixed top-0 right-0 left-0 z-50 overflow-visible bg-white/95 backdrop-blur-sm`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 overflow-visible px-4 py-3 sm:px-6 sm:py-4 md:px-12">
         <Link
@@ -63,13 +66,20 @@ function NavbarChrome({ homeHref, workHref }: NavbarChromeProps) {
             className={`${routeTabClass(isPlay)} whitespace-nowrap`}
             aria-current={routeAriaCurrent(isPlay)}
           >
-            Writing
+            Lab
           </Link>
           <Link href="/about" className={routeTabClass(isAbout)} aria-current={routeAriaCurrent(isAbout)}>
             About
           </Link>
 
-          <ResumeDropdown onOpenChange={setResumeMenuOpen} />
+          <a
+            href={RESUME_PDF_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={routeTabClass(false)}
+          >
+            Resume
+          </a>
         </div>
       </div>
     </nav>

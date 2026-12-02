@@ -1,5 +1,5 @@
 export type MeBookEntry =
-  | { id: string; kind: "video"; src: string; title: string; body: string }
+  | { id: string; kind: "video"; src: string; srcFallback?: string; title: string; body: string }
   | { id: string; kind: "imageCard"; image: string; title: string; body: string }
   | {
       id: string;
@@ -15,7 +15,8 @@ export const ME_BOOK_ENTRIES: MeBookEntry[] = [
   {
     id: "podcast",
     kind: "video",
-    src: "/podcast.MOV",
+    src: "/podcast.mp4",
+    srcFallback: "/podcast.MOV",
     title: "Podcast host on mental health & storytelling",
     body: "Builds empathy, active listening, and comfort with difficult conversations.",
   },

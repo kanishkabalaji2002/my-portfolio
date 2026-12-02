@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wroteback: UX Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet"><style>
+  .case-study { color: #32404F; }
+
+  .case-study h1 { font-family: "DM Serif Display", serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 400; }
+  .case-study h2 { font-family: "DM Serif Display", serif; font-size: 28px; line-height: 1.2;  letter-spacing: -0.02em; font-weight: 400; }
+  .case-study h3 { font-family: "DM Serif Display", serif; font-size: 18px; line-height: 1.5;  letter-spacing: -0.02em; font-weight: 400; }
+
+  .case-study p,
+  .case-study li { font-family: "General Sans", sans-serif; font-size: 15px; line-height: 1.5; font-weight: 400; color: rgba(50, 64, 79, 0.8); }
+
+  .case-study .label { font-size: 15px; color: rgba(50, 64, 79, 0.8); }
+  .case-study .value { font-size: 15px; color: #32404F; }
+  :root {
+    --font-sans: 'Inter', sans-serif;
+    --font-inter: 'Inter', sans-serif;
+    --yellow: #F5C518;
+    --yellow-light: #FFF8D6;
+    --yellow-dark: #D4A800;
+    --black: #111110;
+    --text: #1a1a18;
+    --dark: #1A1A1A;
+    --mid: #3c3c38;
+    --muted: #888884;
+    --border: #e8e8e4;
+    --surface: #F9F9F7;
+    --white: #FFFFFF;
+    --bg: #ffffff;
+    --sidebar-w: 260px;
+    --content-max: 880px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  video {
+    pointer-events: none !important;
+    -webkit-touch-callout: none;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    font-family: var(--font-inter);
+    background: #ffffff;
+  }
+
+  body {
+    font-family: var(--font-inter);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 17px;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .main strong,
+  .main b {
+    font-weight: 600;
+  }
+
+  em {
+    font-family: inherit;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .layout {
+    display: flex;
+    align-items: flex-start;
+    min-height: 0;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    left: auto;
+    width: var(--sidebar-w);
+    height: 100vh;
+    flex-shrink: 0;
+    padding: 28px 20px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--white);
+    z-index: 100;
+    overflow-y: auto;
+  }
+
+  .sidebar-back {
+    flex-shrink: 0;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-inter);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 0;
+    margin-bottom: 8px;
+    border: none;
+    background: none;
+    transition: color 0.2s;
+    letter-spacing: 0.01em;
+  }
+
+  .sidebar-back:hover {
+    color: var(--text);
+  }
+
+  .sidebar-nav-links {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+    min-height: 0;
+    padding: 20px 0 28px;
+    overflow-y: auto;
+  }
+
+  .sidebar-nav-links a {
+    font-family: var(--font-inter);
+    font-size: 16px;
+    font-weight: 400;
+    color: #aaaaaa;
+    text-decoration: none;
+    padding: 8px 0;
+    display: block;
+    width: 100%;
+    text-align: left;
+    letter-spacing: 0;
+    transition: color 0.2s;
+    background: none;
+    border-radius: 0;
+    line-height: 1.35;
+  }
+
+  .sidebar-nav-links a:hover,
+  .sidebar-nav-links a.active {
+    color: var(--text);
+  }
+
+  .sidebar-nav-links a.active {
+    font-weight: 600;
+    background: none;
+  }
+
+  .main {
+    margin-left: 0;
+    min-width: 0;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  section#hero {
+    padding: 0;
+    background: var(--white);
+    border-bottom: none;
+  }
+
+  .hero {
+    background: var(--white);
+    color: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-video-stage {
+    padding: 48px 52px 28px;
+    background: var(--white);
+    display: block;
+  }
+
+  .hero-video-inner {
+    width: 100%;
+    max-width: min(var(--content-max), 100%);
+    margin: 0;
+  }
+
+  .hero-video-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: min(72vh, 820px);
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--surface);
+    border: none;
+    position: relative;
+  }
+
+  .hero-video-wrap video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center center;
+    background: transparent;
+    border-radius: 16px;
+    pointer-events: none;
+    -webkit-touch-callout: none;
+  }
+
+  .video-click-shield {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: transparent;
+    pointer-events: auto;
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .hero-detail-panel {
+    border-top: none;
+    border-bottom: none;
+    background: var(--white);
+    padding: 28px 52px 44px;
+  }
+
+  .hero-detail-inner {
+    max-width: min(var(--content-max), 100%);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: clamp(18px, 3vw, 42px);
+    margin-bottom: 14px;
+  }
+
+  .hero-title-row .hero-case-title {
+    margin: 0;
+    flex: 0 1 auto;
+  }
+
+  .hero-case-tagline {
+    font-family: var(--font-inter);
+    font-size: clamp(17px, 2vw, 19px);
+    font-weight: 400;
+    line-height: 1.65;
+    color: #5f5f5b;
+    margin: 0;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+    padding-top: 0.15em;
+  }
+
+  @media (max-width: 640px) {
+    .hero-case-tagline {
+      padding-top: 0;
+      flex: 1 1 100%;
+    }
+  }
+
+  .hero-case-title {
+    font-family: var(--font-inter);
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    margin: 0;
+  }
+
+  .hero-detail-meta-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    margin-top: 36px;
+    padding-top: 36px;
+    border-top: 1px solid var(--border);
+  }
+
+  #hero .hero-aside-list {
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  #hero .hero-aside-list li {
+    font-family: var(--font-inter);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.72;
+    color: #4a4a46;
+    padding-left: 1.05em;
+    position: relative;
+  }
+
+  #hero .hero-aside-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--black);
+    opacity: 0.22;
+  }
+
+  #hero .hero-meta-footer {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  #hero .hero-aside-block {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  #hero .hero-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px 32px;
+    align-items: start;
+  }
+
+  .hero-panel-label {
+    font-family: var(--font-inter);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .hero-panel-value {
+    font-family: var(--font-inter);
+    font-size: 17px;
+    font-weight: 400;
+    color: #3c3c38;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 960px) {
+    .hero-video-stage {
+      padding: 32px 24px 20px;
+    }
+    .hero-video-wrap {
+      aspect-ratio: 16 / 9;
+      max-height: 56vh;
+    }
+    .hero-detail-panel {
+      padding: 28px 24px 40px;
+    }
+    section:not(#hero) {
+      padding: 48px 24px;
+    }
+    #hero .hero-meta-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    #hero .hero-meta-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  section {
+    padding: 64px 52px;
+    border-bottom: none;
+    position: relative;
+  }
+
+  section#hero {
+    padding: 0;
+  }
+
+  section:last-of-type { border-bottom: none; }
+
+  .section-inner {
+    max-width: min(var(--content-max), 100%);
+    margin: 0;
+  }
+
+  .display {
+    font-family: var(--font-inter);
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  .display em {
+    font-style: normal;
+    color: var(--black);
+    font-weight: 600;
+  }
+
+  #hero .hero-glance {
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  #hero .hero-glance .section-label {
+    margin-bottom: 14px;
+  }
+
+  #hero .hero-glance-title {
+    margin-bottom: 16px;
+  }
+
+  #hero .hero-glance-story {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--mid);
+    margin-bottom: 0;
+    max-width: none;
+  }
+
+  .body-text {
+    font-family: var(--font-inter);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.78;
+    color: var(--mid);
+    margin: 0 0 18px;
+  }
+
+  .lead {
+    font-family: var(--font-inter);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.78;
+    color: var(--mid);
+    margin: 0 0 18px;
+  }
+
+  .section-label {
+    font-family: var(--font-inter);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  section.alt { background: #fff; }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  .hero-video-stage { animation: slideUpFade 0.75s cubic-bezier(0.22,1,0.36,1) 0.05s both; }
+  .hero-case-title { animation: slideUpFade 0.75s cubic-bezier(0.22,1,0.36,1) 0.12s both; }
+  .hero-case-tagline { animation: slideUpFade 0.75s cubic-bezier(0.22,1,0.36,1) 0.18s both; }
+  .hero-detail-meta-stack { animation: slideUpFade 0.75s cubic-bezier(0.22,1,0.36,1) 0.36s both; }
+
+  @keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .sidebar-nav-links a.active {
+    font-weight: 600;
+  }
+  .sidebar-nav-links a.newly-active {
+    color: var(--text);
+  }
+
+  .section-placeholder {
+    font-family: var(--font-inter);
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Overview + Solution section blocks */
+  .overview-blocks,
+  .solution-blocks {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .overview-block,
+  .solution-block {
+    padding: 24px 0 0;
+    border-top: none;
+  }
+
+  @media (max-width: 760px) {
+    .overview-blocks,
+    .solution-blocks {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .overview-block,
+    .solution-block {
+      padding: 24px 0;
+    }
+  }
+
+  .overview-block h3,
+  .solution-block h3 {
+    margin: 0 0 8px;
+  }
+
+  /* Reply section: blue backdrop with the video inside */
+  .reply-stage {
+    margin: 0;
+    background: none;
+  }
+
+  .reply-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(17, 17, 16, 0.14), 0 4px 12px rgba(17, 17, 16, 0.08);
+    pointer-events: none;
+    -webkit-touch-callout: none;
+  }
+
+  #reply {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .reply-sub {
+    margin-top: 64px;
+  }
+
+  .reply-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 48px);
+    align-items: center;
+  }
+
+  .reply-title {
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 760px) {
+    .reply-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Key insights: 2x2 grid of plain items */
+  .insights-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 32px;
+  }
+
+  .insight-item h3 {
+    margin: 0 0 8px;
+  }
+
+  .insight-num {
+    font-family: "General Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .insight-so {
+    color: var(--black) !important;
+    font-weight: 500;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 760px) {
+    .insights-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Exploring directions: 2 x 2 grid of video + text cards */
+  .exploration-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px 32px;
+    align-items: start;
+  }
+
+  /* No overflow clipping wrapper: Safari draws an edge line around clipped videos */
+  .exploration-media {
+    margin: 0 0 20px;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+  }
+
+  .exploration-media video {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    border: 0;
+    outline: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #f4f6f7;
+    pointer-events: none;
+    -webkit-touch-callout: none;
+  }
+
+  .exploration-card h3 {
+    margin: 0 0 8px;
+  }
+
+  .exploration-card p {
+    margin: 0;
+  }
+
+  @media (max-width: 760px) {
+    .exploration-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Reflection: same structure as the Copart case study, two columns of title + body */
+  .reflection-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 40px;
+    align-items: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .reflection-item {
+    margin: 0;
+    padding: 0;
+  }
+
+  .case-study .reflection-item-title {
+    font-size: 24px;
+    line-height: 1.3;
+    margin: 0 0 12px;
+    color: var(--black);
+  }
+
+  .case-study .reflection-item-body {
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .reflection-close {
+    margin-top: 56px;
+  }
+
+  .case-study .reflection-contact {
+    margin-top: 14px;
+  }
+
+  /* Closing button, same shape as the Google Pay case study button, in Wroteback's slate */
+  .case-study .reflection-cta {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 20px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: #32404F;
+    color: #ffffff;
+    font-family: "General Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+
+  .case-study .reflection-cta:hover {
+    opacity: 0.88;
+  }
+
+  .case-study .reflection-contact a {
+    color: #32404F;
+    text-decoration: none;
+  }
+
+  @media (max-width: 768px) {
+    .reflection-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+
+  /* Where it started: slide images, side by side, embedded plain */
+  .where-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+
+  .where-figure {
+    margin: 0;
+  }
+
+  .where-figure img,
+  .research-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: #fff;
+    pointer-events: none;
+  }
+
+  .research-questions {
+    margin: 32px 0 0;
+  }
+
+  .research-questions h3 {
+    margin-bottom: 12px;
+  }
+
+  .research-questions ul {
+    list-style: disc;
+    padding-left: 1.25em;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .research-questions li {
+    font-family: "General Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--mid);
+  }
+
+  @media (max-width: 760px) {
+    .where-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Solution video: framed, muted loop */
+  .solution-video {
+    position: relative;
+    margin: 40px 0 0;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--surface);
+    border: none;
+  }
+
+  .solution-video video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center center;
+    pointer-events: none;
+    -webkit-touch-callout: none;
+  }
+
+  .overview-problem {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  .overview-problem h3 {
+    margin: 0 0 10px;
+  }
+
+  /* Hero copy: same General Sans face and darker greys */
+  .case-study .hero-case-tagline {
+    font-family: "General Sans", sans-serif;
+    font-weight: 400;
+    color: #3c3c38;
+  }
+
+  .case-study .hero-panel-label {
+    color: #5f5f5b;
+  }
+
+  .case-study #hero .hero-aside-list li {
+    color: #3c3c38;
+  }
+
+  .case-study .hero-panel-value {
+    color: #2a2a27;
+  }
+
+  /* One UI face across nav and supporting text (headings stay DM Serif) */
+  body .sidebar-back,
+  body .sidebar-nav-links a,
+  .case-study .section-label,
+  .case-study .hero-panel-label,
+  .case-study .hero-panel-value,
+  .case-study .site-link-hero,
+  .case-study #hero .hero-aside-list li {
+    font-family: "General Sans", sans-serif;
+  }
+
+  @media (max-width: 900px) {
+    .sidebar {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<nav class="sidebar" id="sidebar">
+  <a href="/?lens=product#work" target="_top" rel="noopener noreferrer" class="sidebar-back" aria-label="Back to Work">← Back</a>
+  <div class="sidebar-nav-links">
+    <a href="#overview" class="active">Overview</a>
+    <a href="#reply">How it works</a>
+    <a href="#origin">Research</a>
+    <a href="#insights">Insights</a>
+    <a href="#exploring">Decisions</a>
+    <a href="#outcome">Outcome</a>
+  </div>
+</nav>
+
+<main class="main case-study">
+
+  <section id="hero" class="hero">
+    <div class="hero-video-stage">
+      <div class="hero-video-inner">
+        <div class="hero-video-wrap">
+          <video
+            id="hero-case-video"
+            class="hero-case-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            poster="/wroteback-work-card-poster.jpg"
+            disablepictureinpicture
+            controlslist="nodownload nofullscreen noremoteplayback"
+            tabindex="-1"
+            aria-label="Wroteback product screen recording"
+            src="/wroteback-work-card-intro.mp4"
+          ></video>
+          <div class="video-click-shield" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-detail-panel">
+      <div class="hero-detail-inner">
+        <div class="hero-title-row">
+          <h1 class="hero-case-title">Wroteback</h1>
+          <p class="hero-case-tagline">Wroteback is a job search workspace that learns from every application. It shows which companies actually reply, when to stop waiting, and what gets people callbacks, then helps them prepare once a company does reply.</p>
+        </div>
+
+        <div class="hero-detail-meta-stack">
+          <div class="hero-meta-footer">
+            <div class="hero-meta-grid">
+              <div>
+                <span class="hero-panel-label label">My role</span>
+                <div class="hero-panel-value value">Product designer and researcher, co-founder</div>
+              </div>
+              <div>
+                <span class="hero-panel-label label">Timeline</span>
+                <div class="hero-panel-value value">Nov 2026 to present</div>
+              </div>
+              <div>
+                <span class="hero-panel-label label">Team</span>
+                <div class="hero-panel-value value">4 co-founders: design, engineering, growth and operations</div>
+              </div>
+              <div>
+                <span class="hero-panel-label label">Platform</span>
+                <div class="hero-panel-value value">Responsive web</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-aside-block">
+            <span class="hero-panel-label label">What I did</span>
+            <ul class="hero-aside-list">
+              <li>Turned my own job search data, and our IEEE VIS research on it, into the product&apos;s core idea</li>
+              <li>Designed the full product: job feed, résumé coach, self-updating tracker, insights and the Chrome extension</li>
+              <li>Set the principles that decide what Wroteback will and won&apos;t do for people</li>
+              <li>Built and shipped the first live version with the team</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var v = document.getElementById('hero-case-video');
+      if (!v) return;
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      v.loop = true;
+      v.controls = false;
+      v.removeAttribute('controls');
+      var p = v.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    })();
+  </script>
+
+  <section id="overview">
+    <div class="section-inner fade-in">
+      <div class="section-label">Overview</div>
+      <h2 class="display">What if job seekers could see why they weren&apos;t hearing back?</h2>
+      <p class="lead">As a team of four, we set out to turn the silence after applying into something people could learn from, and to ship it in weeks, not months.</p>
+
+      <div class="overview-blocks">
+        <div class="overview-block">
+          <h3>Research</h3>
+          <p>Studying 352 of my own applications, then our team&apos;s 3,500+, to find the patterns hiding in the silence.</p>
+        </div>
+        <div class="overview-block">
+          <h3>Product design</h3>
+          <p>Designing the full search, from finding a role to tracking replies, around one rule: the person stays in charge.</p>
+        </div>
+        <div class="overview-block">
+          <h3>Building and testing</h3>
+          <p>Shipping a live product in about two weeks and refining it with real job seekers.</p>
+        </div>
+      </div>
+
+      <div class="overview-problem">
+        <h3>Problem: people apply into silence.</h3>
+        <p>Most applications get no reply, so job seekers do the only thing they can: apply to more. Auto-apply tools help them send more, faster, but nothing tells them what&apos;s actually working.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="solution" data-nav="overview">
+    <div class="section-inner fade-in">
+      <div class="section-label">Solution</div>
+      <h2 class="display">A job search workspace that learns from every application.</h2>
+      <p class="body-text">Wroteback brings the whole search into one place, from finding a role to hearing back. Every application teaches the next one, so people stop guessing and start seeing what works.</p>
+
+      <figure class="solution-video" id="solution-figure">
+        <video
+          id="solution-video"
+          src="/wroteback-solution-live.mp4"
+          poster="/wroteback-solution-live-poster.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          disablepictureinpicture
+          controlslist="nodownload nofullscreen noremoteplayback"
+          tabindex="-1"
+          aria-label="Walkthrough of Wroteback, a job search workspace"
+        ></video>
+        <div class="video-click-shield" aria-hidden="true"></div>
+      </figure>
+
+      <div class="solution-blocks">
+        <div class="solution-block">
+          <h3>Stop guessing</h3>
+          <p>See which companies actually reply and how long they usually take.</p>
+        </div>
+        <div class="solution-block">
+          <h3>Apply smarter</h3>
+          <p>Get résumé suggestions for each job, and approve every change yourself.</p>
+        </div>
+        <div class="solution-block">
+          <h3>Stop waiting on silence</h3>
+          <p>When a company goes quiet past its usual window, Wroteback says so.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reply">
+    <div class="section-inner fade-in">
+      <div class="section-label">From posting to reply</div>
+
+      <div class="reply-grid">
+        <div class="reply-stage">
+          <video
+            class="reply-video"
+            src="/wroteback-reply.mp4"
+            poster="/wroteback-reply-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            disablepictureinpicture
+            controlslist="nodownload nofullscreen noremoteplayback"
+            tabindex="-1"
+            aria-label="Wroteback feed showing newly posted roles with match scores"
+          ></video>
+        </div>
+
+        <div class="reply-copy">
+          <h2 class="display reply-title">Be early, not applicant #500</h2>
+          <p class="body-text">See new roles minutes after they&apos;re posted, ranked by how well you fit.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reply-sub" id="resume">
+    <div class="section-inner fade-in">
+      <div class="reply-grid">
+        <div class="reply-stage">
+          <video
+            class="reply-video"
+            src="/wroteback-resume.mp4"
+            poster="/wroteback-resume-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            disablepictureinpicture
+            controlslist="nodownload nofullscreen noremoteplayback"
+            tabindex="-1"
+            aria-label="Wroteback résumé coach suggesting edits with Accept and Skip"
+          ></video>
+        </div>
+
+        <div class="reply-copy">
+          <h2 class="display reply-title">A better résumé, in your own words</h2>
+          <p class="body-text">Get specific edits for each job, and approve every one yourself.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="reply-sub" id="fill">
+    <div class="section-inner fade-in">
+      <div class="reply-grid">
+        <div class="reply-stage">
+          <video
+            class="reply-video"
+            src="/wroteback-fill.mp4"
+            poster="/wroteback-fill-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            disablepictureinpicture
+            controlslist="nodownload nofullscreen noremoteplayback"
+            tabindex="-1"
+            aria-label="Wroteback Chrome extension filling out a job application form"
+          ></video>
+        </div>
+
+        <div class="reply-copy">
+          <h2 class="display reply-title">Fill the form, keep the final click</h2>
+          <p class="body-text">Wroteback fills in the application. You check it and press submit.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="reply-sub" id="move-on">
+    <div class="section-inner fade-in">
+      <div class="reply-grid">
+        <div class="reply-stage">
+          <video
+            class="reply-video"
+            src="/wroteback-move-on.mp4"
+            poster="/wroteback-move-on-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            disablepictureinpicture
+            controlslist="nodownload nofullscreen noremoteplayback"
+            tabindex="-1"
+            aria-label="Wroteback insight card flagging a company with likely no reply"
+          ></video>
+        </div>
+
+        <div class="reply-copy">
+          <h2 class="display reply-title">Know when to move on</h2>
+          <p class="body-text">See each company&apos;s usual reply window, so silence becomes a next step.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section id="origin">
+    <div class="section-inner fade-in">
+      <div class="section-label">Where it started</div>
+      <h2 class="display">I studied my own silence first.</h2>
+      <p class="body-text">During my own job search, I applied early and carefully, and still heard nothing back from most companies. So I started logging every application: when I applied, how I applied, and whether anyone replied.</p>
+      <p class="body-text">After 352 applications, the silence had a shape. Replies came in a short window and then stopped, and referrals heard back far more often than cold applications. That became &ldquo;Visualizing the Silence,&rdquo; a poster accepted to IEEE VIS 2026.</p>
+      <p class="body-text">Then I looked beyond my own search. My teammates were job hunting too, so we pooled our applications to see if the same patterns held.</p>
+
+      <div class="where-grid">
+        <figure class="where-figure">
+          <img src="/wroteback-log-grid.png" width="1024" height="576" loading="lazy" decoding="async" alt="352 applications, logged one by one. A grid of 352 dots, one per application." />
+        </figure>
+        <figure class="where-figure">
+          <img src="/wroteback-patterns.png" width="1024" height="576" loading="lazy" decoding="async" alt="Two patterns: replies come early or not at all, and referrals get answered more often than cold applications." />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" data-nav="origin">
+    <div class="section-inner fade-in">
+      <div class="section-label">Research</div>
+      <h2 class="display">The patterns held, across every search we looked at.</h2>
+      <p class="body-text">Between the four of us, we had sent more than 3,500 applications across design, engineering and other roles. The same shape showed up in each search: a short reply window, then silence, and referrals far ahead of cold applications.</p>
+      <p class="body-text">We also talked to job seekers outside our team, from new grads to career switchers. They described the same frustration: tracking everything in spreadsheets, rewriting résumés late at night, and never knowing whether to keep waiting.</p>
+
+      <div class="research-questions">
+        <h3>What I needed to know</h3>
+        <ul>
+          <li>Do the reply patterns hold outside design roles?</li>
+          <li>Where in the search do people lose the most time?</li>
+          <li>What would people trust a tool to do for them, and what wouldn&apos;t they?</li>
+        </ul>
+      </div>
+
+      <div class="where-grid">
+        <figure class="where-figure">
+          <img src="/wroteback-research-circles.png" width="1024" height="576" loading="lazy" decoding="async" alt="Three nested circles: 352 of my applications, inside 3,500+ team applications, inside other job seekers." />
+        </figure>
+        <figure class="where-figure">
+          <video
+            class="research-video"
+            src="/wroteback-research-quotes-clean.mp4"
+            poster="/wroteback-research-quotes-clean-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            disablepictureinpicture
+            controlslist="nodownload nofullscreen noremoteplayback"
+            tabindex="-1"
+            aria-label="Job seekers describing their search frustrations"
+          ></video>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="insights">
+    <div class="section-inner fade-in">
+      <div class="section-label">Key insights</div>
+      <h2 class="display">Silence has patterns. People just can&apos;t see them.</h2>
+
+      <div class="insights-grid">
+        <div class="insight-item">
+          <div class="insight-num">01</div>
+          <h3>Silence has a deadline</h3>
+          <p>Replies came in a short window after applying, then almost never.</p>
+          <p class="insight-so">→ So Wroteback learns each company&apos;s usual reply window and tells people when to move on.</p>
+        </div>
+        <div class="insight-item">
+          <div class="insight-num">02</div>
+          <h3>How you apply beats how much</h3>
+          <p>Referrals heard back far more often than cold applications.</p>
+          <p class="insight-so">→ So Wroteback points people to check their own connections at a company before they apply cold.</p>
+        </div>
+        <div class="insight-item">
+          <div class="insight-num">03</div>
+          <h3>Being early matters</h3>
+          <p>The longer a role was open, the less likely anyone heard back.</p>
+          <p class="insight-so">→ So the feed surfaces new roles within minutes and flags stale ones.</p>
+        </div>
+        <div class="insight-item">
+          <div class="insight-num">04</div>
+          <h3>People want help, not a stand-in</h3>
+          <p>Job seekers wanted better résumés and smarter choices, not a bot applying in their name.</p>
+          <p class="insight-so">→ So every change needs their approval, and nothing is sent without them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="exploring">
+    <div class="section-inner fade-in">
+      <div class="section-label">Exploring directions</div>
+      <h2 class="display">The fastest version wasn&apos;t the right one.</h2>
+      <p class="body-text">Each early idea would have made Wroteback quicker to use. We kept what helped and dropped what took control away from the person.</p>
+
+      <div class="exploration-grid">
+        <article class="exploration-card">
+          <figure class="exploration-media">
+            <video
+              src="/wroteback-exploring-email-default.mp4"
+              poster="/wroteback-exploring-email-default-poster.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              webkit-playsinline
+              preload="auto"
+              disablepictureinpicture
+              controlslist="nodownload nofullscreen noremoteplayback"
+              tabindex="-1"
+              aria-label="Application form that starts with a Wroteback email address, then switches to a personal Gmail with the private-address toggle"
+            ></video>
+          </figure>
+          <h3>Wroteback email by default &rarr; Your own email</h3>
+          <p>A private Wroteback address made tracking easy, but employers replying to an unfamiliar address felt less professional. Your own email is the default, and the private address is an opt-in.</p>
+        </article>
+
+        <article class="exploration-card">
+          <figure class="exploration-media">
+            <video
+              src="/wroteback-exploring-rewrites-to-suggestions.mp4"
+              poster="/wroteback-exploring-rewrites-to-suggestions-poster.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              webkit-playsinline
+              preload="auto"
+              disablepictureinpicture
+              controlslist="nodownload nofullscreen noremoteplayback"
+              tabindex="-1"
+              aria-label="Suggested résumé edits in Wroteback that the person approves one by one"
+            ></video>
+          </figure>
+          <h3>AI rewrites &rarr; suggestions you approve</h3>
+          <p>Full rewrites save time but sound like someone else, and can invent experience. Instead, Wroteback suggests what to move up, reword or add, and only works with what&apos;s true.</p>
+        </article>
+        <article class="exploration-card">
+          <figure class="exploration-media">
+            <video
+              src="/wroteback-exploring-auto-apply-to-smart-apply.mp4"
+              poster="/wroteback-exploring-auto-apply-to-smart-apply-poster.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              webkit-playsinline
+              preload="auto"
+              disablepictureinpicture
+              controlslist="nodownload nofullscreen noremoteplayback"
+              tabindex="-1"
+              aria-label="120 jobs selected and sent to apply, then a form fills in field by field and the cursor clicks Submit"
+            ></video>
+          </figure>
+          <h3>Auto-apply &rarr; Smart Apply</h3>
+          <p>One-click auto-apply would send hundreds of applications in minutes. We kept the speed but not the autopilot: Wroteback fills in the form on the company&apos;s own page, and the person reviews it and presses submit.</p>
+        </article>
+
+        <article class="exploration-card">
+          <figure class="exploration-media">
+            <video
+              src="/wroteback-exploring-upload-to-zero-setup.mp4"
+              poster="/wroteback-exploring-upload-to-zero-setup-poster.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              webkit-playsinline
+              preload="auto"
+              disablepictureinpicture
+              controlslist="nodownload nofullscreen noremoteplayback"
+              tabindex="-1"
+              aria-label="Contacts uploading from a network into Wroteback, then a job card shows a connection at the company"
+            ></video>
+          </figure>
+          <h3>Uploading connections &rarr; zero setup</h3>
+          <p>Importing a LinkedIn network would make networking automatic, but it asks for a lot of trust up front. We went with zero setup: people check their own connections, and Wroteback never logs in as them.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="constraints" data-nav="exploring">
+    <div class="section-inner fade-in">
+      <div class="section-label">Constraints</div>
+      <h2 class="display">Four people, three time zones, about two weeks.</h2>
+      <p class="body-text">We built the first live version across India, Singapore and the US, with no paid budget. Every decision had to fit those limits.</p>
+
+      <div class="overview-blocks">
+        <div class="overview-block">
+          <h3>Time</h3>
+          <p>About two weeks from first screen to a live product, so every feature had to earn its place.</p>
+        </div>
+        <div class="overview-block">
+          <h3>Cost</h3>
+          <p>AI calls cost money on every job, so match scoring is capped at about 20 jobs per person for now.</p>
+        </div>
+        <div class="overview-block">
+          <h3>Trust and review</h3>
+          <p>Reading someone&apos;s inbox requires a Google security review we couldn&apos;t afford yet, so email tracking stays optional and read-only, with forwarding as an alternative.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="outcome">
+    <div class="section-inner fade-in">
+      <div class="section-label">Outcome</div>
+      <h2 class="display">Live, and people asked to pay.</h2>
+      <p class="body-text">We went from first screen to a working product people could sign up for, and the Chrome extension passed Chrome Web Store review. Early testers said they&apos;d pay for it before a paid plan even existed.</p>
+    </div>
+  </section>
+
+  <section id="whats-next" data-nav="outcome">
+    <div class="section-inner fade-in">
+      <div class="section-label">What&apos;s next</div>
+      <h2 class="display">From hearing back to getting the offer.</h2>
+
+      <div class="overview-blocks">
+        <div class="overview-block">
+          <h3>Best way in</h3>
+          <p>For each company, what actually got people replies: a referral, a recruiter message or applying early.</p>
+        </div>
+        <div class="overview-block">
+          <h3>Learn from a rejection</h3>
+          <p>Turn a &ldquo;no&rdquo; into something useful for the next application.</p>
+        </div>
+        <div class="overview-block">
+          <h3>Interview practice</h3>
+          <p>Spoken mock interviews built from the role someone applied for.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reflection" data-nav="outcome">
+    <div class="section-inner fade-in">
+      <div class="section-label">Reflection</div>
+      <ul class="reflection-grid">
+        <li class="reflection-item">
+          <h2 class="reflection-item-title">Saying no is a design decision.</h2>
+          <p class="reflection-item-body">The hardest calls weren&apos;t about screens. They were about what Wroteback refuses to do. Turning down auto-apply made it slower to use, but it&apos;s why people can trust it with their search.</p>
+        </li>
+        <li class="reflection-item">
+          <h2 class="reflection-item-title">Being the user is a head start and a blind spot.</h2>
+          <p class="reflection-item-body">Designing from my own applications made the problem sharp. It also meant checking every assumption against people whose searches looked nothing like mine.</p>
+        </li>
+      </ul>
+
+      <div class="reflection-close">
+        <h2 class="reflection-item-title">This is a small part of the story.</h2>
+        <p class="reflection-item-body">Wroteback is still growing, and so is the process behind it. I&apos;d love to walk you through the research, the decisions that didn&apos;t make this page, and what we&apos;re building next.</p>
+        <a class="reflection-cta" href="mailto:kanishkabalaji2002@gmail.com">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.sidebar-nav-links a');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => {
+          l.classList.remove('active', 'newly-active');
+        });
+        const id = entry.target.dataset.nav || entry.target.getAttribute('id');
+        const link = document.querySelector(`.sidebar-nav-links a[href="#${id}"]`);
+        if (link) {
+          link.classList.add('active', 'newly-active');
+          setTimeout(() => link.classList.remove('newly-active'), 500);
+        }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => sectionObserver.observe(s));
+
+  const animObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        animObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => animObserver.observe(el));
+
+  document.querySelectorAll('.sidebar-nav-links a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>

@@ -4,13 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <title>Notelify : Case Study</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --cream:#f0ece3;
-  --cream2:#e8e3d8;
+  --cream:#ffffff;
+  --cream2:#ffffff;
   --cream3:#ddd8cc;
   --rust:#c94a2a;
   --rust2:#a83c22;
@@ -20,22 +22,22 @@
   --ink3:#7a7268;
   --ink4:#b0a898;
   --border:#d5cfc4;
-  --serif:'General Sans', sans-serif;
-  --mono:'General Sans', sans-serif;
-  --body:'General Sans', sans-serif;
+  --serif:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --body:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 html{scroll-behavior:smooth}
-body{background:var(--cream);color:var(--ink);font-family:'General Sans', sans-serif;overflow-x:hidden;margin-left:220px}
+body{background:var(--cream);color:var(--ink);font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;overflow-x:hidden;margin-left:260px}
 
-/* NAV (aligned with SafeYelli case study sidebar) */
-nav{position:fixed;top:0;left:0;width:220px;height:100vh;padding:28px 16px 32px;display:flex;flex-direction:column;align-items:stretch;background:#fff;z-index:100;overflow-y:auto}
-.nav-back{flex-shrink:0;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-family:'General Sans', sans-serif;font-size:14px;font-weight:400;color:#888;text-decoration:none;padding:6px 0;margin-bottom:8px;border:none;background:none;transition:color .15s;letter-spacing:.01em}
+/* NAV: same structure as the Wroteback case study sidebar (260px, Back link, General Sans links) */
+nav{position:fixed;top:0;left:0;width:260px;height:100vh;padding:28px 20px 32px;display:flex;flex-direction:column;align-items:stretch;background:#fff;z-index:100;overflow-y:auto}
+.nav-back{flex-shrink:0;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-family:"General Sans",sans-serif;font-size:14px;font-weight:400;color:#888;text-decoration:none;padding:6px 0;margin-bottom:8px;border:none;background:none;transition:color .2s;letter-spacing:.01em}
 .nav-back:hover{color:#111}
-.nav-links{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:6px;width:100%;min-height:0;padding:12px 0}
-.nav-links a{font-family:'General Sans', sans-serif;font-size:16px;font-weight:400;letter-spacing:0;text-transform:capitalize;color:#aaa;text-decoration:none;padding:8px 0;display:block;width:100%;text-align:left;line-height:1.35;transition:color .15s;background:none;border-radius:0}
+.nav-links{flex:1;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;width:100%;min-height:0;padding:20px 0 28px;overflow-y:auto}
+.nav-links a{font-family:"General Sans",sans-serif;font-size:16px;font-weight:400;letter-spacing:0;text-transform:capitalize;color:#aaa;text-decoration:none;padding:8px 0;display:block;width:100%;text-align:left;line-height:1.35;transition:color .2s;background:none;border-radius:0}
 .nav-links a:hover{color:#111}
 .nav-links a.active{color:#111;font-weight:600}
-.nav-demo{flex-shrink:0;margin-top:auto;padding-top:20px;font-family:'General Sans', sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#aaa;text-decoration:none;border-bottom:1px solid transparent;align-self:flex-start;transition:color .15s,border-color .15s}
+.nav-demo{flex-shrink:0;margin-top:auto;padding-top:20px;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#aaa;text-decoration:none;border-bottom:1px solid transparent;align-self:flex-start;transition:color .15s,border-color .15s}
 .nav-demo:hover{color:#111;border-bottom-color:#111}
 
 /* HERO */
@@ -43,9 +45,9 @@ nav{position:fixed;top:0;left:0;width:220px;height:100vh;padding:28px 16px 32px;
 .hero-left{padding:32px 36px 32px;display:flex;flex-direction:column;gap:20px;border-right:1px solid var(--border);position:relative;padding-top:64px}
 .hero-right{background:var(--cream2);display:flex;align-items:center;justify-content:center;padding:48px 40px;position:relative;overflow:hidden;align-self:stretch;min-height:0}
 
-.watermark{position:absolute;bottom:-20px;right:-20px;font-family:'General Sans', sans-serif;font-size:clamp(80px,14vw,200px);font-weight:600;color:rgba(26,23,20,.055);line-height:1;letter-spacing:-.04em;user-select:none;pointer-events:none;white-space:nowrap}
+.watermark{position:absolute;bottom:-20px;right:-20px;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:clamp(80px,14vw,200px);font-weight:600;color:rgba(26,23,20,.055);line-height:1;letter-spacing:-.04em;user-select:none;pointer-events:none;white-space:nowrap}
 
-.hero-title{font-family:'General Sans', sans-serif;font-weight:600;line-height:.92;letter-spacing:-.03em;margin-top:0}
+.hero-title{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-weight:600;line-height:.92;letter-spacing:-.03em;margin-top:0}
 .hero-title .line1{font-size:clamp(40px,5.5vw,80px);color:var(--ink);display:block}
 .hero-title .line2{font-size:clamp(40px,5.5vw,80px);color:var(--rust);font-style:normal;display:block}
 .hero-title .line3{font-size:clamp(40px,5.5vw,80px);color:var(--ink);display:block}
@@ -53,14 +55,14 @@ nav{position:fixed;top:0;left:0;width:220px;height:100vh;padding:28px 16px 32px;
 .hero-desc{font-size:15px;line-height:1.75;color:var(--ink2);max-width:440px;font-weight:400}
 
 .hero-btns{display:flex;align-items:center;gap:28px;margin-top:8px}
-.btn-primary{font-family:'General Sans', sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--cream);padding:14px 28px;text-decoration:none;transition:background .2s;border:none;cursor:pointer}
+.btn-primary{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--cream);padding:14px 28px;text-decoration:none;transition:background .2s;border:none;cursor:pointer}
 .btn-primary:hover{background:var(--rust)}
-.btn-ghost{font-family:'General Sans', sans-serif;font-size:11px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-decoration:underline;text-underline-offset:4px;transition:color .2s}
+.btn-ghost{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:11px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-decoration:underline;text-underline-offset:4px;transition:color .2s}
 .btn-ghost:hover{color:var(--rust)}
 
 .hero-meta{display:flex;flex-wrap:wrap;gap:32px;padding-top:20px;border-top:1px solid var(--border)}
-.meta-item .meta-label{font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink4);margin-bottom:4px}
-.meta-item .meta-val{font-family:'General Sans', sans-serif;font-size:14px;font-weight:600;color:var(--ink)}
+.meta-item .meta-label{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink4);margin-bottom:4px}
+.meta-item .meta-val{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:14px;font-weight:600;color:var(--ink)}
 
 .mockup-wrap{width:100%;max-width:500px;position:relative;z-index:1}
 
@@ -70,11 +72,11 @@ section{padding:100px 48px}
 
 .s-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:48px}
 .s-eyebrow-line{width:32px;height:1px;background:var(--rust)}
-.s-eyebrow-text{font-family:'General Sans', sans-serif;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rust)}
+.s-eyebrow-text{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rust)}
 .s-eyebrow-rule{flex:1;height:1px;background:var(--border)}
-.s-eyebrow-num{font-family:'General Sans', sans-serif;font-size:10px;color:var(--ink4)}
+.s-eyebrow-num{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;color:var(--ink4)}
 
-h2{font-family:'General Sans', sans-serif;font-size:clamp(36px,5vw,64px);font-weight:600;line-height:1.02;letter-spacing:-.03em;color:var(--ink);margin-bottom:20px}
+h2{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:clamp(36px,5vw,64px);font-weight:600;line-height:1.02;letter-spacing:-.03em;color:var(--ink);margin-bottom:20px}
 h2 em{font-style:normal;font-weight:600;color:var(--rust)}
 
 .media{border-radius:4px;background:var(--cream2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
@@ -83,7 +85,7 @@ h2 em{font-style:normal;font-weight:600;color:var(--rust)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);margin-bottom:72px}
 .stat{padding:36px 28px;border-right:1px solid var(--border)}
 .stat:last-child{border-right:none}
-.stat-n{font-family:'General Sans', sans-serif;font-size:64px;font-weight:600;line-height:1;color:var(--ink);margin-bottom:6px}
+.stat-n{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:64px;font-weight:600;line-height:1;color:var(--ink);margin-bottom:6px}
 .stat-d{font-size:12px;color:var(--ink3);line-height:1.5;font-weight:400}
 
 .split{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
@@ -95,61 +97,61 @@ h2 em{font-style:normal;font-weight:600;color:var(--rust)}
 .bc-accent{position:absolute;top:0;left:0;right:0;height:2px;background:var(--rust)}
 .bc-accent.green{background:#000000}
 .bc-accent.gray{background:var(--ink3)}
-.bn{font-family:'General Sans', sans-serif;font-size:11px;color:var(--ink4);margin-bottom:16px}
-.bt{font-family:'General Sans', sans-serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.bn{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:11px;color:var(--ink4);margin-bottom:16px}
+.bt{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:8px}
 .bd{font-size:13px;color:var(--ink3);line-height:1.65;font-weight:400}
 
 .scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:44px 0 48px}
 .sc{background:var(--cream);border:1px solid var(--border);padding:28px 24px;transition:border-color .25s}
 .sc:hover{border-color:var(--rust)}
-.sc-n{font-family:'General Sans', sans-serif;font-style:normal;font-size:48px;font-weight:600;color:var(--cream3);line-height:1;margin-bottom:14px}
-.sc-t{font-family:'General Sans', sans-serif;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.sc-n{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-style:normal;font-size:48px;font-weight:600;color:var(--cream3);line-height:1;margin-bottom:14px}
+.sc-t{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:8px}
 .sc-d{font-size:13px;color:var(--ink3);line-height:1.6;font-weight:400}
 
 .findings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:44px}
 .fi{border:1px solid var(--border);background:var(--cream);padding:18px 20px;display:flex;gap:12px;align-items:flex-start;transition:border-color .2s}
 .fi:hover{border-color:var(--ink3)}
-.ftag{font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;flex-shrink:0;margin-top:2px}
+.ftag{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;flex-shrink:0;margin-top:2px}
 .ftag.issue{background:var(--rust-light);color:var(--rust)}
 .ftag.praise{background:#e8f3ee;color:#1a5c3a}
 .ftag.insight{background:#eaecf8;color:#2d3a9c}
 .fi-text{font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400}
 
 .bq{padding:100px 48px;background:var(--ink);position:relative;overflow:hidden}
-.bq-watermark{position:absolute;bottom:-40px;right:-20px;font-family:'General Sans', sans-serif;font-size:clamp(100px,20vw,280px);font-weight:600;color:rgba(255,255,255,.03);line-height:1;pointer-events:none;white-space:nowrap;letter-spacing:-.04em}
+.bq-watermark{position:absolute;bottom:-40px;right:-20px;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:clamp(100px,20vw,280px);font-weight:600;color:rgba(255,255,255,.03);line-height:1;pointer-events:none;white-space:nowrap;letter-spacing:-.04em}
 .bq-inner{max-width:800px;position:relative;z-index:1}
 .bq-rule{width:48px;height:1px;background:var(--rust);margin-bottom:32px}
-.bq-q{font-family:'General Sans', sans-serif;font-size:clamp(22px,3.5vw,40px);font-weight:600;font-style:normal;color:rgba(240,236,227,.9);line-height:1.35;letter-spacing:-.02em;margin-bottom:28px}
-.bq-src{font-family:'General Sans', sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(240,236,227,.3)}
+.bq-q{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:clamp(22px,3.5vw,40px);font-weight:600;font-style:normal;color:rgba(240,236,227,.9);line-height:1.35;letter-spacing:-.02em;margin-bottom:28px}
+.bq-src{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(240,236,227,.3)}
 
 .changes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:40px}
 .ch{border:1px solid var(--border);background:var(--cream);padding:22px 18px;transition:border-color .25s,transform .25s}
 .ch:hover{border-color:var(--ink3);transform:translateY(-2px)}
-.cb{font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:12px}
+.cb{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:12px}
 .cb.rm{background:var(--rust-light);color:var(--rust)}
 .cb.ad{background:#e8f3ee;color:#1a5c3a}
 .cb.im{background:#eaecf8;color:#2d3a9c}
-.ct{font-family:'General Sans', sans-serif;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.ct{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px}
 .cd{font-size:12px;color:var(--ink3);line-height:1.6;font-weight:400}
 
 .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:48px}
 .rc{background:var(--cream2);border:1px solid var(--border);padding:40px 32px}
-.rc-n{font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:16px}
-.rc-t{font-family:'General Sans', sans-serif;font-size:22px;font-weight:600;color:var(--ink);margin-bottom:12px}
+.rc-n{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:16px}
+.rc-t{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:22px;font-weight:600;color:var(--ink);margin-bottom:12px}
 .rc-d{font-size:14px;color:var(--ink3);line-height:1.75;font-weight:400}
 
 .bg-alt{background:var(--cream2)}
 
 footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cream);display:flex;align-items:center;justify-content:space-between}
-.fl{font-family:'General Sans', sans-serif;font-size:24px;font-weight:600;font-style:normal;color:var(--ink3)}
+.fl{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:24px;font-weight:600;font-style:normal;color:var(--ink3)}
 .fr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.fnames{font-family:'General Sans', sans-serif;font-size:10px;color:var(--ink4);letter-spacing:.06em}
-.flink{font-family:'General Sans', sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);text-decoration:none;transition:color .2s}
+.fnames{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;color:var(--ink4);letter-spacing:.06em}
+.flink{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);text-decoration:none;transition:color .2s}
 .flink:hover{color:var(--rust)}
 
 .ticker-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 0;background:var(--cream2)}
 .ticker{display:flex;gap:48px;animation:tick 26s linear infinite;white-space:nowrap}
-.t-item{font-family:'General Sans', sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink4);flex-shrink:0}
+.t-item{font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink4);flex-shrink:0}
 .t-item b{color:var(--rust);margin-right:8px}
 
 .rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
@@ -179,12 +181,66 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
   .stat{border-right:none;border-bottom:1px solid var(--border)}
   footer{flex-direction:column;gap:20px;align-items:flex-start}
 }
+
+  /* Closing block, same as Wroteback: DM Serif title, General Sans body, slate button */
+  .case-close{max-width:880px;margin:56px 0 0;padding:0;border:none;box-sizing:border-box}
+  .case-close .case-close-title{font-family:"DM Serif Display",serif !important;font-size:28px !important;line-height:1.2 !important;letter-spacing:-.02em !important;font-weight:400 !important;color:#1a1a18 !important;margin:0 0 12px !important}
+  .case-close .case-close-body{font-family:"General Sans",sans-serif !important;font-size:15px !important;line-height:1.5 !important;font-weight:400 !important;color:rgba(50,64,79,.8) !important;margin:0 !important}
+  .case-close .case-close-cta{display:inline-flex;align-items:center;margin-top:20px;padding:12px 22px;border-radius:999px;background:#32404F;color:#fff !important;font-family:"General Sans",sans-serif;font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;transition:opacity .15s}
+  .case-close .case-close-cta:hover{opacity:.88}
+  #reflection > .case-close{max-width:880px;margin:56px 0 0 calc((100% - 1200px) / 2)}
+
+  /* ---- Match the Wroteback case study: 880px column, DM Serif headings, General Sans body ---- */
+  section { padding-left: 60px !important; padding-right: 48px !important; }
+  .inner { max-width: 880px !important; margin-left: 0 !important; margin-right: auto !important; }
+  /* Reflection takeaways: a 2-column list of heading + body, no boxes */
+  .reflection-points { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 56px; margin-top: 3rem; }
+  .reflection-point h3 { margin-bottom: 10px !important; color: #1a1a18 !important; }
+  .reflection-point p { margin: 0 !important; }
+  @media (max-width: 640px) { .reflection-points { grid-template-columns: 1fr; } }
+
+  /* Full-bleed strips and bands join the same 880px column */
+  .ticker-wrap { margin-left: 60px !important; max-width: 880px !important; margin-right: auto !important; }
+  .bq { margin-left: 60px !important; max-width: 880px !important; margin-right: auto !important; border-radius: 16px; }
+  #reflection { border-top: none !important; padding-top: 0 !important; }
+  #reflection > .inner { border-top: 1px solid #e5e7eb; padding-top: 5rem; }
+
+  /* #reflection already carries the 60px left offset, so nested blocks must not add their own */
+  #reflection > .case-close { margin-left: 0 !important; }
+  .case-close { padding-left: 0 !important; padding-right: 0 !important; }
+  div[style*="max-width:1200px"] { max-width: 880px !important; margin-left: 0 !important; margin-right: auto !important; }
+  div[style*="padding:0 48px;"] { padding-left: 60px !important; padding-right: 48px !important; }
+  div[style*="padding:60px 60px 0"], div[style*="padding:0 60px 80px"] { padding-left: 0 !important; padding-right: 0 !important; }
+  div[style*="padding:48px 48px 32px"] { justify-content: flex-start !important; padding-left: 60px !important; }
+  div[style*="max-width:min(920px,100%)"] { max-width: 880px !important; }
+  div[style*="gap:80px"] { max-width: 880px; margin-left: 60px !important; margin-right: auto !important; padding: 48px 48px 48px 0 !important; }
+  .hero-desc { max-width: 880px; }
+
+  h1, h2, h3, .hero-title .line1, .hero-title .line2, .hero-title .line3 {
+    font-family: "DM Serif Display", serif !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.02em !important;
+  }
+  h1, .hero-title .line1, .hero-title .line2, .hero-title .line3 { font-size: 32px !important; line-height: 1.15 !important; }
+  h2 { font-size: 28px !important; line-height: 1.2 !important; }
+  h3 { font-size: 18px !important; line-height: 1.5 !important; }
+
+  section p:not(.bq-q):not([style*="3.5rem"]),
+  .hero-desc,
+  section li {
+    font-family: "General Sans", sans-serif !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    font-weight: 400 !important;
+  }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <nav id="nav">
-  <a href="/" target="_top" rel="noopener noreferrer" class="nav-back" aria-label="Back to portfolio">
+  <a href="/play" target="_top" rel="noopener noreferrer" class="nav-back" aria-label="Back to Lab">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
     Back
   </a>
@@ -218,8 +274,8 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
         <div style="position:relative;display:inline-block" class="demo-btn-wrap">
           <a href="https://claude.ai/public/artifacts/894bbd71-f7bc-48b5-b409-bca09145c94f" class="btn-primary" target="_blank" rel="noopener">View Live Demo</a>
           <div class="demo-tooltip" style="position:absolute;bottom:calc(100% + 10px);left:0;width:320px;background:#fff;border:1px solid rgba(201,74,42,.2);border-radius:4px;padding:12px 16px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:100;box-shadow:0 4px 16px rgba(0,0,0,0.1)">
-            <span style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#c94a2a;display:block;margin-bottom:4px">Note</span>
-            <p style="font-family:'General Sans', sans-serif;font-size:10px;color:#7a7268;line-height:1.7;margin:0">The interactive demo reflects the version evaluated during user testing. A redesigned iteration is currently in active development.</p>
+            <span style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#c94a2a;display:block;margin-bottom:4px">Note</span>
+            <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;color:#7a7268;line-height:1.7;margin:0">The interactive demo reflects the version evaluated during user testing. A redesigned iteration is currently in active development.</p>
           </div>
         </div>
       </div>
@@ -266,28 +322,28 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
   <div class="inner">
     <div class="s-eyebrow rv"><div class="s-eyebrow-line"></div><span class="s-eyebrow-text">Overview</span><div class="s-eyebrow-rule"></div><span class="s-eyebrow-num">01</span></div>
     <div style="padding:60px 60px 0">
-      <h2 style="font-family:'General Sans', sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:600;line-height:1.05;letter-spacing:-.03em;color:#1a1714;margin-bottom:20px">Notes that <em style="color:#c94a2a;font-style:normal;font-weight:600">teach you back</em></h2>
+      <h2 style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:600;line-height:1.05;letter-spacing:-.03em;color:#1a1714;margin-bottom:20px">Notes that <em style="color:#c94a2a;font-style:normal;font-weight:600">teach you back</em></h2>
       <p style="font-size:1rem;line-height:1.75;color:#6b6560;font-weight:400;margin-bottom:0;max-width:560px">Most digital note tools are just storage. Notelify is built on the idea that reviewing and refining notes <em>is</em> the studying, and AI should be woven throughout, not bolted on.</p>
     </div>
     <div style="padding:0 60px 80px">
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:3rem 0 0;border-radius:16px;overflow:hidden;background:#f5f5f0;">
         <div style="padding:2rem 1.5rem;border-right:1px solid rgba(0,0,0,0.08);">
-          <p style="font-size:3.5rem;font-weight:600;color:#111827;line-height:1;margin-bottom:0.75rem;font-family:'General Sans', sans-serif;">2</p>
+          <p style="font-size:3.5rem;font-weight:600;color:#111827;line-height:1;margin-bottom:0.75rem;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">2</p>
           <p style="font-size:0.8rem;font-weight:600;color:#111827;margin-bottom:0.35rem;text-transform:uppercase;letter-spacing:0.08em;">Modes</p>
           <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;">Note Mode for capturing. Overview Mode for active recall.</p>
         </div>
         <div style="padding:2rem 1.5rem;border-right:1px solid rgba(0,0,0,0.08);">
-          <p style="font-size:3.5rem;font-weight:600;color:#111827;line-height:1;margin-bottom:0.75rem;font-family:'General Sans', sans-serif;">5</p>
+          <p style="font-size:3.5rem;font-weight:600;color:#111827;line-height:1;margin-bottom:0.75rem;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">5</p>
           <p style="font-size:0.8rem;font-weight:600;color:#111827;margin-bottom:0.35rem;text-transform:uppercase;letter-spacing:0.08em;">Participants</p>
           <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;">Think-aloud user study across 3 realistic scenarios.</p>
         </div>
         <div style="padding:2rem 1.5rem;border-right:1px solid rgba(0,0,0,0.08);">
-          <p style="font-size:3.5rem;font-weight:600;color:#111827;line-height:1;margin-bottom:0.75rem;font-family:'General Sans', sans-serif;">3</p>
+          <p style="font-size:3.5rem;font-weight:600;color:#111827;line-height:1;margin-bottom:0.75rem;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">3</p>
           <p style="font-size:0.8rem;font-weight:600;color:#111827;margin-bottom:0.35rem;text-transform:uppercase;letter-spacing:0.08em;">AI Interactions</p>
           <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;">Explain, List Examples, Refine : triggered by text highlight.</p>
         </div>
         <div style="padding:2rem 1.5rem;">
-          <p style="font-size:3.5rem;font-weight:600;color:#111827;line-height:1;margin-bottom:0.75rem;font-family:'General Sans', sans-serif;">∞</p>
+          <p style="font-size:3.5rem;font-weight:600;color:#111827;line-height:1;margin-bottom:0.75rem;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">∞</p>
           <p style="font-size:0.8rem;font-weight:600;color:#111827;margin-bottom:0.35rem;text-transform:uppercase;letter-spacing:0.08em;">Adaptive</p>
           <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;">Most-revisited sections surface first during study sessions.</p>
         </div>
@@ -316,7 +372,7 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
 <section id="process">
   <div class="inner">
     <div class="s-eyebrow rv"><div class="s-eyebrow-line"></div><span class="s-eyebrow-text">Design Process</span><div class="s-eyebrow-rule"></div><span class="s-eyebrow-num">03</span></div>
-    <div style="padding:3rem 0 2rem;border-top:1px solid #e5e7eb;">
+    <div style="padding:3rem 0 2rem;">
       <div style="display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:start;margin-bottom:3rem;">
         <div>
           <p style="font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#9ca3af;margin-bottom:1rem;">The Process</p>
@@ -332,25 +388,26 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
     <div class="split" style="margin-bottom:64px">
       <div class="rv"><h2>Iterative, <em>tested every step</em></h2><p style="font-size:15px;color:var(--ink3);line-height:1.8;font-weight:400">Every version was tested before changes : aligning the tool with how students naturally capture ideas, then study from them.</p></div>
       <video class="io-video" loop muted playsinline preload="auto" style="width:100%;border-radius:14px;display:block;box-shadow:0 32px 80px rgba(26,23,20,.3),0 8px 24px rgba(26,23,20,.15)">
-        <source src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/iteration_edhnnf.mov" type="video/mp4" />
+        <source src="https://res.cloudinary.com/dxhmwsshp/video/upload/f_mp4/v1777862745/iteration_edhnnf_eenh8z.mov" type="video/mp4" />
+        <source src="https://res.cloudinary.com/dxhmwsshp/video/upload/q_auto/f_auto/v1777862745/iteration_edhnnf_eenh8z.mov" type="video/quicktime" />
       </video>
     </div>
 
     <!-- Bridge cards -->
     <div style="margin-top:48px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden">
       <div style="background:var(--cream);padding:32px 28px">
-        <p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:12px">Round 1</p>
-        <p style="font-family:'General Sans', sans-serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px">I built what made sense to me.</p>
+        <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:12px">Round 1</p>
+        <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px">I built what made sense to me.</p>
         <p style="font-size:13px;color:var(--ink3);line-height:1.7;font-weight:400">Two modes, AI on highlight, a Summarize button. It felt complete. I was proud of it. That's usually when you're <em style="color:#c94a2a;font-style:normal;font-weight:600">most wrong</em>.</p>
       </div>
       <div style="background:var(--cream);padding:32px 28px">
-        <p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:12px">Round 2</p>
-        <p style="font-family:'General Sans', sans-serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px">I watched five people use it in silence.</p>
+        <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:12px">Round 2</p>
+        <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px">I watched five people use it in silence.</p>
         <p style="font-size:13px;color:var(--ink3);line-height:1.7;font-weight:400"><em style="color:#c94a2a;font-style:normal;font-weight:600">Nobody highlighted.</em> Nobody found Summarize useful. One person asked why the AI disappeared when they switched modes. <em style="color:#c94a2a;font-style:normal;font-weight:600">Every assumption</em> I'd made was visible, and most of them were wrong.</p>
       </div>
       <div style="background:var(--cream);padding:32px 28px">
-        <p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:12px">Round 3</p>
-        <p style="font-family:'General Sans', sans-serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px">I rebuilt <em style="color:#c94a2a;font-style:normal;font-weight:600">only what the research earned.</em></p>
+        <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:12px">Round 3</p>
+        <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px">I rebuilt <em style="color:#c94a2a;font-style:normal;font-weight:600">only what the research earned.</em></p>
         <p style="font-size:13px;color:var(--ink3);line-height:1.7;font-weight:400">Summarize went. The AI stayed across both modes. Highlight cues got clearer. <em style="color:#c94a2a;font-style:normal;font-weight:600">Seven changes</em>, <em style="color:#c94a2a;font-style:normal;font-weight:600">each one traceable</em> to a specific moment in testing. That's what the features below are built from.</p>
       </div>
     </div>
@@ -358,18 +415,18 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
   </div>
 </section>
 
-<section id="features" style="padding:100px 48px;background:#e8e3d8">
+<section id="features" style="padding:100px 48px;background:#ffffff">
   <div style="max-width:1200px;margin:0 auto">
     <div style="display:flex;align-items:center;gap:14px;margin-bottom:48px">
       <div style="width:32px;height:1px;background:#c94a2a;flex-shrink:0"></div>
-      <span style="font-family:'General Sans', sans-serif;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#c94a2a">Features</span>
+      <span style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#c94a2a">Features</span>
       <div style="flex:1;height:1px;background:#d5cfc4"></div>
-      <span style="font-family:'General Sans', sans-serif;font-size:10px;color:#b0a898">02</span>
+      <span style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;color:#b0a898">02</span>
     </div>
 
     <div style="margin-bottom:32px">
-      <p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:10px">What I tested</p>
-      <p style="font-family:'General Sans', sans-serif;font-size:clamp(24px,3vw,40px);font-weight:600;color:var(--ink);line-height:1.1">Five features.</p>
+      <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:10px">What I tested</p>
+      <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:clamp(24px,3vw,40px);font-weight:600;color:var(--ink);line-height:1.1">Five features.</p>
     </div>
 
     <div style="margin-bottom:64px">
@@ -406,36 +463,36 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
         <p style="font-size:0.875rem;color:#6b7280;line-height:1.7;">Adjustable font size, dyslexia-friendly options, high-contrast mode : all shaped by user feedback.</p>
       </div>
       <div style="background:#000;padding:2.5rem 2rem;display:flex;flex-direction:column;justify-content:space-between;">
-        <p style="font-family:'General Sans', sans-serif;font-size:1.4rem;font-style:normal;color:#fff;line-height:1.4;">Notes that teach you back.</p>
+        <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:1.4rem;font-style:normal;color:#fff;line-height:1.4;">Notes that teach you back.</p>
         <a href="https://claude.ai/public/artifacts/894bbd71-f7bc-48b5-b409-bca09145c94f" target="_blank" style="font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#c94a2a;text-decoration:none;">Try it live →</a>
       </div>
     </div>
   </div>
   <div style="display:flex;align-items:center;gap:0;margin-bottom:24px;border:1px solid #d5cfc4;border-radius:4px;overflow:hidden;width:fit-content">
-    <button id="tab-v1" onclick="showVersion('v1')" style="font-family:'General Sans', sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 24px;border:none;cursor:pointer;transition:all .25s;background:transparent;color:#7a7268">Version 1</button>
-    <button id="tab-v2" onclick="showVersion('v2')" style="font-family:'General Sans', sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 24px;border:none;cursor:pointer;transition:all .25s;background:transparent;color:#7a7268">Version 2</button>
-    <button id="tab-both" onclick="showVersion('both')" style="font-family:'General Sans', sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 24px;border:none;cursor:pointer;transition:all .25s;background:#1a1714;color:#f0ece3">Side by Side</button>
+    <button id="tab-v1" onclick="showVersion('v1')" style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 24px;border:none;cursor:pointer;transition:all .25s;background:transparent;color:#7a7268">Version 1</button>
+    <button id="tab-v2" onclick="showVersion('v2')" style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 24px;border:none;cursor:pointer;transition:all .25s;background:transparent;color:#7a7268">Version 2</button>
+    <button id="tab-both" onclick="showVersion('both')" style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 24px;border:none;cursor:pointer;transition:all .25s;background:#1a1714;color:#f0ece3">Side by Side</button>
   </div>
   <div id="view-v1" style="display:none;opacity:0;transition:opacity .4s">
     <div style="position:relative">
-      <div style="position:absolute;top:12px;left:12px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#f5ece8;color:#c94a2a;padding:4px 10px">Before · V1</div>
+      <div style="position:absolute;top:12px;left:12px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#f5ece8;color:#c94a2a;padding:4px 10px">Before · V1</div>
       <img src="/v1.png" style="width:100%;border-radius:4px;display:block;box-shadow:0 8px 32px rgba(26,23,20,.1)" alt="Notelify Version 1" />
     </div>
   </div>
   <div id="view-v2" style="display:none;opacity:0;transition:opacity .4s">
     <div style="position:relative">
-      <div style="position:absolute;top:12px;left:12px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#e8f3ee;color:#1a5c3a;padding:4px 10px">After · V2</div>
+      <div style="position:absolute;top:12px;left:12px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#e8f3ee;color:#1a5c3a;padding:4px 10px">After · V2</div>
       <img src="/v2.png" style="width:100%;border-radius:4px;display:block;box-shadow:0 8px 32px rgba(26,23,20,.1)" alt="Notelify Version 2" />
     </div>
   </div>
   <div id="view-both" style="opacity:1">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
       <div style="position:relative">
-        <div style="position:absolute;top:12px;left:12px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#f5ece8;color:#c94a2a;padding:4px 10px">Before · V1</div>
+        <div style="position:absolute;top:12px;left:12px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#f5ece8;color:#c94a2a;padding:4px 10px">Before · V1</div>
         <img src="/v1.png" style="width:100%;border-radius:4px;display:block;box-shadow:0 8px 32px rgba(26,23,20,.1)" alt="Notelify Version 1" />
       </div>
       <div style="position:relative">
-        <div style="position:absolute;top:12px;left:12px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#e8f3ee;color:#1a5c3a;padding:4px 10px">After · V2</div>
+        <div style="position:absolute;top:12px;left:12px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#e8f3ee;color:#1a5c3a;padding:4px 10px">After · V2</div>
         <img src="/v2.png" style="width:100%;border-radius:4px;display:block;box-shadow:0 8px 32px rgba(26,23,20,.1)" alt="Notelify Version 2" />
       </div>
     </div>
@@ -465,26 +522,26 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
     <div class="s-eyebrow rv"><div class="s-eyebrow-line"></div><span class="s-eyebrow-text">User Testing</span><div class="s-eyebrow-rule"></div><span class="s-eyebrow-num">04</span></div>
     <h2 class="rv">Three scenarios, <em>real insights</em></h2>
     <div class="scenarios">
-      <div class="sc rv"><div class="sc-n">01</div><div class="sc-t">Notes from a video</div><div class="sc-d">Real-time note-taking during a short video : testing AI feature discoverability during capture.</div><div style="margin-top:18px"><video class="io-video" loop muted playsinline preload="auto" style="width:100%;border-radius:4px;display:block"><source src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/notes_zvfbid.mov" type="video/mp4" /></video></div></div>
-      <div class="sc rv d1"><div class="sc-n">02</div><div class="sc-t">Learning from notes</div><div class="sc-d">Using Explain Clearly, refinement, and highlighting : surfacing interaction model confusion.</div><div style="margin-top:18px"><video class="io-video" loop muted playsinline preload="auto" style="width:100%;border-radius:4px;display:block"><source src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/learning_v29gn1.mov" type="video/mp4" /></video></div></div>
-      <div class="sc rv d2"><div class="sc-n">03</div><div class="sc-t">Studying in Study Mode</div><div class="sc-d">Switching modes and engaging with Study Assistant : revealing duplication confusion.</div><div style="margin-top:18px"><video class="io-video" loop muted playsinline preload="auto" style="width:100%;border-radius:4px;display:block"><source src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/study_mode_xcsgpb.mov" type="video/mp4" /></video></div></div>
+      <div class="sc rv"><div class="sc-n">01</div><div class="sc-t">Notes from a video</div><div class="sc-d">Real-time note-taking during a short video : testing AI feature discoverability during capture.</div><div style="margin-top:18px"><video class="io-video" loop muted playsinline preload="auto" style="width:100%;border-radius:4px;display:block"><source src="https://res.cloudinary.com/dxhmwsshp/video/upload/q_auto/f_auto/v1777940224/Screen_Recording_2026-05-03_at_9.30.41_PM_compressed_v0siaw.mp4" type="video/mp4" /></video></div></div>
+      <div class="sc rv d1"><div class="sc-n">02</div><div class="sc-t">Learning from notes</div><div class="sc-d">Using Explain Clearly, refinement, and highlighting : surfacing interaction model confusion.</div><div style="margin-top:18px"><video class="io-video" loop muted playsinline preload="auto" style="width:100%;border-radius:4px;display:block"><source src="https://res.cloudinary.com/dxhmwsshp/video/upload/q_auto/f_auto/v1777940257/Screen_Recording_2026-05-03_at_9.33.23_PM_compressed_zpfemw.mp4" type="video/mp4" /></video></div></div>
+      <div class="sc rv d2"><div class="sc-n">03</div><div class="sc-t">Studying in Study Mode</div><div class="sc-d">Switching modes and engaging with Study Assistant : revealing duplication confusion.</div><div style="margin-top:18px"><video class="io-video" loop muted playsinline preload="auto" style="width:100%;border-radius:4px;display:block"><source src="https://res.cloudinary.com/dxhmwsshp/video/upload/q_auto/f_auto/v1777940167/Screen_Recording_2026-05-03_at_9.35.40_PM_compressed_rjafof.mp4" type="video/mp4" /></video></div></div>
     </div>
 
     <!-- Takeaway cards -->
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:2rem 0">
       <div style="background:var(--cream);padding:32px 28px">
-        <p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#000000;margin-bottom:16px">What worked</p>
-        <p style="font-family:'General Sans', sans-serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px">Explain Clearly landed.</p>
+        <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#000000;margin-bottom:16px">What worked</p>
+        <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px">Explain Clearly landed.</p>
         <p style="font-size:13px;color:var(--ink3);line-height:1.7;font-weight:400">Every participant used it. Getting a deeper explanation without leaving the note felt natural and useful. <em style="color:#000000;font-style:normal;font-weight:600">This was the one thing we got right from the start.</em></p>
       </div>
       <div style="background:var(--cream);padding:32px 28px">
-        <p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:16px">What didn't</p>
-        <p style="font-family:'General Sans', sans-serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px">Three things broke immediately.</p>
+        <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:16px">What didn't</p>
+        <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px">Three things broke immediately.</p>
         <p style="font-size:13px;color:var(--ink3);line-height:1.7;font-weight:400"><em style="color:var(--rust);font-style:normal;font-weight:600">Nobody highlighted.</em> Summarize made notes longer. And having two AI elements side by side created confusion about which one to use and when.</p>
       </div>
       <div style="background:var(--cream);padding:32px 28px">
-        <p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#000000;margin-bottom:16px">The insight</p>
-        <p style="font-family:'General Sans', sans-serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px">AI should follow the student, not the mode.</p>
+        <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#000000;margin-bottom:16px">The insight</p>
+        <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px">AI should follow the student, not the mode.</p>
         <p style="font-size:13px;color:var(--ink3);line-height:1.7;font-weight:400">Participants wanted help <em style="color:#000000;font-style:normal;font-weight:600">while writing</em>, not just while studying. The tool had to be present throughout, not gated behind a mode switch.</p>
       </div>
     </div>
@@ -509,10 +566,10 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
 
     <div style="margin:40px 0">
       <div style="display:flex;gap:0;margin-bottom:24px;border:1px solid #d5cfc4;border-radius:4px;overflow:hidden;width:fit-content">
-        <button id="phase-1" class="redesign-tab" style="font-family:'General Sans', sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 24px;border:none;cursor:pointer;background:#1a1714;color:#f0ece3;transition:all .25s">Initial Concept</button>
-        <button id="phase-2" class="redesign-tab" style="font-family:'General Sans', sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 24px;border:none;cursor:pointer;background:transparent;color:#7a7268;transition:all .25s">User Tested</button>
-        <button id="phase-3" class="redesign-tab" style="font-family:'General Sans', sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 24px;border:none;cursor:pointer;background:transparent;color:#7a7268;transition:all .25s">Explored Further</button>
-        <button id="phase-4" class="redesign-tab" style="font-family:'General Sans', sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 24px;border:none;cursor:pointer;background:transparent;color:#7a7268;transition:all .25s">Final Design</button>
+        <button id="phase-1" class="redesign-tab" style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 24px;border:none;cursor:pointer;background:#1a1714;color:#f0ece3;transition:all .25s">Initial Concept</button>
+        <button id="phase-2" class="redesign-tab" style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 24px;border:none;cursor:pointer;background:transparent;color:#7a7268;transition:all .25s">User Tested</button>
+        <button id="phase-3" class="redesign-tab" style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 24px;border:none;cursor:pointer;background:transparent;color:#7a7268;transition:all .25s">Explored Further</button>
+        <button id="phase-4" class="redesign-tab" style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 24px;border:none;cursor:pointer;background:transparent;color:#7a7268;transition:all .25s">Final Design</button>
       </div>
       <div style="height:2px;background:#e2ddd5;border-radius:2px;margin-bottom:28px;overflow:hidden">
         <div id="progress-bar" style="height:100%;background:#c94a2a;transition:width .4s ease;width:25%"></div>
@@ -520,31 +577,31 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
       <div style="position:relative">
         <div id="panel-1" class="redesign-panel" style="opacity:1">
           <div style="position:relative">
-            <div style="position:absolute;top:12px;left:12px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#f5ece8;color:#c94a2a;padding:4px 10px">Phase 1 : Initial Concept</div>
+            <div style="position:absolute;top:12px;left:12px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#f5ece8;color:#c94a2a;padding:4px 10px">Phase 1 : Initial Concept</div>
             <img src="/v1.png" style="width:100%;border-radius:4px;display:block;box-shadow:0 8px 32px rgba(26,23,20,.1)" alt="Initial Concept" />
           </div>
-          <p style="font-family:'General Sans', sans-serif;font-size:11px;color:#7a7268;margin-top:14px;line-height:1.7">First exploration of the two-mode structure. Established Note Mode and Overview Mode as the core interaction model.</p>
+          <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:11px;color:#7a7268;margin-top:14px;line-height:1.7">First exploration of the two-mode structure. Established Note Mode and Overview Mode as the core interaction model.</p>
         </div>
         <div id="panel-2" class="redesign-panel" style="display:none;opacity:0">
           <div style="position:relative">
-            <div style="position:absolute;top:12px;left:12px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#eaecf8;color:#2d3a9c;padding:4px 10px">Phase 2 : User Tested</div>
+            <div style="position:absolute;top:12px;left:12px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#eaecf8;color:#2d3a9c;padding:4px 10px">Phase 2 : User Tested</div>
             <img src="/it1.png" style="width:100%;border-radius:4px;display:block;box-shadow:0 8px 32px rgba(26,23,20,.1)" alt="User Tested Version" />
           </div>
-          <p style="font-family:'General Sans', sans-serif;font-size:11px;color:#7a7268;margin-top:14px;line-height:1.7">Version tested with 5 participants using think-aloud protocol. Revealed key issues with highlight interaction cues and the Summarize feature.</p>
+          <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:11px;color:#7a7268;margin-top:14px;line-height:1.7">Version tested with 5 participants using think-aloud protocol. Revealed key issues with highlight interaction cues and the Summarize feature.</p>
         </div>
         <div id="panel-3" class="redesign-panel" style="display:none;opacity:0">
           <div style="position:relative">
-            <div style="position:absolute;top:12px;left:12px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#fff8e8;color:#8a5c00;padding:4px 10px">Phase 3 : Further Exploration</div>
+            <div style="position:absolute;top:12px;left:12px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#fff8e8;color:#8a5c00;padding:4px 10px">Phase 3 : Further Exploration</div>
             <img src="/it2.png" style="width:100%;border-radius:4px;display:block;box-shadow:0 8px 32px rgba(26,23,20,.1)" alt="Further Exploration" />
           </div>
-          <p style="font-family:'General Sans', sans-serif;font-size:11px;color:#7a7268;margin-top:14px;line-height:1.7">Explored alternative approaches to AI interactions and layout after testing feedback. Tested merging the Study Assistant with the AI chat into a single unified element.</p>
+          <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:11px;color:#7a7268;margin-top:14px;line-height:1.7">Explored alternative approaches to AI interactions and layout after testing feedback. Tested merging the Study Assistant with the AI chat into a single unified element.</p>
         </div>
         <div id="panel-4" class="redesign-panel" style="display:none;opacity:0">
           <div style="position:relative">
-            <div style="position:absolute;top:12px;left:12px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#e8f3ee;color:#1a5c3a;padding:4px 10px">Phase 4 : Final Design</div>
+            <div style="position:absolute;top:12px;left:12px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#e8f3ee;color:#1a5c3a;padding:4px 10px">Phase 4 : Final Design</div>
             <img src="/final.png" style="width:100%;border-radius:4px;display:block;box-shadow:0 8px 32px rgba(26,23,20,.1)" alt="Final Design" />
           </div>
-          <p style="font-family:'General Sans', sans-serif;font-size:11px;color:#7a7268;margin-top:14px;line-height:1.7">Final redesign incorporating all 7 changes from user testing. AI assistant unified across both modes, Summarize removed, bullet-point refinement fixed.</p>
+          <p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:11px;color:#7a7268;margin-top:14px;line-height:1.7">Final redesign incorporating all 7 changes from user testing. AI assistant unified across both modes, Summarize removed, bullet-point refinement fixed.</p>
         </div>
       </div>
     </div>
@@ -552,11 +609,11 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
     <!-- Changes carousel -->
     <div id="changes-carousel" style="margin-top:40px">
       <div style="display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--border);border-radius:4px;overflow:hidden;width:fit-content;margin-bottom:0">
-        <button class="ch-tab" data-index="0" style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border:none;cursor:pointer;background:#c94a2a;color:#fff;border-right:1px solid var(--border);transition:all .2s">Preview &amp; Accept</button>
-        <button class="ch-tab" data-index="1" style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border:none;cursor:pointer;background:transparent;color:#7a7268;border-right:1px solid var(--border);transition:all .2s">Summarize</button>
-        <button class="ch-tab" data-index="2" style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border:none;cursor:pointer;background:transparent;color:#7a7268;border-right:1px solid var(--border);transition:all .2s">AI in Note Mode</button>
-        <button class="ch-tab" data-index="3" style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border:none;cursor:pointer;background:transparent;color:#7a7268;border-right:1px solid var(--border);transition:all .2s">Highlight Cues</button>
-        <button class="ch-tab" data-index="4" style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border:none;cursor:pointer;background:transparent;color:#7a7268;transition:all .2s">Visual Diff</button>
+        <button class="ch-tab" data-index="0" style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border:none;cursor:pointer;background:#c94a2a;color:#fff;border-right:1px solid var(--border);transition:all .2s">Preview &amp; Accept</button>
+        <button class="ch-tab" data-index="1" style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border:none;cursor:pointer;background:transparent;color:#7a7268;border-right:1px solid var(--border);transition:all .2s">Summarize</button>
+        <button class="ch-tab" data-index="2" style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border:none;cursor:pointer;background:transparent;color:#7a7268;border-right:1px solid var(--border);transition:all .2s">AI in Note Mode</button>
+        <button class="ch-tab" data-index="3" style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border:none;cursor:pointer;background:transparent;color:#7a7268;border-right:1px solid var(--border);transition:all .2s">Highlight Cues</button>
+        <button class="ch-tab" data-index="4" style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border:none;cursor:pointer;background:transparent;color:#7a7268;transition:all .2s">Visual Diff</button>
       </div>
       <div style="height:2px;background:var(--border);margin-bottom:28px;overflow:hidden">
         <div id="ch-progress" style="height:100%;background:var(--rust);transition:width .4s ease;width:20%"></div>
@@ -566,94 +623,94 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
         <div class="ch-panel" data-panel="0">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
             <div style="position:relative">
-              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--rust-light);color:var(--rust);padding:4px 10px">Before</div>
+              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--rust-light);color:var(--rust);padding:4px 10px">Before</div>
               <video autoplay loop muted playsinline preload="auto" style="width:100%;border-radius:8px;display:block;box-shadow:0 4px 20px rgba(26,23,20,.12)"><source src="/previewbefore.mov" type="video/mp4" /></video>
             </div>
             <div style="position:relative">
-              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#e8f3ee;color:#1a5c3a;padding:4px 10px">After</div>
+              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#e8f3ee;color:#1a5c3a;padding:4px 10px">After</div>
               <video autoplay loop muted playsinline preload="auto" style="width:100%;border-radius:8px;display:block;box-shadow:0 4px 20px rgba(26,23,20,.12)"><source src="/previewafter.mov" type="video/mp4" /></video>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden">
-            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-bottom:6px">Removed</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">The Preview &amp; Accept confirmation step. Results now apply immediately on selection.</p></div>
-            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Why</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Testing showed the confirm step broke flow. Users lost context mid-note and abandoned the feature.</p></div>
-            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Result</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">AI actions feel instant and lightweight, keeping students in their writing flow.</p></div>
+            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-bottom:6px">Removed</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">The Preview &amp; Accept confirmation step. Results now apply immediately on selection.</p></div>
+            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Why</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Testing showed the confirm step broke flow. Users lost context mid-note and abandoned the feature.</p></div>
+            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Result</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">AI actions feel instant and lightweight, keeping students in their writing flow.</p></div>
           </div>
         </div>
 
         <div class="ch-panel" data-panel="1" style="display:none">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
             <div style="position:relative">
-              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--rust-light);color:var(--rust);padding:4px 10px">Before</div>
+              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--rust-light);color:var(--rust);padding:4px 10px">Before</div>
               <video autoplay loop muted playsinline preload="auto" style="width:100%;border-radius:8px;display:block;box-shadow:0 4px 20px rgba(26,23,20,.12)"><source src="/beforesummarize.mov" type="video/mp4" /></video>
             </div>
             <div style="position:relative">
-              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#e8f3ee;color:#1a5c3a;padding:4px 10px">After</div>
+              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#e8f3ee;color:#1a5c3a;padding:4px 10px">After</div>
               <video autoplay loop muted playsinline preload="auto" style="width:100%;border-radius:8px;display:block;box-shadow:0 4px 20px rgba(26,23,20,.12)"><source src="/aftersummarize.mov" type="video/mp4" /></video>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden">
-            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-bottom:6px">Removed</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Summarize removed entirely. It generated more text than the original notes.</p></div>
-            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Why</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Users felt it added noise rather than clarity. The point is comprehension, not more text.</p></div>
-            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Result</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Cleaner AI panel focused entirely on understanding, not content generation.</p></div>
+            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-bottom:6px">Removed</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Summarize removed entirely. It generated more text than the original notes.</p></div>
+            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Why</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Users felt it added noise rather than clarity. The point is comprehension, not more text.</p></div>
+            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Result</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Cleaner AI panel focused entirely on understanding, not content generation.</p></div>
           </div>
         </div>
 
         <div class="ch-panel" data-panel="2" style="display:none">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
             <div style="position:relative">
-              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--rust-light);color:var(--rust);padding:4px 10px">Before</div>
+              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--rust-light);color:var(--rust);padding:4px 10px">Before</div>
               <video autoplay loop muted playsinline preload="auto" style="width:100%;border-radius:8px;display:block;box-shadow:0 4px 20px rgba(26,23,20,.12)"><source src="/AIbefore.mov" type="video/mp4" /></video>
             </div>
             <div style="position:relative">
-              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#e8f3ee;color:#1a5c3a;padding:4px 10px">After</div>
+              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#e8f3ee;color:#1a5c3a;padding:4px 10px">After</div>
               <video autoplay loop muted playsinline preload="auto" style="width:100%;border-radius:8px;display:block;box-shadow:0 4px 20px rgba(26,23,20,.12)"><source src="/AIafter.mov" type="video/mp4" /></video>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden">
-            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Added</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">AI assistant now persists across both Note and Overview mode.</p></div>
-            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Why</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Participants wanted AI help while writing, not just when studying. Gating it felt arbitrary.</p></div>
-            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Result</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">AI feels like a consistent collaborator, available wherever the student is working.</p></div>
+            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Added</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">AI assistant now persists across both Note and Overview mode.</p></div>
+            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Why</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Participants wanted AI help while writing, not just when studying. Gating it felt arbitrary.</p></div>
+            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Result</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">AI feels like a consistent collaborator, available wherever the student is working.</p></div>
           </div>
         </div>
 
         <div class="ch-panel" data-panel="3" style="display:none">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
             <div style="position:relative">
-              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--rust-light);color:var(--rust);padding:4px 10px">Before</div>
+              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--rust-light);color:var(--rust);padding:4px 10px">Before</div>
               <video autoplay loop muted playsinline preload="auto" style="width:100%;border-radius:8px;display:block;box-shadow:0 4px 20px rgba(26,23,20,.12)"><source src="/highlightbefore.mov" type="video/mp4" /></video>
             </div>
             <div style="position:relative">
-              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#e8f3ee;color:#1a5c3a;padding:4px 10px">After</div>
+              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#e8f3ee;color:#1a5c3a;padding:4px 10px">After</div>
               <video autoplay loop muted playsinline preload="auto" style="width:100%;border-radius:8px;display:block;box-shadow:0 4px 20px rgba(26,23,20,.12)"><source src="/highlightafter.mov" type="video/mp4" /></video>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden">
-            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Improved</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Added onboarding hint text making highlight-to-activate visible from session one.</p></div>
-            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Why</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Not a single participant discovered highlighting on their own. The interaction was invisible.</p></div>
-            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Result</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Users discover the core AI interaction without needing a tutorial.</p></div>
+            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Improved</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Added onboarding hint text making highlight-to-activate visible from session one.</p></div>
+            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Why</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Not a single participant discovered highlighting on their own. The interaction was invisible.</p></div>
+            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Result</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Users discover the core AI interaction without needing a tutorial.</p></div>
           </div>
         </div>
 
         <div class="ch-panel" data-panel="4" style="display:none">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
             <div style="position:relative">
-              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--rust-light);color:var(--rust);padding:4px 10px">Before</div>
+              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--rust-light);color:var(--rust);padding:4px 10px">Before</div>
               <video autoplay loop muted playsinline preload="auto" style="width:100%;border-radius:8px;display:block;box-shadow:0 4px 20px rgba(26,23,20,.12)">
                 <source src="/beforevis.mov" type="video/mp4" />
               </video>
             </div>
             <div style="position:relative">
-              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#e8f3ee;color:#1a5c3a;padding:4px 10px">After</div>
+              <div style="position:absolute;top:10px;left:10px;z-index:2;font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#e8f3ee;color:#1a5c3a;padding:4px 10px">After</div>
               <video autoplay loop muted playsinline preload="auto" style="width:100%;border-radius:8px;display:block;box-shadow:0 4px 20px rgba(26,23,20,.12)">
                 <source src="/aftervis.mov" type="video/mp4" />
               </video>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden">
-            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Improved</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Distinct colors for each AI action. Emojis removed entirely.</p></div>
-            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Why</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Emojis felt juvenile. Users wanted a focused, academic aesthetic that matched their study context.</p></div>
-            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'General Sans', sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Result</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Cleaner visual hierarchy that matches the seriousness of studying.</p></div>
+            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Improved</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Distinct colors for each AI action. Emojis removed entirely.</p></div>
+            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Why</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Emojis felt juvenile. Users wanted a focused, academic aesthetic that matched their study context.</p></div>
+            <div style="background:var(--cream);padding:20px 18px"><p style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#000000;margin-bottom:6px">Result</p><p style="font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400">Cleaner visual hierarchy that matches the seriousness of studying.</p></div>
           </div>
         </div>
 
@@ -676,38 +733,37 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
         <p style="font-size:1.05rem;color:#374151;line-height:1.75;">The results backed that up. In round 3, most participants found and used the highlight-to-trigger AI feature without any prompting -- the interaction that was invisible to everyone in round 1. All 5 participants said the final version felt genuinely useful and was something they would return to. For a five-day sprint, that was the clearest signal the redesign decisions had landed.</p>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#e5e7eb;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;margin-top:3rem;">
-      <div style="background:#fff;padding:2rem 1.75rem;">
-        <p style="font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#c94a2a;margin-bottom:0.75rem;">What I'd do differently</p>
-        <p style="font-size:0.9rem;color:#374151;line-height:1.7;">Run a short diary study first. Asking students how they study in a single sitting gave me a snapshot -- but note-taking behavior plays out over days and weeks. A three-day diary study before touching Figma would have told me whether the abandonment problem was about motivation, habit, or tool friction. That distinction would have sharpened every decision that followed.</p>
-      </div>
-      <div style="background:#fff;padding:2rem 1.75rem;border-left:1px solid #e5e7eb;">
-        <p style="font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#000000;margin-bottom:0.75rem;">What I overcame</p>
-        <p style="font-size:0.9rem;color:#374151;line-height:1.7;">Designing for approval instead of clarity. I learned to stop softening decisions and start making them, trusting the research over my own assumptions about what users would tolerate.</p>
-      </div>
-      <div style="background:#fff;padding:2rem 1.75rem;border-left:1px solid #e5e7eb;">
-        <p style="font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#000000;margin-bottom:0.75rem;">What I didn't see coming</p>
-        <p style="font-size:0.9rem;color:#374151;line-height:1.7;">How much the small decisions would matter. The micro-copy, the timing of an animation, the exact moment the AI speaks up, these felt minor until users reacted to them. Details are the design.</p>
-      </div>
-      <div style="background:#fff;padding:2rem 1.75rem;border-left:1px solid #e5e7eb;">
-        <p style="font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6b7280;margin-bottom:0.75rem;">Building with AI</p>
-        <p style="font-size:0.9rem;color:#374151;line-height:1.7;">Prompting became a design skill. Vague inputs gave vague results, the more specific I was about the user, the context, and the feeling I was designing for, the sharper everything got.</p>
-      </div>
-    </div>
+    <div class="reflection-points">
+  <div class="reflection-point">
+    <h3>What I'd do differently</h3>
+    <p>Run a short diary study first. Asking students how they study in a single sitting gave me a snapshot -- but note-taking behavior plays out over days and weeks. A three-day diary study before touching Figma would have told me whether the abandonment problem was about motivation, habit, or tool friction. That distinction would have sharpened every decision that followed.</p>
   </div>
+  <div class="reflection-point">
+    <h3>What I overcame</h3>
+    <p>Designing for approval instead of clarity. I learned to stop softening decisions and start making them, trusting the research over my own assumptions about what users would tolerate.</p>
+  </div>
+  <div class="reflection-point">
+    <h3>What I didn't see coming</h3>
+    <p>How much the small decisions would matter. The micro-copy, the timing of an animation, the exact moment the AI speaks up, these felt minor until users reacted to them. Details are the design.</p>
+  </div>
+  <div class="reflection-point">
+    <h3>Building with AI</h3>
+    <p>Prompting became a design skill. Vague inputs gave vague results, the more specific I was about the user, the context, and the feeling I was designing for, the sharper everything got.</p>
+  </div>
+</div>
+  </div>
+
+<section class="case-close">
+  <h2 class="case-close-title">This is a small part of the story.</h2>
+  <p class="case-close-body">Notelify is one part of how I think about systems. I&apos;d love to walk you through the scenarios behind it, the decisions that didn&apos;t make this page, and what I&apos;d change next.</p>
+  <a class="case-close-cta" href="mailto:kanishkabalaji2002@gmail.com">Get in touch</a>
+</section>
 </section>
 
-<section style="background:#111;padding:120px 48px;text-align:center;position:relative;overflow:hidden">
-  <div style="font-family:'General Sans', sans-serif;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#c94a2a;margin-bottom:28px">Try It Yourself</div>
-  <h2 style="font-family:'General Sans', sans-serif;font-size:clamp(48px,8vw,96px);font-weight:600;line-height:.95;letter-spacing:-.03em;color:#f0ece3;margin-bottom:0">See Notelify</h2>
-  <h2 style="font-family:'General Sans', sans-serif;font-size:clamp(48px,8vw,96px);font-weight:600;line-height:.95;letter-spacing:-.03em;font-style:normal;color:#c94a2a;margin-bottom:32px">in action.</h2>
-  <p style="font-size:17px;color:rgba(240,236,227,.5);line-height:1.7;max-width:560px;margin:0 auto 52px;font-weight:400">The live demo is fully interactive. Open a note, try the slash commands, highlight some text, and ask the study assistant anything.</p>
-  <p style="font-family:'General Sans', sans-serif;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(240,236,227,.3);margin-bottom:32px;margin-top:-20px">Note: The live demo reflects the user-tested version of Notelify. The redesigned V2 is currently in development.</p>
-  <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-    <a href="https://claude.ai/public/artifacts/894bbd71-f7bc-48b5-b409-bca09145c94f" target="_blank" rel="noopener" style="font-family:'General Sans', sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:#f0ece3;color:#1a1714;padding:18px 36px;text-decoration:none;transition:background .2s">Open Live Demo →</a>
-    <a href="mailto:kanishkabalaji2002@gmail.com" style="font-family:'General Sans', sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:#f0ece3;padding:18px 36px;text-decoration:none;border:1px solid rgba(240,236,227,.25);transition:border-color .2s">Get In Touch</a>
-  </div>
-</section>
+
+
+
+
 
 <script>
 // Scroll reveal

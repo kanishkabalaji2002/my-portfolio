@@ -1,5 +1,13 @@
-import { SiteNavIframeShell } from "@/components/SiteNavIframeShell";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import Lab3DScroll from "@/components/Lab3DScroll";
 
-export default function PlayPage() {
-  return <SiteNavIframeShell title="Articles" src="/play.html?embed=1" />;
+export default function LabPage() {
+  return (
+    <main className="min-h-screen bg-white pt-14 sm:pt-16">
+      <Navbar />
+      <Lab3DScroll />
+      <Footer />
+    </main>
+  );
 }

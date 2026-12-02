@@ -64,7 +64,7 @@
       '<div class="matcha-step-1-msg" style="display:none;align-items:flex-start;gap:12px;margin-bottom:16px;">' +
       rowAvatar() +
       '<div style="background:#f3f4f6;border-radius:18px 18px 18px 4px;padding:10px 16px;max-width:400px;">' +
-      '<p style="font-family:\'General Sans\',sans-serif;font-size:14px;color:#111827;margin:0;">Want to work together? Just want to chat?</p></div></div>' +
+      '<p style="font-family:\'Inter\',sans-serif;font-size:14px;color:#111827;margin:0;">Want to work together? Just want to chat?</p></div></div>' +
       '<div class="matcha-step-1-type" style="display:none;align-items:flex-start;gap:12px;">' +
       rowAvatar() +
       typingBubble(root.getAttribute("data-bounce-name") || "matchaBounceTyping") +
@@ -73,7 +73,7 @@
       rowAvatar() +
       '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
       '<div style="background:#f3f4f6;border-radius:18px 18px 18px 4px;padding:10px 16px;">' +
-      '<p style="font-family:\'General Sans\',sans-serif;font-size:14px;color:#111827;margin:0;">Email me at: ' +
+      '<p style="font-family:\'Inter\',sans-serif;font-size:14px;color:#111827;margin:0;">Email me at: ' +
       '<a href="' +
       MAILTO +
       '" style="color:#111827;font-weight:600;text-decoration:underline;">' +
@@ -92,7 +92,7 @@
       '<div style="background:#f3f4f6;border-radius:18px 18px 18px 4px;padding:10px 16px;">' +
       '<p id="' +
       jokeElId +
-      '" style="font-family:\'General Sans\',sans-serif;font-size:14px;color:#111827;margin:0;"></p></div></div>';
+      '" style="font-family:\'Inter\',sans-serif;font-size:14px;color:#111827;margin:0;"></p></div></div>';
 
     var jokeP = document.getElementById(jokeElId);
     if (jokeP) jokeP.textContent = pickJoke();

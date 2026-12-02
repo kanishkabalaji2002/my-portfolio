@@ -4,9 +4,9 @@ export default function ScoutPage() {
   return (
     <SiteNavIframeShell
       title="Scout: competitive UX intelligence case study"
-      src="/scout-case-study.html"
-      shellClassName="bg-[#f0ece3]"
-      iframeClassName="bg-[#f0ece3]"
+      src="/scout-case-study.html?embed=1&v=wroteback-type2"
+      shellClassName="bg-white"
+      iframeClassName="bg-white"
     />
   );
 }

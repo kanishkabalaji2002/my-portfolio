@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "General Sans", ui-sans-serif, sans-serif;
-  --font-mono: ui-monospace, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-inter), ui-monospace, monospace;
 }
 
 html {
@@ -20,8 +20,15 @@ html {
 html, body {
   background: #ffffff;
   color: var(--foreground);
-  font-family: "General Sans", sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, sans-serif;
   font-weight: 400;
+}
+
+/* Spotlight cards: copy column fills card height so tags sit at the bottom */
+@media (min-width: 1024px) {
+  .spotlight-card-inner {
+    height: 100%;
+  }
 }
 
 /* Stack spotlight / project cards before lg breakpoint so tablets stay readable */
@@ -123,7 +130,27 @@ html {
 }
 
 .animate-marquee {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  width: max-content;
   animation: marquee 28s linear infinite;
+}
+
+.about-stories-marquee-track.animate-marquee {
+  animation-duration: 40s;
+}
+
+/* About stories marquee: pause while hovered or focused */
+.about-stories-marquee:hover .about-stories-marquee-track,
+.about-stories-marquee:focus-within .about-stories-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-stories-marquee .animate-marquee {
+    animation: none !important;
+  }
 }
 
 @keyframes float {
@@ -159,6 +186,23 @@ html {
 .scout-card-video:focus,
 .scout-card-video:focus-visible,
 .scout-card-video:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Hero intro video: no frame / chrome; darken blends YUV off-whites into the page */
+.hero-top-video {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: #fff;
+  mix-blend-mode: darken;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.hero-top-video:focus,
+.hero-top-video:focus-visible,
+.hero-top-video:active {
   outline: none !important;
   box-shadow: none !important;
 }
@@ -200,3 +244,4 @@ html {
     transform: none !important;
   }
 }
+

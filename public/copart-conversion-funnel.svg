@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 340" width="1024" height="340" role="img" aria-labelledby="funnelTitle funnelDesc">
+  <title id="funnelTitle">CashForCars conversion funnel</title>
+  <desc id="funnelDesc">158.2K visited, 134.3K began details, 91.7K finished questions, 84.8K saw offer, 16.4K accepted.</desc>
+  <defs>
+    <style type="text/css"><![CDATA[
+      .t { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-anchor: middle; }
+      .metric { font-weight: 700; font-size: 26px; letter-spacing: -0.02em; }
+      .label { font-weight: 600; font-size: 13.5px; }
+      .pct { font-weight: 700; font-size: 16px; }
+      .sub { font-weight: 500; font-size: 10.5px; }
+      .drop-n { font-weight: 700; font-size: 13px; fill: #d6453d; }
+      .drop-p { font-weight: 600; font-size: 12px; fill: #d6453d; }
+      .w { fill: #fff; }
+      .g { fill: #1f5c3c; }
+    ]]></style>
+  </defs>
+
+  <!-- Continuous taper; equal bands; 3px gaps -->
+  <path d="M2.5,16 L203.9,28 L203.9,224 L2.5,236 Z" fill="#122e55"/>
+  <path d="M206.9,28.2 L408.3,40.2 L408.3,211.8 L206.9,223.8 Z" fill="#28568a"/>
+  <path d="M411.3,40.4 L612.7,52.4 L612.7,199.6 L411.3,211.6 Z" fill="#4b83be"/>
+  <path d="M615.7,52.6 L817.1,64.6 L817.1,187.4 L615.7,199.4 Z" fill="#94b9e3"/>
+  <path d="M820.1,64.8 L1021.5,76.8 L1021.5,175.2 L820.1,187.2 Z" fill="#dbecda"/>
+
+  <g class="t w" transform="translate(103.2 126)">
+    <text class="metric" y="-34">158.2K</text>
+    <text class="label" y="-10">Visited</text>
+    <line x1="-48" y1="6" x2="48" y2="6" stroke="rgba(255,255,255,0.55)" stroke-width="1.25"/>
+    <text class="pct" y="30">100%</text>
+  </g>
+  <g class="t w" transform="translate(307.6 126)">
+    <text class="metric" y="-34">134.3K</text>
+    <text class="label" y="-10">Began details</text>
+    <line x1="-52" y1="6" x2="52" y2="6" stroke="rgba(255,255,255,0.55)" stroke-width="1.25"/>
+    <text class="pct" y="28">84.9%</text>
+    <text class="sub" y="46" opacity="0.92">of previous step</text>
+  </g>
+  <g class="t w" transform="translate(512 126)">
+    <text class="metric" y="-34">91.7K</text>
+    <text class="label" y="-10">Finished Qs</text>
+    <line x1="-48" y1="6" x2="48" y2="6" stroke="rgba(255,255,255,0.55)" stroke-width="1.25"/>
+    <text class="pct" y="28">57.9%</text>
+    <text class="sub" y="46" opacity="0.95">of previous step</text>
+  </g>
+  <g class="t w" transform="translate(716.4 126)">
+    <text class="metric" y="-34">84.8K</text>
+    <text class="label" y="-10">Saw offer</text>
+    <line x1="-48" y1="6" x2="48" y2="6" stroke="rgba(255,255,255,0.55)" stroke-width="1.25"/>
+    <text class="pct" y="28">53.6%</text>
+    <text class="sub" y="46" opacity="0.95">of previous step</text>
+  </g>
+  <g class="t g" transform="translate(920.8 126)">
+    <text class="metric" y="-34">16.4K</text>
+    <text class="label" y="-10">Accepted</text>
+    <line x1="-42" y1="6" x2="42" y2="6" stroke="rgba(31,92,60,0.35)" stroke-width="1.25"/>
+    <text class="pct" y="28">10.4%</text>
+    <text class="sub" y="46" opacity="0.9">of previous step</text>
+  </g>
+
+  <g class="t">
+    <g transform="translate(205.4 250)">
+      <line x1="0" y1="-14" x2="0" y2="12" stroke="#d6453d" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <path d="M0,18 L-5,9.5 L5,9.5 Z" fill="#d6453d"/>
+      <text class="drop-n" y="40">-23.9K</text>
+      <text class="drop-p" y="58">15.1% off</text>
+    </g>
+    <g transform="translate(409.8 250)">
+      <line x1="0" y1="-14" x2="0" y2="12" stroke="#d6453d" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <path d="M0,18 L-5,9.5 L5,9.5 Z" fill="#d6453d"/>
+      <text class="drop-n" y="40">-42.6K</text>
+      <text class="drop-p" y="58">31.7% off</text>
+    </g>
+    <g transform="translate(614.2 250)">
+      <line x1="0" y1="-14" x2="0" y2="12" stroke="#d6453d" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <path d="M0,18 L-5,9.5 L5,9.5 Z" fill="#d6453d"/>
+      <text class="drop-n" y="40">-6.9K</text>
+      <text class="drop-p" y="58">7.5% off</text>
+    </g>
+    <g transform="translate(818.6 250)">
+      <line x1="0" y1="-14" x2="0" y2="12" stroke="#d6453d" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <path d="M0,18 L-5,9.5 L5,9.5 Z" fill="#d6453d"/>
+      <text class="drop-n" y="40">-68.4K</text>
+      <text class="drop-p" y="58">80.7% off</text>
+    </g>
+  </g>
+</svg>

@@ -4,9 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Scout: Competitive UX Intelligence · Kanishka Balaji</title>
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@mux/mux-player@2/dist/mux-player.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -23,7 +26,7 @@
   --surface-soft:#fafafa;
   --white:#fff;
   --sidebar-w:260px;
-  --font:'General Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
   --nav-scroll-gap:20px;
 }
 html{
@@ -35,7 +38,7 @@ html{
 @media(max-width:960px){
   html{scroll-padding-top:72px}
 }
-body{font-family:var(--font);font-weight:400;background:#fff;color:var(--ink);line-height:1.6;margin-left:var(--sidebar-w);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:var(--font);font-weight:400;background:#fff;color:var(--ink);line-height:1.6;margin:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 button{font-family:var(--font)}
 b,strong{font-weight:600;font-family:var(--font)}
 em,i{font-family:var(--font);font-style:italic}
@@ -43,8 +46,13 @@ main section[id]{scroll-margin-top:var(--nav-scroll-gap)}
 @media(max-width:960px){
   main section[id]{scroll-margin-top:72px}
 }
+.layout{
+  display:flex;
+  align-items:flex-start;
+  min-height:0;
+}
 .sidebar{
-  position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;padding:28px 20px 32px;
+  position:sticky;top:0;left:auto;width:var(--sidebar-w);height:100vh;flex-shrink:0;padding:28px 20px 32px;
   display:flex;flex-direction:column;align-items:stretch;background:var(--white);z-index:100;overflow-y:auto;
 }
 .sidebar-back{
@@ -97,13 +105,17 @@ main section[id]{scroll-margin-top:var(--nav-scroll-gap)}
 .sidebar-toggle-icon span{top:4px}
 .sidebar-toggle-icon::after{top:8px}
 
-main{max-width:1100px;margin:0 auto;padding:48px 40px 120px}
+main{max-width:none;width:100%;margin:0;padding:48px 52px 48px;min-width:0;flex:1 1 auto}
 
 .section-eyebrow{font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin-bottom:12px}
 .story-section{margin-top:56px;padding-top:48px;border-top:1px solid var(--border-hair)}
 .story-section:first-of-type{margin-top:0;padding-top:0;border-top:none}
 .story-head{max-width:720px;margin-bottom:24px}
 .story-title{font-family:var(--font);font-size:clamp(22px,3vw,28px);font-weight:600;letter-spacing:-.03em;color:var(--ink);line-height:1.15;margin-bottom:12px}
+.story-subtitle{font-family:var(--font);font-size:clamp(18px,2.2vw,22px);font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.25;margin:28px 0 12px}
+#process > .story-head{margin-bottom:8px}
+#process .process-block + .process-block{margin-top:40px}
+#process .process-block .section-eyebrow{margin-bottom:8px}
 .story-lead{font-family:var(--font);font-size:15px;font-weight:600;color:#000;line-height:1.55;max-width:42rem}
 .story-prose{font-family:var(--font);font-size:16px;color:#000;line-height:1.75;max-width:720px}
 .story-prose p{margin-bottom:1rem}
@@ -154,6 +166,10 @@ main{max-width:1100px;margin:0 auto;padding:48px 40px 120px}
   border:0!important;outline:none!important;box-shadow:none!important;background:#000;
   -webkit-tap-highlight-color:transparent;
 }
+#product .scout-video-annotate-wrap mux-player.scout-product-video{
+  aspect-ratio:1145/742;
+  --media-object-fit:contain;
+}
 #product .scout-video-annotate-wrap .scout-product-video:focus{outline:none}
 #product .scout-anno-timed{
   position:absolute;left:0;right:0;bottom:0;z-index:3;
@@ -166,19 +182,12 @@ main{max-width:1100px;margin:0 auto;padding:48px 40px 120px}
   display:flex;align-items:flex-start;gap:12px;max-width:100%;
   font-family:var(--font);
 }
-#product .scout-anno-timed-badge{
-  flex-shrink:0;min-width:48px;height:28px;padding:0 10px;border-radius:8px;
-  background:rgba(201,74,42,.95);color:#fff;font-size:11px;font-weight:600;letter-spacing:.04em;
-  display:inline-flex;align-items:center;justify-content:center;
-  border:none;
-}
 #product .scout-anno-timed-text{
   font-size:clamp(13px,1.9vw,15px);line-height:1.45;color:#f8fafc;font-weight:500;
   text-shadow:0 1px 2px rgba(0,0,0,.35);
 }
 @media(max-width:640px){
   #product .scout-anno-timed{padding:12px 14px 14px}
-  #product .scout-anno-timed-badge{min-width:44px;height:26px;font-size:10px}
 }
 
 #reflection .story-lead{font-size:18px;line-height:1.65}
@@ -212,7 +221,7 @@ main{max-width:1100px;margin:0 auto;padding:48px 40px 120px}
 .scout-chrome-review-avatar svg{width:28px;height:28px;opacity:.72}
 .scout-chrome-review-who{margin:0;padding-top:2px}
 .scout-chrome-review-name{
-  font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;font-weight:700;color:var(--ink);
+  font-family:var(--font);font-size:1.25rem;font-weight:700;color:var(--ink);
   margin:0 0 4px;line-height:1.2;letter-spacing:-.02em;
 }
 .scout-chrome-review-sub{
@@ -343,8 +352,82 @@ main{max-width:1100px;margin:0 auto;padding:48px 40px 120px}
 
 footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
 
+/* More projects (outside .layout so sticky sidebar ends after Reflection) */
+.more-projects{
+  margin:0 0 0 var(--sidebar-w);
+  padding:24px 40px 80px;
+  box-sizing:border-box;
+  width:calc(100% - var(--sidebar-w));
+}
+.more-projects-heading{
+  font-family:var(--font);
+  font-size:clamp(1.5rem,3vw,1.875rem);
+  font-weight:600;
+  letter-spacing:-.03em;
+  color:var(--ink);
+  margin:0 auto 28px;
+  line-height:1.2;
+  text-transform:none;
+  max-width:1100px;
+}
+.more-projects-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin:0 auto;
+  max-width:1100px;
+}
+.more-project-card{
+  display:block;
+  overflow:hidden;
+  border-radius:24px;
+  border:1px solid #e5e7eb;
+  background:#fff;
+  box-shadow:0 8px 24px rgba(0,0,0,.06);
+  text-decoration:none;
+  color:inherit;
+  transition:transform .3s ease;
+}
+.more-project-card:hover{transform:scale(1.01)}
+.more-project-media{
+  position:relative;
+  aspect-ratio:16/10;
+  width:100%;
+  overflow:hidden;
+  background:#0b1020;
+}
+.more-project-media video,
+.more-project-media img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+  object-fit:cover;
+  pointer-events:none;
+}
+.more-project-meta{padding:16px}
+.more-project-tag{
+  margin:0;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#6b7280;
+}
+.more-project-title{
+  margin:8px 0 0;
+  font-size:20px;
+  font-weight:600;
+  letter-spacing:-.01em;
+  color:#111827;
+  line-height:1.25;
+}
+
 @media(max-width:960px){
   body{margin-left:0;padding-top:56px}
+  .layout{display:block}
   .sidebar{
     position:fixed;top:0;left:0;right:0;width:100%;height:auto;flex-direction:row;flex-wrap:wrap;
     align-items:center;justify-content:space-between;gap:8px 12px;padding:12px 16px;overflow:visible;border-bottom:1px solid var(--border);
@@ -364,11 +447,107 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
   }
   .sidebar.is-open .sidebar-nav-links{display:flex}
   .sidebar-nav-links a{width:100%;padding:8px 0;font-size:14px;white-space:nowrap}
-  main{padding:32px 20px 80px}
+  main{padding:32px 20px 40px}
+  .more-projects{
+    margin-left:0;
+    width:100%;
+    padding:16px 20px 56px;
+  }
+  .more-projects-grid{grid-template-columns:1fr}
 }
+
+/* Typography and content width matched to the Wroteback case study:
+   DM Serif Display headings, General Sans text, same sizes, 880px column, white background. */
+html,body{background:#fff}
+main h1{
+  font-family:"DM Serif Display",serif !important;
+  font-size:32px !important;
+  line-height:1.15 !important;
+  letter-spacing:-.02em !important;
+  font-weight:400 !important;
+  max-width:none !important;
+}
+main h2.story-title{
+  font-family:"DM Serif Display",serif !important;
+  font-size:28px !important;
+  line-height:1.2 !important;
+  letter-spacing:-.02em !important;
+  font-weight:400 !important;
+}
+main h3{
+  font-family:"DM Serif Display",serif !important;
+  font-size:18px !important;
+  line-height:1.5 !important;
+  letter-spacing:-.02em !important;
+  font-weight:400 !important;
+}
+main p,
+main li,
+main td,
+main th,
+main span,
+main strong,
+main b,
+main em,
+main a,
+main h2,
+.sidebar-back,
+.sidebar-nav-links a{
+  font-family:"General Sans",sans-serif;
+}
+main h2.story-title{font-family:"DM Serif Display",serif !important}
+main p:not(.section-eyebrow):not(.intro-eyebrow):not(.gap-table-caption):not(.scout-chrome-review-name):not(.scout-chrome-review-sub):not(.intro-glass-eyebrow):not(.intro-glass-title):not(.intro-glass-body),
+main li,
+main td{
+  font-family:"General Sans",sans-serif !important;
+  font-size:15px !important;
+  line-height:1.5 !important;
+  font-weight:400 !important;
+}
+main strong,
+main b{font-weight:600 !important;font-family:inherit !important}
+main .outcome-tile strong{font-family:"General Sans",sans-serif !important}
+main .outcome-tile span{font-family:"General Sans",sans-serif !important;font-size:15px !important;line-height:1.5 !important}
+main .section-eyebrow,
+main .intro-eyebrow,
+main .gap-table-caption,
+main .pill-row span,
+main .task-constraints,
+main .store-link{font-family:"General Sans",sans-serif !important}
+main section.story-section > *:not(.action-media-embed--video-sm),
+main .process-block > *,
+main .story-head,
+main .story-lead,
+main .story-prose,
+main .intro-deck,
+main .intro-foot,
+main .intro-foot p,
+main .action-decision-block,
+main .action-decision-title,
+main .action-decision-block--media-xl .action-decision-title,
+main .action-decision-block--media-xl .story-prose,
+main .action-media-embed:not(.action-media-embed--video-sm),
+main .table-scroll,
+main .scout-chrome-review,
+main .task-constraints,
+main .reviews-meta{
+  max-width:min(880px,100%) !important;
+}
+main .action-decision-block--media-xl .action-media-embed img,
+main .action-media-embed img,
+main .action-media-embed video{max-width:100% !important}
+
+  /* Closing block, same as Wroteback: DM Serif title, General Sans body, slate button */
+  .case-close{max-width:880px;margin:56px 0 0;padding:0;border:none;box-sizing:border-box}
+  .case-close .case-close-title{font-family:"DM Serif Display",serif !important;font-size:28px !important;line-height:1.2 !important;letter-spacing:-.02em !important;font-weight:400 !important;color:#1a1a18 !important;margin:0 0 12px !important}
+  .case-close .case-close-body{font-family:"General Sans",sans-serif !important;font-size:15px !important;line-height:1.5 !important;font-weight:400 !important;color:rgba(50,64,79,.8) !important;margin:0 !important}
+  .case-close .case-close-cta{display:inline-flex;align-items:center;margin-top:20px;padding:12px 22px;border-radius:999px;background:#32404F;color:#fff !important;font-family:"General Sans",sans-serif;font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;transition:opacity .15s}
+  .case-close .case-close-cta:hover{opacity:.88}
 </style>
 </head>
 <body>
+
+<div class="layout">
 
 <nav class="sidebar" id="sidebar" aria-label="Case study sections">
   <a href="/?lens=shipped#work" target="_top" rel="noopener noreferrer" class="sidebar-back" aria-label="Back to portfolio, Shipped work">
@@ -382,9 +561,7 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
   <div class="sidebar-nav-links" id="sidebar-links">
     <a href="#intro" class="active">Introduction</a>
     <a href="#origin">Origin</a>
-    <a href="#situation">Situation</a>
-    <a href="#task">Task</a>
-    <a href="#action">Action</a>
+    <a href="#process">Process</a>
     <a href="#challenges">Challenges</a>
     <a href="#product">Product</a>
     <a href="#reviews">Reviews</a>
@@ -405,13 +582,12 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
         preload="auto"
         aria-label="Scout Chrome extension: walkthrough of analyze flow and results"
       >
-        <source src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/Screen_Recording_2026-04-15_at_2.39.42_PM_kewble.mov" type="video/mp4" />
-        <source src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/Screen_Recording_2026-04-15_at_2.39.42_PM_kewble.mov" type="video/quicktime" />
-        <source src="/scout-hero.mp4" type="video/mp4" />
-        <source src="/scout-hero.mov" type="video/quicktime" />
+        <source src="/scout-hero-screen-recording-2026-04-15.mp4" type="video/mp4" />
+        <source src="https://res.cloudinary.com/drajdxssq/video/upload/f_mp4/v1776289473/Screen_Recording_2026-04-15_at_2.39.42_PM_kewble.mov" type="video/mp4" />
+        <source src="https://res.cloudinary.com/drajdxssq/video/upload/v1776289473/Screen_Recording_2026-04-15_at_2.39.42_PM_kewble.mov" type="video/quicktime" />
         <p style="position:absolute;bottom:0;left:0;right:0;padding:20px;color:rgba(248,250,252,.75);font-size:13px;line-height:1.5;text-align:center;background:linear-gradient(transparent,rgba(15,23,42,.9))">
           Your browser can&rsquo;t play this video inline.
-          <a href="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/Screen_Recording_2026-04-15_at_2.39.42_PM_kewble.mov" target="_blank" rel="noopener noreferrer" style="color:#f0ece3;font-weight:600">Open recording</a>
+          <a href="/scout-hero-screen-recording-2026-04-15.mp4" target="_blank" rel="noopener noreferrer" style="color:#f0ece3;font-weight:600">Open recording</a>
         </p>
       </video>
       <div class="intro-hero-scout intro-hero-fallback" id="scout-hero-fallback" aria-hidden="true">
@@ -470,10 +646,16 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
     </div>
   </section>
 
-  <section id="situation" class="story-section">
+  <section id="process" class="story-section">
+    <header class="story-head">
+      <p class="section-eyebrow">Process</p>
+      <h2 class="story-title">How Scout came together</h2>
+    </header>
+
+    <div id="situation" class="process-block">
     <header class="story-head">
       <p class="section-eyebrow">Situation</p>
-      <h2 class="story-title">Competitive analysis is broken for designers</h2>
+      <h3 class="story-subtitle">Competitive analysis is broken for designers</h3>
       <p class="story-lead"><strong>61% of UX professionals</strong> do competitive analysis on every project. Yet the process hasn&rsquo;t changed in years. Open a competitor&rsquo;s website, take notes in Figma, screenshot elements, write up observations. Repeat for every page, every competitor.</p>
     </header>
     <div class="story-prose">
@@ -520,12 +702,12 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
         </tbody>
       </table>
     </div>
-  </section>
+    </div>
 
-  <section id="task" class="story-section">
+    <div id="task" class="process-block">
     <header class="story-head">
       <p class="section-eyebrow">Task</p>
-      <h2 class="story-title">One click. Any website. Full competitive brief.</h2>
+      <h3 class="story-subtitle">One click. Any website. Full competitive brief.</h3>
       <p class="story-lead">Design and build a competitive UX intelligence tool that gives any designer a structured analysis of any competitor&rsquo;s website in one click. No setup. No account. Free.</p>
     </header>
     <div class="story-prose">
@@ -540,12 +722,12 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
       <span class="task-constraints-sep" aria-hidden="true">·</span>
       <span>Shareable output</span>
     </div>
-  </section>
+    </div>
 
-  <section id="action" class="story-section">
+    <div id="action" class="process-block">
     <header class="story-head">
       <p class="section-eyebrow">Action</p>
-      <h2 class="story-title">Six decisions that shaped the product</h2>
+      <h3 class="story-subtitle">Six decisions that shaped the product</h3>
     </header>
     <article class="action-decision-block action-decision-block--media-xl" aria-labelledby="action-decision-1-title">
       <h3 id="action-decision-1-title" class="action-decision-title">Decision 1: Reframe from audit to intelligence</h3>
@@ -621,11 +803,13 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
           preload="auto"
           aria-label="Screen recording: exporting or viewing the Scout downloadable PNG report"
         >
-          <source src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/Screen_Recording_2026-04-22_at_9.23.02_PM_vj0vck" type="video/mp4">
-          <source src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/Screen_Recording_2026-04-22_at_9.23.02_PM_vj0vck.mov" type="video/quicktime">
+          <source src="https://res.cloudinary.com/drajdxssq/video/upload/f_mp4/v1776918550/Screen_Recording_2026-04-22_at_9.23.02_PM_vj0vck.mov" type="video/mp4" />
+          <source src="/scout-downloadable-report-recording.mov" type="video/quicktime" />
+          <source src="https://res.cloudinary.com/drajdxssq/video/upload/v1776918550/Screen_Recording_2026-04-22_at_9.23.02_PM_vj0vck.mov" type="video/quicktime" />
         </video>
       </div>
     </article>
+    </div>
   </section>
 
   <section id="challenges" class="story-section">
@@ -648,23 +832,22 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
       <p class="story-lead">Everything runs locally in the extension workflow (analysis, overlay, export), with no account and no API key for the user.</p>
     </header>
     <div class="scout-video-annotate-wrap">
-      <video
+      <mux-player
         id="product-scout-demo-video"
         class="scout-product-video"
+        playback-id="MXxYdLog6zr9d1vS0100c001O5NXG1cZzNnC6P008VjHpuc"
+        metadata-video-title="scoutvideo-3"
+        stream-type="on-demand"
         autoplay
         muted
         loop
         playsinline
         controls
-        preload="auto"
+        style="width:100%;border:none;"
         aria-label="Screen recording: Scout extension on a web page"
-      >
-        <source src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/scoutvideo-2-2_vuhxe7" type="video/mp4">
-        <source src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/scoutvideo-2-2_vuhxe7.mov" type="video/quicktime">
-      </video>
+      ></mux-player>
       <div id="scout-product-anno-timed" class="scout-anno-timed" aria-live="polite" hidden>
         <div class="scout-anno-timed-inner">
-          <span class="scout-anno-timed-badge" id="scout-product-anno-badge">-</span>
           <span class="scout-anno-timed-text" id="scout-product-anno-text"></span>
         </div>
       </div>
@@ -716,14 +899,21 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
       <p>The four directions that feel most worth pursuing are multi-page scouting so a full site narrative emerges across homepage, pricing, and onboarding; side-by-side competitor comparison so you can see two products in the same frame; a sharper critique intensity mode for when you want blunt tradeoffs rather than balanced observations; and saved report history so analysis compounds over time rather than disappearing after each session. Each of these came directly from hitting the edges of what Scout can do right now.</p>
       <a class="store-link" href="https://chromewebstore.google.com/detail/scout/ecmkeokcmiflgkfnnhbcmcklmdobkila" target="_blank" rel="noopener noreferrer">Get Scout on the Chrome Web Store →</a>
     </div>
-  </section>
+  
+<section class="case-close">
+  <h2 class="case-close-title">This is a small part of the story.</h2>
+  <p class="case-close-body">Scout is live on the Chrome Web Store, and the thinking behind it didn&apos;t all fit on this page. I&apos;d love to walk you through the decisions I cut and what I&apos;d build next.</p>
+  <a class="case-close-cta" href="mailto:kanishkabalaji2002@gmail.com">Get in touch</a>
+</section>
+</section>
 
-  <footer>
-    Scout · Competitive UX intelligence · Chrome extension · Kanishka Balaji
-  </footer>
 </main>
 
+</div>
+
+
 <script>
+if(/\bembed=1\b/.test(location.search))document.documentElement.classList.add('embed');
 (function(){
   var v = document.getElementById('scout-hero-video');
   var fb = document.getElementById('scout-hero-fallback');
@@ -745,15 +935,17 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
 
 <script>
 (function () {
-  var video = document.getElementById('product-scout-demo-video');
+  var player = document.getElementById('product-scout-demo-video');
   var bar = document.getElementById('scout-product-anno-timed');
-  var badge = document.getElementById('scout-product-anno-badge');
   var text = document.getElementById('scout-product-anno-text');
-  if (!video || !bar || !badge || !text) return;
+  if (!player || !bar || !text) return;
+
+  function media() {
+    return player.media != null ? player.media : player;
+  }
 
   /** Reference timeline (seconds) for scoutvideo-product-annotations.vtt, scaled to this clip's duration */
   var REF = 59.551;
-  var TOTAL = 9;
   var BULLETS = [
     '',
     'One-click competitive analysis on any website',
@@ -781,18 +973,19 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
   ];
 
   function mapT(tRef) {
-    var d = video.duration;
+    var d = media().duration;
     if (!d || !isFinite(d)) return 0;
     return tRef * (d / REF);
   }
 
   function update() {
-    var d = video.duration;
+    var v = media();
+    var d = v.duration;
     if (!d || !isFinite(d)) {
       bar.setAttribute('hidden', '');
       return;
     }
-    var t = video.currentTime;
+    var t = v.currentTime;
     var cue = null;
     for (var i = 0; i < CUES.length; i++) {
       var s = mapT(CUES[i].start);
@@ -812,15 +1005,14 @@ footer{margin-top:80px;padding-top:32px;border-top:1px solid var(--border);font-
       bar.setAttribute('hidden', '');
       return;
     }
-    badge.textContent = cue.n + '/' + TOTAL;
     text.textContent = BULLETS[cue.n] || '';
     bar.removeAttribute('hidden');
   }
 
-  video.addEventListener('timeupdate', update);
-  video.addEventListener('seeked', update);
-  video.addEventListener('loadedmetadata', update);
-  video.addEventListener('play', update);
+  player.addEventListener('timeupdate', update);
+  player.addEventListener('seeked', update);
+  player.addEventListener('loadedmetadata', update);
+  player.addEventListener('play', update);
 })();
 </script>
 

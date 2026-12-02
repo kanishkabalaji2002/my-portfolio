@@ -4,13 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SafeYelli: UX research case study</title>
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --font-sans: 'General Sans', sans-serif;
-    --yellow: #F5C518;
-    --yellow-light: #FFF8D6;
-    --yellow-dark: #D4A800;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --yellow: #111111;
+    --yellow-light: #f3f4f6;
+    --yellow-dark: #111111;
     --black: #111111;
     --dark: #1A1A1A;
     --mid: #444444;
@@ -24,11 +26,23 @@
     --navy-soft: rgba(12, 31, 63, 0.62);
     --sidebar-w: 260px;
     --content-max: 820px;
+    /* Quadrant plot: visible yellow dots (--yellow is ink elsewhere on this page) */
+    --rq-dot-fill: #d4a20c;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
 
   body {
     font-family: var(--font-sans);
@@ -50,12 +64,21 @@
     font-weight: 600;
   }
 
+  /* ─── LAYOUT ─── */
+  .layout {
+    display: flex;
+    align-items: flex-start;
+    min-height: 0;
+  }
+
   /* ─── SIDEBAR ─── */
   .sidebar {
-    position: fixed;
-    top: 0; left: 0;
+    position: sticky;
+    top: 0;
+    left: auto;
     width: var(--sidebar-w);
     height: 100vh;
+    flex-shrink: 0;
     padding: 28px 20px 32px;
     display: flex;
     flex-direction: column;
@@ -129,8 +152,10 @@
 
   /* ─── MAIN ─── */
   .main {
-    margin-left: var(--sidebar-w);
-    min-height: 100vh;
+    margin-left: 0;
+    min-width: 0;
+    flex: 1 1 auto;
+    min-height: 0;
   }
 
   /* ─── HERO (media + detail panel) ─── */
@@ -204,6 +229,15 @@
     border-bottom: 1px solid var(--border);
     background: var(--white);
     padding: 40px 80px 72px;
+  }
+
+  /* Keep hero metadata block pinned to Inter explicitly. */
+  .hero-detail-panel,
+  .hero-detail-panel .hero-panel-label,
+  .hero-detail-panel .hero-panel-value,
+  .hero-detail-panel .hero-aside-body,
+  .hero-detail-panel .hero-aside-list li {
+    font-family: var(--font-sans);
   }
 
   .hero-detail-inner {
@@ -319,7 +353,8 @@
     content: '';
     position: absolute;
     left: 0;
-    top: 0.55em;
+    top: 50%;
+    transform: translateY(-50%);
     width: 5px;
     height: 5px;
     border-radius: 50%;
@@ -423,7 +458,7 @@
 
   .chapter-label.yellow {
     background: var(--yellow);
-    color: var(--black);
+    color: var(--white);
   }
 
   .chapter-label.outline {
@@ -765,7 +800,7 @@
   /* ─── CALLOUT BOX ─── */
   .callout {
     background: var(--yellow-light);
-    border: 1.5px solid rgba(245,197,24,0.4);
+    border: 1.5px solid rgba(0,0,0,0.2);
     border-radius: 16px;
     padding: 36px;
     margin: 40px 0;
@@ -827,7 +862,7 @@
   }
 
   .stat-card.accent { background: var(--black); color: var(--white); border-color: var(--black); }
-  .stat-card.yellow-bg { background: var(--yellow-light); border-color: rgba(245,197,24,0.4); }
+  .stat-card.yellow-bg { background: var(--yellow-light); border-color: rgba(0,0,0,0.2); }
 
   .stat-num {
     font-family: var(--font-sans);
@@ -839,7 +874,8 @@
     margin-bottom: 8px;
   }
 
-  .stat-card.accent .stat-num { color: var(--yellow); }
+  /* Ink --yellow is #111; on dark accent cards use gold so the metric stays visible */
+  .stat-card.accent .stat-num { color: var(--rq-dot-fill); }
 
   .stat-title {
     font-size: 15px;
@@ -1167,6 +1203,7 @@
   .outcome-section {
     background: var(--white);
     color: var(--black);
+    padding-bottom: 48px;
   }
 
   .outcome-grid {
@@ -1247,13 +1284,19 @@
   }
 
   .method-card-num {
-    width: 36px; height: 36px;
-    background: var(--yellow);
+    width: 36px;
+    height: 36px;
+    background: var(--rq-dot-fill);
+    color: var(--white);
+    font-family: var(--font-sans);
     border-radius: 10px;
     font-weight: 600;
     font-size: 16px;
-    display: flex; align-items: center; justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin-bottom: 14px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
   }
 
   .method-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
@@ -1333,6 +1376,7 @@
     border: none;
     border-radius: 0;
     background: transparent;
+    isolation: isolate;
   }
 
   .rq-axis {
@@ -1423,12 +1467,19 @@
     text-align: center;
   }
 
+  /* Lift the active dot above siblings so tooltips aren't covered by other labels/markers */
+  .rq-dot:hover,
+  .rq-dot:focus-within,
+  .rq-dot:focus-visible {
+    z-index: 80;
+  }
+
   .rq-dot:focus {
     outline: none;
   }
 
   .rq-dot:focus-visible {
-    outline: 2px solid var(--yellow-dark, #c9a010);
+    outline: 2px solid var(--rq-dot-fill);
     outline-offset: 4px;
     border-radius: 4px;
   }
@@ -1438,8 +1489,8 @@
     height: 13px;
     border-radius: 50%;
     margin: 0 auto;
-    border: 2px solid var(--surface);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.14);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 1px 5px rgba(0, 0, 0, 0.18);
     transition: transform 0.2s ease;
   }
 
@@ -1448,8 +1499,10 @@
     transform: scale(1.25);
   }
 
-  .rq-dot-black .rq-dot-mark { background: var(--black); }
-  .rq-dot-yellow .rq-dot-mark { background: var(--yellow); }
+  .rq-dot-black .rq-dot-mark,
+  .rq-dot-yellow .rq-dot-mark {
+    background: var(--rq-dot-fill);
+  }
 
   .rq-dot-name {
     position: absolute;
@@ -1474,23 +1527,28 @@
   .rq-tooltip {
     position: absolute;
     left: 50%;
-    bottom: calc(100% + 10px);
+    bottom: calc(100% + 14px);
     transform: translateX(-50%);
-    width: min(300px, 85vw);
-    padding: 14px 16px;
+    width: min(280px, 78vw);
+    padding: 12px 14px;
     background: var(--white);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--yellow-dark);
+    border-left: 3px solid var(--rq-dot-fill);
     border-radius: 8px;
-    box-shadow: 0 8px 28px rgba(0,0,0,0.08);
-    font-size: 14px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+    font-family: var(--font-sans);
+    font-size: 13px;
     line-height: 1.5;
     color: var(--mid);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transition: opacity 0.2s ease, visibility 0.2s;
-    z-index: 10;
+    z-index: 5;
+    text-align: left;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
   }
 
   .rq-tooltip strong { color: var(--black); }
@@ -1528,7 +1586,7 @@
     .theme-mini-grid { grid-template-columns: 1fr; }
   }
   .theme-mini-card { border: 1px solid var(--border); border-radius: 14px; padding: 22px; background: var(--white); }
-  .theme-mini-card.featured { grid-column: 1 / -1; background: linear-gradient(135deg, var(--yellow-light) 0%, var(--white) 100%); border-color: rgba(245,197,24,0.45); }
+  .theme-mini-card.featured { grid-column: 1 / -1; background: linear-gradient(135deg, var(--yellow-light) 0%, var(--white) 100%); border-color: rgba(0,0,0,0.22); }
   .theme-mini-badge { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--yellow-dark); margin-bottom: 8px; text-transform: uppercase; }
   .theme-mini-card h4 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
 
@@ -1557,7 +1615,7 @@
 
   .bar-label { font-size: 14px; width: 80px; color: var(--mid); flex-shrink: 0; }
   .bar-track { flex: 1; height: 8px; background: var(--border); border-radius: 100px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 100px; background: var(--yellow); }
+  .bar-fill { height: 100%; border-radius: 100px; background: var(--rq-dot-fill); }
   .bar-pct { font-size: 14px; font-weight: 600; width: 36px; text-align: right; flex-shrink: 0; }
 
   /* Survey data: longer labels, bar chart breathing room */
@@ -1612,11 +1670,10 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px 20px;
-    border-top: 1px solid var(--border);
-    padding-top: 14px;
+    padding-top: 4px;
   }
   .hero-mini-stat-num {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-size: clamp(1.35rem, 2.5vw, 1.75rem);
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -1907,7 +1964,7 @@
   #survey-data .outcome-metric-bar span {
     display: block;
     height: 100%;
-    background: var(--yellow-dark);
+    background: var(--rq-dot-fill);
     border-radius: 3px;
     width: 0;
     transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -2032,13 +2089,121 @@
     opacity: 0.9;
   }
 
+
+  /* ─── More projects (outside .layout so sticky sidebar ends after Outcomes) ─── */
+  .more-projects {
+    margin: 0;
+    padding: 24px 80px 80px;
+    padding-left: calc(var(--sidebar-w) + 80px);
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .more-projects-heading {
+    font-family: var(--font-sans);
+    font-size: clamp(1.5rem, 3vw, 1.875rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    margin: 0 0 28px;
+    line-height: 1.2;
+    text-transform: none;
+    max-width: min(var(--content-max), 100%);
+  }
+
+  .more-projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: min(1060px, 100%);
+  }
+
+  .more-project-card {
+    display: block;
+    overflow: hidden;
+    border-radius: 24px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease;
+  }
+
+  .more-project-card:hover {
+    transform: scale(1.01);
+  }
+
+  .more-project-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    overflow: hidden;
+    background: #0b1020;
+  }
+
+  .more-project-media video,
+  .more-project-media img,
+  .more-project-media iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .more-project-meta {
+    padding: 16px;
+  }
+
+  .more-project-tag {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6b7280;
+  }
+
+  .more-project-title {
+    margin: 8px 0 0;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #111827;
+    line-height: 1.25;
+  }
+
+  @media (max-width: 960px) {
+    .more-projects {
+      padding: 16px 24px 56px;
+    }
+    .more-projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+
+  /* Closing block, same as Wroteback: DM Serif title, General Sans body, slate button */
+  .case-close{max-width:880px;margin:56px 0 0;padding:0;border:none;box-sizing:border-box}
+  .case-close .case-close-title{font-family:"DM Serif Display",serif !important;font-size:28px !important;line-height:1.2 !important;letter-spacing:-.02em !important;font-weight:400 !important;color:#1a1a18 !important;margin:0 0 12px !important}
+  .case-close .case-close-body{font-family:"General Sans",sans-serif !important;font-size:15px !important;line-height:1.5 !important;font-weight:400 !important;color:rgba(50,64,79,.8) !important;margin:0 !important}
+  .case-close .case-close-cta{display:inline-flex;align-items:center;margin-top:20px;padding:12px 22px;border-radius:999px;background:#32404F;color:#fff !important;font-family:"General Sans",sans-serif;font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;transition:opacity .15s}
+  .case-close .case-close-cta:hover{opacity:.88}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 </head>
 <body>
 
+<div class="layout">
+
 <!-- ─── SIDEBAR NAV ─── -->
 <nav class="sidebar" id="sidebar">
-  <a href="/" target="_top" rel="noopener noreferrer" class="sidebar-back" aria-label="Back to portfolio">
+  <a href="/safeyelli#want-research" target="_top" rel="noopener noreferrer" class="sidebar-back" aria-label="Back to SafeYelli case study" onclick="try{sessionStorage.setItem('portfolioSafeYelliReturnResearch','1')}catch(e){}">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
     Back
   </a>
@@ -2081,8 +2246,8 @@
           <h1 class="hero-case-title"><span class="safe">Safe</span><span class="yelli">Yelli</span></h1>
           <p class="hero-case-tagline">This <strong>UX research case study</strong> covers geospatial safety and community-sourced intel. Mixed methods in Bangalore and at scale (n=1,247 survey; 45 interviews) grounded map-first IA, temporal filters, and peer trust signals.</p>
         </div>
-        <p class="hero-case-lead">Fieldwork through benchmarks, synthesis, triangulation with ship metrics, and usability under stress. The annotated UI lives in the <a href="/safeyelli" target="_top" style="color:var(--yellow-dark);font-weight:600;">product case study</a>, while this page stays on the research thread.</p>
-        <a href="/safeyelli" target="_top" rel="noopener noreferrer" class="site-link-hero" style="margin-right:16px;">
+        <p class="hero-case-lead">Fieldwork through benchmarks, synthesis, triangulation with ship metrics, and usability under stress. The annotated UI lives in the <a href="/safeyelli#want-research" target="_top" style="color:var(--yellow-dark);font-weight:600;" onclick="try{sessionStorage.setItem('portfolioSafeYelliReturnResearch','1')}catch(e){}">product case study</a>, while this page stays on the research thread.</p>
+        <a href="/safeyelli#want-research" target="_top" rel="noopener noreferrer" class="site-link-hero" style="margin-right:16px;" onclick="try{sessionStorage.setItem('portfolioSafeYelliReturnResearch','1')}catch(e){}">
           Full product case study
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
         </a>
@@ -2231,34 +2396,34 @@
               <div class="rq-axis rq-axis-v"></div>
               <div class="rq-axis rq-axis-h"></div>
               <div class="rq-dot rq-dot-black" style="left:34%; top:22%;" tabindex="0" role="button" aria-label="Contextual inquiry, qualitative and behavioral. 28 observation and shadowing sessions on real commutes (morning and evening; transit and streets).">
-                <div class="rq-tooltip"><strong>Contextual inquiry</strong> · Qual × behavioral<br>28 sessions shadowing real commutes; environmental cues and in-the-moment decisions.</div>
                 <div class="rq-dot-mark"></div>
                 <span class="rq-dot-name">Contextual inquiry</span>
+                <div class="rq-tooltip"><strong>Contextual inquiry</strong> · Qual × behavioral<br>28 sessions shadowing real commutes; environmental cues and in-the-moment decisions.</div>
               </div>
               <div class="rq-dot rq-dot-yellow" style="left:76%; top:28%;" tabindex="0" role="button" aria-label="Geospatial analysis, quantitative and behavioral. Over fifteen thousand incident-related data points across two years; more than four hundred fifty neighborhoods mapped.">
-                <div class="rq-tooltip"><strong>Geospatial analysis</strong> · Quant × behavioral<br>15,000+ data points / 2 yrs; 450+ neighborhoods for risk patterns and zones.</div>
                 <div class="rq-dot-mark"></div>
                 <span class="rq-dot-name">Geospatial</span>
+                <div class="rq-tooltip"><strong>Geospatial analysis</strong> · Quant × behavioral<br>15,000+ data points / 2 yrs; 450+ neighborhoods for risk patterns and zones.</div>
               </div>
               <div class="rq-dot rq-dot-black" style="left:34%; top:70%;" tabindex="0" role="button" aria-label="In-depth interviews, qualitative and attitudinal. 45 semi-structured interviews, 45 to 60 minutes, with women in Bangalore on daily safety and map gaps.">
-                <div class="rq-tooltip"><strong>In-depth interviews</strong> · Qual × attitudinal<br>45 interviews (45–60 min) in Bangalore on safety, coping, and map gaps.</div>
                 <div class="rq-dot-mark"></div>
                 <span class="rq-dot-name">In-depth interviews</span>
+                <div class="rq-tooltip"><strong>In-depth interviews</strong> · Qual × attitudinal<br>45 interviews (45–60 min) in Bangalore on safety, coping, and map gaps.</div>
               </div>
               <div class="rq-dot rq-dot-yellow" style="left:73%; top:52%;" tabindex="0" role="button" aria-label="Quantitative survey, quantitative and attitudinal. 1,247 complete responses, 78 percent completion, 35 tracked data points.">
-                <div class="rq-tooltip"><strong>Survey</strong> · Quant × attitudinal<br>1,247 completes · 78% completion · 35 tracked items; validated themes at scale.</div>
                 <div class="rq-dot-mark"></div>
                 <span class="rq-dot-name">Survey</span>
+                <div class="rq-tooltip"><strong>Survey</strong> · Quant × attitudinal<br>1,247 completes · 78% completion · 35 tracked items; validated themes at scale.</div>
               </div>
               <div class="rq-dot rq-dot-black" style="left:24%; top:54%;" tabindex="0" role="button" aria-label="Focus groups, qualitative and attitudinal. 6 sessions with 8 to 10 people each, about 90 minutes.">
-                <div class="rq-tooltip"><strong>Focus groups</strong> · Qual × attitudinal<br>6× (~90 min, 8–10 each) to validate personas and co-create directions.</div>
                 <div class="rq-dot-mark"></div>
                 <span class="rq-dot-name">Focus groups</span>
+                <div class="rq-tooltip"><strong>Focus groups</strong> · Qual × attitudinal<br>6× (~90 min, 8–10 each) to validate personas and co-create directions.</div>
               </div>
               <div class="rq-dot rq-dot-yellow" style="left:46%; top:50%;" tabindex="0" role="button" aria-label="Diary studies, qualitative with a lean toward attitudinal. 15 participants, 14 days, over 320 mobile diary entries on routes and incidents.">
-                <div class="rq-tooltip"><strong>Diary studies</strong> · Qual (self-reported behavior)<br>15 people · 14 days · 320+ entries on routes, incidents, and affect.</div>
                 <div class="rq-dot-mark"></div>
                 <span class="rq-dot-name">Diary studies</span>
+                <div class="rq-tooltip"><strong>Diary studies</strong> · Qual (self-reported behavior)<br>15 people · 14 days · 320+ entries on routes, incidents, and affect.</div>
               </div>
             </div>
           </div>
@@ -2296,7 +2461,7 @@
           <p><strong>15</strong> participants logged routes, incidents, and emotional responses over <strong>14 days</strong> (<strong>320+</strong> entries) via mobile diary.</p>
         </div>
       </div>
-      <p class="body-text" style="margin-top:8px;"><strong>Synthesis &amp; validation:</strong> affinity mapping with two independent coders (Cohen&apos;s κ = 0.82), <strong>23 → 5</strong> consolidated themes, <strong>12</strong> participants in member checking, triangulation with the quantitative file (n≈1,247), then multi-round <strong>usability</strong> on map exploration and reporting under time pressure.</p>
+      <p class="body-text" style="margin-top:8px;"><strong>Synthesis &amp; validation:</strong> affinity mapping with two independent coders, <strong>23 → 5</strong> consolidated themes, <strong>12</strong> participants in member checking, triangulation with the quantitative file (n≈1,247), then multi-round <strong>usability</strong> on map exploration and reporting under time pressure.</p>
       <p class="body-text" style="margin-top:20px;"><strong>Mixed-methods map (same coverage as a behavioral × attitudinal / qualitative × quantitative frame):</strong> <em>Qualitative + attitudinal</em> relied on in-depth interviews, focus groups, and diary studies. <em>Qualitative + behavioral</em> relied on contextual inquiry and shadowing on real commutes. <em>Quantitative + attitudinal</em> relied on the national online survey. <em>Quantitative + behavioral</em> relied on geospatial incident and pattern analysis. Together they cover what people say, what they do, and how often patterns show up at scale.</p>
     </div>
   </section>
@@ -2398,7 +2563,7 @@
       <p class="body-text" style="margin-bottom:20px;">First three months after launch, aligned with the executive summary snapshot.</p>
       <div class="stat-grid">
         <div class="stat-card yellow-bg">
-          <div class="stat-num">50K+</div>
+          <div class="stat-num">10k</div>
           <div class="stat-title">Active users</div>
           <div class="stat-desc">Within three months of going live.</div>
         </div>
@@ -2407,7 +2572,7 @@
           <div class="stat-title">Task success rate</div>
           <div class="stat-desc">Core map and reporting tasks in structured usability rounds.</div>
         </div>
-        <div class="stat-card accent">
+        <div class="stat-card">
           <div class="stat-num">40%</div>
           <div class="stat-title">Faster vs benchmark</div>
           <div class="stat-desc">Key journeys vs industry reference tasks.</div>
@@ -2583,7 +2748,7 @@
     <div class="section-inner fade-in">
       <div class="chapter-label yellow">Key insights</div>
       <h2 class="display">Two findings that <em>reframed</em> the product</h2>
-      <p class="lead">Forty-five in-depth interviews (thematic coding, κ = 0.82), diary studies, and n=1,247 survey responses converged on the same constraints. Those were not nice-to-haves but <strong>gates</strong> for IA and UI.</p>
+      <p class="lead">Forty-five in-depth interviews, diary studies, and n=1,247 survey responses converged on the same constraints. Those were not nice-to-haves but <strong>gates</strong> for IA and UI.</p>
 
       <h3 style="font-family:var(--font-sans);font-size:20px;font-weight:600;margin:36px 0 12px;letter-spacing:-0.02em;">Thematic prevalence (45 interviews)</h3>
       <div class="theme-mini-grid">
@@ -2648,7 +2813,7 @@
       <p class="body-text" style="margin-top:32px;">Those patterns plus the <strong>survey benchmarks</strong> (problem framing and <a href="#survey-data" style="color:var(--yellow-dark);font-weight:600;">survey charts &amp; metrics</a>) pointed to one move: <strong>a citizen-powered safety layer on the city</strong> with reporting, verification, map exploration, and <strong>privacy</strong> in the core offer, not bolted on after.</p>
 
       <h3 style="font-family:var(--font-sans);font-size:20px;font-weight:600;margin:40px 0 12px;letter-spacing:-0.02em;">Interview analysis protocol</h3>
-      <p class="body-text" style="margin-top:4px;">Sessions were recorded and transcribed verbatim. Two independent coders ran affinity mapping (Cohen&apos;s κ = 0.82), collapsing 23 codes into 5 themes. Twelve participants validated findings through member checking, and themes were triangulated against the n=1,247 survey. Follow-up probes were conducted in English, Hindi, or Kannada per participant preference.</p>
+      <p class="body-text" style="margin-top:4px;">Sessions were recorded and transcribed verbatim. Two independent coders ran affinity mapping, collapsing 23 codes into 5 themes. Twelve participants validated findings through member checking, and themes were triangulated against the n=1,247 survey. Follow-up probes were conducted in English, Hindi, or Kannada per participant preference.</p>
     </div>
   </section>
 
@@ -2762,19 +2927,28 @@
       </div>
 
       <div style="margin-top: 56px; display:flex; flex-wrap:wrap; align-items:center; gap: 16px 20px;">
-        <a href="https://safeyelli.in" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--black);font-family:var(--font-sans);font-size:15px;font-weight:600;padding:16px 28px;border-radius:10px;text-decoration:none;letter-spacing:0.02em;transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 32px rgba(245,197,24,0.25)';" onmouseout="this.style.transform='';this.style.boxShadow='';">
+        <a href="https://safeyelli.in" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--white);font-family:var(--font-sans);font-size:15px;font-weight:600;padding:16px 28px;border-radius:10px;text-decoration:none;letter-spacing:0.02em;transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 32px rgba(0,0,0,0.2)';" onmouseout="this.style.transform='';this.style.boxShadow='';">
           View Live Site
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
         </a>
-        <a href="/safeyelli" target="_top" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--border);color:var(--black);font-family:var(--font-sans);font-size:15px;font-weight:600;padding:14px 26px;border-radius:10px;text-decoration:none;letter-spacing:0.02em;transition:transform 0.2s,border-color 0.2s,background 0.2s;" onmouseover="this.style.borderColor='#ccc';this.style.background='var(--surface)';" onmouseout="this.style.borderColor='var(--border)';this.style.background='transparent';">
+        <a href="/safeyelli#want-research" target="_top" rel="noopener noreferrer" onclick="try{sessionStorage.setItem('portfolioSafeYelliReturnResearch','1')}catch(e){}" style="display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--border);color:var(--black);font-family:var(--font-sans);font-size:15px;font-weight:600;padding:14px 26px;border-radius:10px;text-decoration:none;letter-spacing:0.02em;transition:transform 0.2s,border-color 0.2s,background 0.2s;" onmouseover="this.style.borderColor='#ccc';this.style.background='var(--surface)';" onmouseout="this.style.borderColor='var(--border)';this.style.background='transparent';">
           Product case study (UI &amp; system)
         </a>
         <span style="font-family:var(--font-sans); font-size:18px; font-weight:400; line-height:1.78; color:var(--muted);">safeyelli.in</span>
       </div>
     </div>
-  </section>
+  
+<section class="case-close">
+  <h2 class="case-close-title">This is a small part of the story.</h2>
+  <p class="case-close-body">This is one slice of the SafeYelli research. I&apos;d love to walk you through the interviews, the decisions that didn&apos;t make this page, and what we learned from testing.</p>
+  <a class="case-close-cta" href="mailto:kanishkabalaji2002@gmail.com">Get in touch</a>
+</section>
+</section>
 
 </main>
+
+</div>
+
 
 <script>
   // ─── ACTIVE SIDEBAR LINK ON SCROLL ───
@@ -2883,7 +3057,7 @@
     });
   }, { threshold: 0.5 });
 
-  document.querySelectorAll('.outcome-num, .finding-pct, .outcome-hero-stat-num').forEach(el => {
+  document.querySelectorAll('.outcome-num, .finding-pct, .outcome-hero-stat-num, .stat-num').forEach(el => {
     counterObserver.observe(el);
   });
 

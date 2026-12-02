@@ -1,25 +1,27 @@
-export type WorkLens = "product" | "research" | "shipped" | "ai-builds";
+export type WorkLens = "product" | "shipped" | "ai-explorations";
 
-const WORK_LENS_LIST: WorkLens[] = ["product", "research", "shipped", "ai-builds"];
+const WORK_LENS_LIST: WorkLens[] = ["product", "shipped", "ai-explorations"];
 
 /** Valid lens query param for deep-linking back to the Work section from case studies (e.g. `/scout?lens=shipped`). */
 export function parseWorkLensParam(value: string | null | undefined): WorkLens | null {
   if (!value) return null;
+  /** Legacy tab slug — map to the renamed AI explorations filter. */
+  if (value === "ai-builds") return "ai-explorations";
+  /** Legacy Research filter — fall back to Product. */
+  if (value === "research") return "product";
   return (WORK_LENS_LIST as string[]).includes(value) ? (value as WorkLens) : null;
 }
 
 /**
  * Which project ids appear for each Work filter (order preserved).
- * - product: SafeYelli, Scout, Notelify
- * - research: SafeYelli Research, Namma Metro
- * - shipped: Scout (Chrome extension, Web Store), Google Pay, SafeYelli (live product)
- * - ai-builds: Subtle (Signal UX / AI iteration assistant)
+ * - product: Wroteback, SafeYelli, Copart, Google Pay, Scout
+ * - shipped: Wroteback, Scout (Chrome extension, Web Store), Google Pay, SafeYelli (live product)
+ * - ai-explorations: Direct Manipulation
  */
 const VISIBLE_IDS: Record<WorkLens, number[]> = {
-  product: [1, 9, 3],
-  research: [8, 7],
-  shipped: [9, 5, 1],
-  "ai-builds": [6],
+  product: [13, 1, 11, 5, 9],
+  shipped: [13, 9, 5, 1],
+  "ai-explorations": [12],
 };
 
 export function lensProjectCount(lens: WorkLens): number {

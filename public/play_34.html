@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,600&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet" />
 <title>play : kanishka</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style>
@@ -21,7 +23,7 @@
     width: 100%;
     min-height: 100%;
     background: var(--paper);
-    font-family: "General Sans", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 400;
     color: var(--ink);
   }
@@ -34,25 +36,19 @@
     padding: 112px 48px 80px;
   }
 
-  /* Match Hero.tsx blockquote (“I design for one person…”) */
+  /* Match About “honestly though.” headline (Inter hero scale) */
   .play-intro {
     max-width: 1100px;
     margin: 0 auto 36px;
-    font-family: "General Sans", sans-serif;
-    font-size: clamp(1.05rem, 3.8vw, 1.7rem);
-    line-height: 1.375;
-    font-weight: 400;
-    color: #374151;
-    letter-spacing: -0.01em;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(22px, 2.8vw, 36px);
+    line-height: 1.08;
+    font-weight: 500;
+    color: #111827;
+    letter-spacing: -0.03em;
     text-align: left;
     text-wrap: pretty;
     hyphens: none;
-  }
-  @media (min-width: 768px) {
-    .play-intro { line-height: 1.5; }
-  }
-  @media (min-width: 1024px) {
-    .play-intro { line-height: 1.55; }
   }
 
   /* ── Gallery grid (masonry columns; centered in the page) ── */
@@ -151,18 +147,18 @@
   }
   .g-item:hover .g-overlay { opacity: 1; }
   .g-overlay-tag {
-    font-family: "General Sans", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 8px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.13em;
     text-transform: uppercase;
     color: rgba(255,255,255,0.55);
     margin-bottom: 4px;
   }
   .g-overlay-title {
-    font-family: "General Sans", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     color: #fff;
     line-height: 1.35;
   }
@@ -178,7 +174,7 @@
     transition: opacity 0.3s ease;
     font-size: 11px;
     color: #fff;
-    font-family: "General Sans", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   }
   .g-item:hover .g-arrow { opacity: 1; }
 
@@ -189,14 +185,14 @@
     background: var(--paper);
   }
   .g-stub-title {
-    font-family: "General Sans", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 11.5px;
     line-height: 1.45;
     color: var(--ink);
-    font-weight: 600;
+    font-weight: 500;
   }
   .g-stub-tag {
-    font-family: "General Sans", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 9px;
     color: var(--faint);
     text-transform: uppercase;
@@ -217,9 +213,9 @@
   .g-article:hover { background: var(--ink); }
 
   .g-article-tag {
-    font-family: "General Sans", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 8px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.13em;
     text-transform: uppercase;
     color: var(--green);
@@ -228,9 +224,9 @@
   .g-article:hover .g-article-tag { color: #9aacdc; }
 
   .g-article-title {
-    font-family: "General Sans", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--ink);
     line-height: 1.4;
     margin-top: 9px;
@@ -239,7 +235,7 @@
   .g-article:hover .g-article-title { color: #fff; }
 
   .g-article-meta {
-    font-family: "General Sans", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 9px;
     color: var(--faint);
     margin-top: 12px;
@@ -255,14 +251,14 @@
     gap: 16px;
   }
   .section-divider h2 {
-    font-family: "General Sans", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--ink);
     letter-spacing: -0.01em;
   }
   .section-divider p {
-    font-family: "General Sans", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 12px;
     font-weight: 400;
     color: var(--muted);
@@ -278,12 +274,12 @@
   /* Nav — same as public/play.html */
   nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: none; }
   .nav-inner { max-width: 1280px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .nav-logo { font-family: "General Sans", sans-serif; font-size: 16px; font-weight: 600; color: #111827; text-decoration: none; letter-spacing: -0.025em; transition: color 0.2s; }
+  .nav-logo { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16px; font-weight: 500; color: #111827; text-decoration: none; letter-spacing: -0.025em; transition: color 0.2s; }
   .nav-logo:hover { color: #000000; }
   .nav-links { margin-left: auto; display: flex; align-items: center; gap: 4px; justify-content: flex-end; }
   .nav-tab {
     display: inline-flex; align-items: center; border-radius: 9999px; padding: 8px 16px;
-    font-family: "General Sans", sans-serif; font-size: 12px; font-weight: 400; color: #6b7280;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; font-weight: 400; color: #6b7280;
     text-decoration: none; transition: background-color 0.2s, color 0.2s; border: 0; background: transparent; cursor: pointer;
   }
   .nav-tab:hover { color: #111827; background: #f9fafb; }
@@ -348,7 +344,7 @@
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="nav-resume-menu">
-          <a href="/resume" target="_top" rel="noopener">View Online</a>
+          <a href="/about#resume" target="_top" rel="noopener">View Online</a>
           <a href="https://drive.google.com/file/d/1Wi-JJnj_sCc7eBWzbIc9209QFb-eRGpC/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download</a>
         </div>
       </details>
@@ -358,7 +354,7 @@
 
 <div class="page">
 
-  <p class="play-intro">My little corner of the internet where I write notes</p>
+  <p class="play-intro">my little corner of the internet where I write notes</p>
 
   <!-- Gallery grid -->
   <div class="gallery">
@@ -487,22 +483,22 @@
 <!-- Contact Section -->
 <section style="background:#ffffff;padding:56px 16px;">
   <div style="max-width:680px;margin:0 auto;padding:0;">
-    <h2 style="font-family:'General Sans',sans-serif;font-size:clamp(22px,5vw,42px);font-weight:600;color:#111827;letter-spacing:-0.03em;margin-bottom:clamp(24px,6vw,40px);">Let&apos;s talk design. Or food. Preferably both.</h2>
+    <h2 style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:clamp(22px,5vw,42px);font-weight:600;color:#111827;letter-spacing:-0.03em;margin-bottom:clamp(24px,6vw,40px);">Let&apos;s talk design. Or food. Preferably both.</h2>
     <div style="background:#fff;border-radius:16px;padding:clamp(20px,5vw,32px);">
       <div data-matcha-chat data-bounce-name="bounce"></div>
     </div>
     <!-- Contact details -->
     <div style="margin-top:32px;">
       <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;">
-        <span style="font-family:'General Sans',sans-serif;font-size:14px;color:#9ca3af;">Mail</span>
-        <a href="mailto:kanishkabalaji2002@gmail.com" style="font-family:'General Sans',sans-serif;font-size:14px;color:#111827;text-decoration:none;">kanishkabalaji2002@gmail.com</a>
+        <span style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:14px;color:#9ca3af;">Mail</span>
+        <a href="mailto:kanishkabalaji2002@gmail.com" style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:14px;color:#111827;text-decoration:none;">kanishkabalaji2002@gmail.com</a>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;">
-        <span style="font-family:'General Sans',sans-serif;font-size:14px;color:#9ca3af;">Socials</span>
+        <span style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:14px;color:#9ca3af;">Socials</span>
         <div style="display:flex;gap:12px;align-items:center;">
-          <a href="https://linkedin.com/in/kanishkabalaji" target="_blank" rel="noopener noreferrer" style="font-family:'General Sans',sans-serif;font-size:14px;color:#111827;font-weight:600;text-decoration:underline;">LinkedIn</a>
+          <a href="https://linkedin.com/in/kanishkabalaji" target="_blank" rel="noopener noreferrer" style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:14px;color:#111827;font-weight:600;text-decoration:underline;">LinkedIn</a>
           <span style="color:#9ca3af;">·</span>
-          <a href="https://medium.com/@kanishkabalaji2002" target="_blank" rel="noopener noreferrer" style="font-family:'General Sans',sans-serif;font-size:14px;color:#111827;font-weight:600;text-decoration:underline;">Medium</a>
+          <a href="https://medium.com/@kanishkabalaji2002" target="_blank" rel="noopener noreferrer" style="font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;font-size:14px;color:#111827;font-weight:600;text-decoration:underline;">Medium</a>
         </div>
       </div>
     </div>
@@ -548,7 +544,7 @@
   color: #6b7280;
   font-size: 0.875rem;
   text-align: center;
-  font-family: "General Sans", sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 @media (min-width: 768px) {
   .play-page-footer__copy {
@@ -561,7 +557,7 @@
   gap: 1.5rem;
 }
 .play-page-footer__links a {
-  font-family: "General Sans", sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   color: #9ca3af;
   font-size: 0.875rem;
   text-decoration: none;

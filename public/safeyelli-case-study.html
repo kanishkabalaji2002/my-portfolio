@@ -4,39 +4,58 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SafeYelli: UX Case Study</title>
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --font-sans: 'General Sans', sans-serif;
+    --font-sans: 'Inter', sans-serif;
+    --font-inter: 'Inter', sans-serif;
     --yellow: #F5C518;
     --yellow-light: #FFF8D6;
     --yellow-dark: #D4A800;
-    --black: #111111;
+    --black: #111110;
+    --text: #1a1a18;
     --dark: #1A1A1A;
-    --mid: #444444;
-    --muted: #888888;
-    --border: #E8E8E8;
+    --mid: #3c3c38;
+    --muted: #888884;
+    --border: #e8e8e4;
     --surface: #F9F9F7;
     --white: #FFFFFF;
+    --bg: #ffffff;
     --red: #E63946;
     --green: #000000;
     --navy: #0c1f3f;
     --navy-soft: rgba(12, 31, 63, 0.62);
     --sidebar-w: 260px;
-    --content-max: 820px;
+    --content-max: 880px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; }
+  /* Decorative case-study videos: never show Safari/Chrome pause/play overlay */
+  video {
+    pointer-events: none !important;
+    -webkit-touch-callout: none;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    font-family: var(--font-inter);
+    background: #ffffff;
+  }
 
   body {
-    font-family: var(--font-sans);
-    background: var(--white);
-    color: var(--black);
-    line-height: 1.62;
+    font-family: var(--font-inter);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
     font-size: 17px;
     font-weight: 400;
+    -webkit-font-smoothing: antialiased;
   }
 
   .main strong,
@@ -50,12 +69,21 @@
     font-weight: 600;
   }
 
+  /* ─── LAYOUT ─── */
+  .layout {
+    display: flex;
+    align-items: flex-start;
+    min-height: 0;
+  }
+
   /* ─── SIDEBAR ─── */
   .sidebar {
-    position: fixed;
-    top: 0; left: 0;
+    position: sticky;
+    top: 0;
+    left: auto;
     width: var(--sidebar-w);
     height: 100vh;
+    flex-shrink: 0;
     padding: 28px 20px 32px;
     display: flex;
     flex-direction: column;
@@ -71,7 +99,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-family: var(--font-sans);
+    font-family: var(--font-inter);
     font-size: 14px;
     font-weight: 400;
     color: var(--muted);
@@ -80,57 +108,60 @@
     margin-bottom: 8px;
     border: none;
     background: none;
-    transition: color 0.15s;
+    transition: color 0.2s;
     letter-spacing: 0.01em;
   }
 
   .sidebar-back:hover {
-    color: var(--black);
+    color: var(--text);
   }
 
   .sidebar-nav-links {
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: stretch;
     gap: 6px;
     width: 100%;
     min-height: 0;
-    padding: 12px 0;
+    padding: 20px 0 28px;
+    overflow-y: auto;
   }
 
   .sidebar-nav-links a {
-    font-family: var(--font-sans);
+    font-family: var(--font-inter);
     font-size: 16px;
     font-weight: 400;
-    color: #AAAAAA;
+    color: #aaaaaa;
     text-decoration: none;
     padding: 8px 0;
     display: block;
     width: 100%;
     text-align: left;
     letter-spacing: 0;
-    transition: color 0.15s;
+    transition: color 0.2s;
     background: none;
     border-radius: 0;
     line-height: 1.35;
   }
 
-  .sidebar-nav-links a:hover {
-    color: var(--black);
+  .sidebar-nav-links a:hover,
+  .sidebar-nav-links a.active {
+    color: var(--text);
   }
 
   .sidebar-nav-links a.active {
-    color: var(--black);
     font-weight: 600;
     background: none;
   }
 
   /* ─── MAIN ─── */
   .main {
-    margin-left: var(--sidebar-w);
-    min-height: 100vh;
+    margin-left: 0;
+    min-width: 0;
+    flex: 1 1 auto;
+    min-height: 0;
   }
 
   /* ─── HERO (video + detail panel) ─── */
@@ -148,13 +179,15 @@
   }
 
   .hero-video-stage {
-    padding: 48px 80px 28px;
+    padding: 48px 52px 28px;
     background: var(--white);
+    display: block;
   }
 
   .hero-video-inner {
-    max-width: min(1200px, 100%);
-    margin: 0 auto;
+    width: 100%;
+    max-width: min(var(--content-max), 100%);
+    margin: 0;
   }
 
   /* Hero video: cover fills frame (no letterboxing); anchor left so copy column stays in view */
@@ -176,13 +209,39 @@
     position: relative;
   }
 
+  /* Real click shield — Safari still paints pause/play on <video> hit-targets */
+  .video-click-shield {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: transparent;
+    pointer-events: auto;
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+
+  /* Annotation pins sit above the shield and stay clickable */
+  #solution .video-annotate-wrap .video-annotate-layer {
+    z-index: 3;
+  }
+
   #solution .video-annotate-wrap {
     border-radius: 16px;
   }
 
   #solution .solution-media-frame {
+    position: relative;
     border-radius: 16px;
     overflow: hidden;
+  }
+
+  #solution .solution-media-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none !important;
   }
 
   .hero-video-wrap video {
@@ -196,18 +255,21 @@
     object-position: left center;
     background: transparent;
     border-radius: 16px;
+    /* Block Safari/Chrome click → native pause/play overlay */
+    pointer-events: none;
+    -webkit-touch-callout: none;
   }
 
   .hero-detail-panel {
     border-top: none;
-    border-bottom: 1px solid var(--border);
+    border-bottom: none;
     background: var(--white);
-    padding: 40px 80px 72px;
+    padding: 28px 52px 44px;
   }
 
   .hero-detail-inner {
-    max-width: min(1200px, 100%);
-    margin: 0 auto;
+    max-width: min(var(--content-max), 100%);
+    margin: 0;
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -217,8 +279,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: clamp(20px, 3vw, 48px);
-    margin-bottom: 20px;
+    gap: clamp(18px, 3vw, 42px);
+    margin-bottom: 14px;
   }
 
   .hero-title-row .hero-case-title {
@@ -227,33 +289,34 @@
   }
 
   .hero-case-tagline {
-    font-family: var(--font-sans);
-    font-size: 20px;
+    font-family: var(--font-inter);
+    font-size: clamp(17px, 2vw, 19px);
     font-weight: 400;
-    line-height: 1.68;
-    color: var(--mid);
+    line-height: 1.65;
+    color: #5f5f5b;
     margin: 0;
-    flex: 1 1 min(100%, 320px);
-    min-width: min(100%, 260px);
-    max-width: 560px;
-    padding-top: 0.2em;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+    padding-top: 0.15em;
   }
 
   @media (max-width: 640px) {
     .hero-case-tagline {
       padding-top: 0;
-      max-width: none;
+      flex: 1 1 100%;
     }
   }
 
   .hero-case-title {
-    font-family: var(--font-sans);
-    font-size: clamp(48px, 7.5vw, 92px);
+    font-family: var(--font-inter);
+    font-size: clamp(30px, 4vw, 42px);
     font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.04em;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     color: var(--black);
-    margin: 0 0 24px;
+    margin: 0;
   }
 
   .hero-case-title .safe {
@@ -261,16 +324,17 @@
   }
 
   .hero-case-title .yelli {
-    color: var(--yellow-dark);
+    color: var(--black);
   }
 
   .hero-case-lead {
-    font-family: var(--font-sans);
-    font-size: 20px;
+    font-family: var(--font-inter);
+    font-size: clamp(16px, 1.4vw, 18px);
     font-weight: 400;
     line-height: 1.68;
-    color: var(--mid);
+    color: #5f5f5b;
     max-width: none;
+    width: 100%;
     margin: 0 0 20px;
   }
 
@@ -284,15 +348,15 @@
     border-top: 1px solid var(--border);
   }
 
-  /* Match #problem: .lead + .body-text */
+  /* Match Copart intro body scale */
   #hero .hero-aside-body {
-    font-family: var(--font-sans);
-    font-size: 20px;
+    font-family: var(--font-inter);
+    font-size: 18px;
     font-weight: 400;
     line-height: 1.68;
-    color: var(--mid);
-    margin: 0 0 20px;
-    max-width: none;
+    color: #4a4a46;
+    margin: 0 0 18px;
+    max-width: 42rem;
   }
 
   #hero .hero-aside-list + .hero-aside-body {
@@ -301,20 +365,20 @@
 
   #hero .hero-aside-list {
     list-style: none;
-    margin: 0;
+    margin: 0 0 18px;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
 
   #hero .hero-aside-list li {
-    font-family: var(--font-sans);
-    font-size: 18px;
+    font-family: var(--font-inter);
+    font-size: 17px;
     font-weight: 400;
-    line-height: 1.78;
-    color: var(--mid);
-    padding-left: 1.1em;
+    line-height: 1.72;
+    color: #4a4a46;
+    padding-left: 1.05em;
     position: relative;
   }
 
@@ -327,7 +391,7 @@
     height: 5px;
     border-radius: 50%;
     background: var(--black);
-    opacity: 0.28;
+    opacity: 0.22;
   }
 
   #hero .hero-meta-footer {
@@ -337,28 +401,29 @@
   }
 
   #hero .hero-platform-footer {
-    margin-top: 0;
-    padding-top: 28px;
+    margin-top: 28px;
+    padding-top: 0;
     border-top: none;
   }
 
   #hero .hero-aside-block {
-    margin-top: 0;
+    margin-top: 28px;
     padding-top: 28px;
-    border-top: none;
+    border-top: 1px solid var(--border);
   }
 
   #hero .hero-meta-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 28px 32px;
+    align-items: start;
   }
 
   .hero-panel-label {
-    font-family: var(--font-sans);
-    font-size: 12px;
+    font-family: var(--font-inter);
+    font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
     margin-bottom: 8px;
@@ -366,11 +431,11 @@
   }
 
   .hero-panel-value {
-    font-family: var(--font-sans);
-    font-size: 18px;
+    font-family: var(--font-inter);
+    font-size: 17px;
     font-weight: 400;
-    color: var(--mid);
-    line-height: 1.78;
+    color: #3c3c38;
+    line-height: 1.65;
   }
 
   @media (max-width: 960px) {
@@ -382,7 +447,14 @@
       max-height: 56vh;
     }
     .hero-detail-panel {
-      padding: 28px 24px 56px;
+      padding: 28px 24px 40px;
+    }
+    section:not(#hero) {
+      padding: 48px 24px;
+    }
+    .more-projects {
+      padding: 16px 24px 48px;
+      padding-left: 24px;
     }
     #hero .hero-meta-grid {
       grid-template-columns: 1fr 1fr;
@@ -395,17 +467,22 @@
     }
   }
 
-  /* ─── SECTIONS ─── */
+  /* ─── SECTIONS (match Copart content column) ─── */
   section {
-    padding: 100px 80px;
+    padding: 64px 52px;
     border-bottom: 1px solid var(--border);
     position: relative;
+  }
+
+  section#hero {
+    padding: 0;
   }
 
   section:last-of-type { border-bottom: none; }
 
   .section-inner {
-    max-width: var(--content-max);
+    max-width: min(var(--content-max), 100%);
+    margin: 0;
   }
 
   /* ─── CHAPTER LABEL ─── */
@@ -437,70 +514,93 @@
 
   /* ─── TYPOGRAPHY ─── */
   .display {
-    font-family: var(--font-sans);
-    font-size: clamp(38px, 5.25vw, 62px);
+    font-family: var(--font-inter);
+    font-size: clamp(30px, 4vw, 42px);
     font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.025em;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     margin-bottom: 20px;
+    color: var(--text);
   }
 
   .display em {
     font-style: normal;
-    color: var(--yellow-dark);
+    color: var(--black);
     font-weight: 600;
   }
 
-  #glance .display {
-    font-size: clamp(28px, 3.6vw, 44px);
+  /* Executive summary (inside Introduction) */
+  #hero .hero-glance {
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  #hero .hero-glance .section-label {
+    margin-bottom: 14px;
+  }
+
+  #hero .hero-glance-title {
     margin-bottom: 16px;
   }
 
-  #glance .glance-kw,
+  #hero .hero-glance-story {
+    font-size: 18px;
+    line-height: 1.78;
+    color: var(--mid);
+    margin-bottom: 0;
+    max-width: none;
+  }
+
+  #hero .hero-glance .glance-kw,
   #framing .glance-kw {
     color: var(--black);
     font-weight: 600;
   }
 
-  #glance .body-text {
-    font-size: 18px;
-    line-height: 1.78;
+  #hero .hero-glance .glance-stats-block {
+    margin-top: 32px;
   }
 
-  #glance .glance-block {
-    margin-bottom: 28px;
-  }
-
-  #glance .glance-heading {
+  #hero .hero-glance .glance-stat-title {
     font-family: var(--font-sans);
     font-size: 18px;
     font-weight: 600;
     color: var(--black);
-    margin: 0 0 12px;
+    margin-top: 8px;
+    line-height: 1.35;
     letter-spacing: -0.01em;
-    line-height: 1.3;
   }
 
-  #glance .glance-block .body-text {
-    margin-bottom: 0;
-    margin-top: 0;
+  #hero .hero-glance .glance-stat-desc {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--mid);
+    margin-top: 4px;
+    line-height: 1.78;
   }
 
-  /* Problem & context + What's broken: same headline / body scale as Glance */
+  /* Story sections: match SafeYelli title scale */
+  #hero .hero-glance .display,
   #problem .display,
   #tension .display,
   #insights .display,
-  #direction .display,
+  #ia .display,
   #solution .display,
   #outcome .display {
-    font-size: clamp(28px, 3.6vw, 44px);
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     margin-bottom: 16px;
   }
 
+  #hero .hero-glance .body-text,
   #problem .body-text,
   #tension .body-text,
   #insights .body-text,
-  #direction .body-text,
+  #ia .body-text,
   #solution .body-text,
   #outcome .body-text {
     font-size: 18px;
@@ -524,6 +624,11 @@
     font-weight: 400;
     line-height: 1.78;
     color: var(--mid);
+  }
+
+  #insights .pillar .pillar-implication {
+    margin-top: 14px;
+    color: var(--black);
   }
 
   /* Solution subheads + captions: same type scale as What's broken */
@@ -574,10 +679,10 @@
   }
 
   .bridge-headline {
-    font-family: var(--font-sans);
-    font-size: clamp(26px, 3.15vw, 40px);
+    font-family: var(--font-inter);
+    font-size: clamp(30px, 4vw, 42px);
     font-weight: 600;
-    line-height: 1.12;
+    line-height: 1.08;
     letter-spacing: -0.03em;
     color: var(--black);
     margin: 0;
@@ -605,6 +710,115 @@
     }
   }
 
+  .framing-compare,
+  .tension-compare {
+    margin-top: clamp(20px, 2.5vw, 32px);
+    max-width: min(760px, 100%);
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .framing-compare img,
+  .tension-compare img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  #framing .framing-nav-video {
+    position: relative;
+    display: block;
+    margin-top: clamp(28px, 3vw, 40px);
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    border: none;
+    background: #fff;
+    overflow: hidden;
+    aspect-ratio: 2000 / 1150;
+  }
+
+  #framing .framing-nav-video video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    border: none;
+    outline: none;
+    background: #fff;
+  }
+
+  #tension .tension-street-video {
+    position: relative;
+    display: block;
+    margin-top: clamp(20px, 2.5vw, 32px);
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0;
+    width: 100%;
+    max-width: min(760px, 100%);
+    border: none;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  #tension .tension-street-still {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    border: none;
+    opacity: 1;
+  }
+
+  #tension .tension-street-video.is-playing .tension-street-still {
+    opacity: 0;
+  }
+
+  #tension .tension-street-video.is-done .tension-street-still {
+    opacity: 1;
+  }
+
+  #tension .tension-street-video video {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    border: none;
+    outline: none;
+    background: #fff;
+    opacity: 1;
+  }
+
+  #tension .tension-street-video.is-done video {
+    visibility: hidden;
+  }
+
+  #ia .ia-sitemap-video video {
+    position: relative;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: auto;
+    border: none;
+    outline: none;
+    background: #fff;
+  }
+
+  #tension .body-text:last-of-type {
+    margin-bottom: 0;
+  }
+
   .glance-stats-block {
     margin-top: 44px;
   }
@@ -622,11 +836,11 @@
   }
 
   .glance-stats-block .glance-item {
-    background: #f5f5f5;
+    background: #fff;
     border-radius: 10px;
     padding: 24px 26px;
     text-align: left;
-    border: none;
+    border: 1px solid var(--border);
   }
 
   .glance-stats-block .glance-num {
@@ -653,18 +867,20 @@
   }
 
   .lead {
-    font-size: 20px;
+    font-family: var(--font-inter);
+    font-size: 18px;
     font-weight: 400;
-    color: var(--mid);
+    color: #5f5f5b;
     line-height: 1.68;
-    max-width: 640px;
-    margin-bottom: 48px;
+    max-width: none;
+    margin-bottom: 28px;
   }
 
   .body-text {
-    font-size: 16px;
-    color: var(--mid);
-    line-height: 1.75;
+    font-family: var(--font-inter);
+    font-size: 18px;
+    color: #4a4a46;
+    line-height: 1.7;
     margin-bottom: 16px;
   }
 
@@ -694,7 +910,7 @@
   }
 
   .pillar {
-    background: var(--surface);
+    background: #fff;
     border-radius: 16px;
     padding: 28px 24px;
     border: 1px solid var(--border);
@@ -740,7 +956,7 @@
 
   .challenge-card.dark { background: var(--black); color: var(--white); }
   .challenge-card.yellow { background: var(--yellow); }
-  .challenge-card.light { background: var(--surface); border: 1px solid var(--border); }
+  .challenge-card.light { background: #fff; border: 1px solid var(--border); }
 
   .challenge-icon {
     width: 44px; height: 44px;
@@ -751,7 +967,7 @@
 
   .dark .challenge-icon { background: rgba(255,255,255,0.08); }
   .yellow .challenge-icon { background: rgba(0,0,0,0.1); }
-  .light .challenge-icon { background: #EBEBEB; }
+  .light .challenge-icon { background: #fff; border: 1px solid var(--border); }
 
   .challenge-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
   .challenge-card p { font-size: 14px; line-height: 1.6; opacity: 0.8; }
@@ -917,7 +1133,7 @@
     margin: 0 auto 14px;
     display: flex; align-items: center; justify-content: center;
     font-size: 20px;
-    background: var(--surface);
+    background: #fff;
     border: 1px solid var(--border);
     color: var(--mid);
   }
@@ -941,7 +1157,7 @@
     gap: 16px;
   }
 
-  .insight-item.highlight { background: var(--surface); border: 1px solid var(--border); }
+  .insight-item.highlight { background: #fff; border: 1px solid var(--border); }
   .insight-item.warn { background: #FFF5F5; border: 1px solid rgba(230,57,70,0.2); }
 
   .insight-score {
@@ -1012,7 +1228,7 @@
     font-weight: 400;
     padding: 3px 10px;
     border-radius: 100px;
-    background: var(--surface);
+    background: #fff;
     color: var(--mid);
     border: 1px solid var(--border);
   }
@@ -1063,7 +1279,8 @@
     gap: 12px;
     padding: 10px 14px;
     border-radius: 10px;
-    background: var(--surface);
+    background: #fff;
+    border: 1px solid var(--border);
   }
 
   .flow-step-num {
@@ -1156,6 +1373,11 @@
   .outcome-section {
     background: var(--white);
     color: var(--black);
+    padding-bottom: 0;
+  }
+
+  #reflection {
+    padding-top: 16px;
   }
 
   .outcome-grid {
@@ -1191,27 +1413,58 @@
     font-weight: 400;
   }
 
-  .outcome-section .display em { color: var(--yellow-dark); }
+  .outcome-section .display em { color: var(--black); }
 
-  .outcome-quote {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 36px;
-    margin-top: 40px;
+  /* Reflection — match Copart two-column structure */
+  .section-label {
+    font-family: var(--font-inter);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 20px;
   }
 
-  .outcome-quote > .hero-panel-label {
-    margin-bottom: 16px;
+  .reflection-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 40px;
+    align-items: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .outcome-quote p {
-    font-family: var(--font-sans);
-    font-size: 18px;
-    font-weight: 400;
-    font-style: normal;
-    color: var(--mid);
-    line-height: 1.78;
+  .reflection-item {
+    margin: 0;
+    padding: 20px 0 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .reflection-item-title {
+    font-family: var(--font-inter);
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    margin: 0 0 12px;
+    line-height: 1.3;
+  }
+
+  .reflection-item-body {
+    font-family: var(--font-inter);
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--black);
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .reflection-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
   }
 
   /* Matches home Projects.tsx SafeYelli research teaser layout */
@@ -1236,7 +1489,7 @@
     gap: 18px;
     align-items: center;
     padding: 16px 20px;
-    background: #fafafa;
+    background: #fff;
     border: 1px solid rgba(17, 24, 39, 0.08);
     border-radius: 16px;
     text-decoration: none;
@@ -1301,6 +1554,108 @@
 
   .case-study-research-cta:hover .case-study-research-cta-link {
     color: #78350f;
+  }
+
+  /* ─── More projects (outside .layout so sticky sidebar ends after Outcome) ─── */
+  .more-projects {
+    margin: 0;
+    padding: 24px 52px 80px;
+    padding-left: calc(var(--sidebar-w) + 52px);
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .more-projects-heading {
+    font-family: var(--font-sans);
+    font-size: clamp(1.5rem, 3vw, 1.875rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    margin: 0 0 28px;
+    line-height: 1.2;
+    text-transform: none;
+    max-width: min(var(--content-max), 100%);
+  }
+
+  .more-projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: min(1060px, 100%);
+  }
+
+  .more-project-card {
+    display: block;
+    overflow: hidden;
+    border-radius: 24px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease;
+  }
+
+  .more-project-card:hover {
+    transform: scale(1.01);
+  }
+
+  .more-project-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    overflow: hidden;
+    background: #0b1020;
+  }
+
+  .more-project-media video,
+  .more-project-media img,
+  .more-project-media iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .more-project-media img.more-project-media-contain {
+    object-fit: contain;
+    background: #0066ff;
+    padding: 12px;
+  }
+
+  .more-project-meta {
+    padding: 16px;
+  }
+
+  .more-project-tag {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6b7280;
+  }
+
+  .more-project-title {
+    margin: 8px 0 0;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #111827;
+    line-height: 1.25;
+  }
+
+  @media (max-width: 960px) {
+    .more-projects {
+      padding: 16px 24px 56px;
+    }
+    .more-projects-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 640px) {
@@ -1368,7 +1723,7 @@
   .bar-pct { font-size: 14px; font-weight: 600; width: 36px; text-align: right; flex-shrink: 0; }
 
   /* ─── SECTION ALTERNATING BG ─── */
-  section.alt { background: var(--surface); }
+  section.alt { background: #fff; }
 
   .site-link-hero {
     display: inline-flex;
@@ -1518,166 +1873,128 @@
   }
   .finding:hover { transform: translateY(-2px); }
 
-  /* Design direction cards (also .principle for scroll/hover hooks) */
-  .principle {
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  }
-  .principle:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(0,0,0,0.07);
-    border-color: rgba(245, 197, 24, 0.45);
-  }
-
-  #direction .direction-block {
-    margin-top: 8px;
-    margin-bottom: 8px;
+  #ia .ia-sitemap-video {
+    position: relative;
+    margin: 32px 0 0;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+    border: none;
+    background: #fff;
+    overflow: hidden;
   }
 
-  #direction .direction-block-label {
-    font-family: var(--font-sans);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 10px;
+  /* ia still sizing shared with framing/tension hold-final rules above */
+
+  /* Video opacity for IA is shared with framing/tension hold-final rules above */
+
+  /* Outcome: testing takeaways as an editorial proof stack */
+  #outcome .outcome-metrics-wrap {
+    margin-bottom: 0;
   }
 
-  #direction .direction-principles-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    margin-top: 28px;
-  }
-
-  #direction .direction-principle-card {
+  #outcome .outcome-learn-stack {
+    list-style: none;
+    padding: 0;
+    margin: 32px 0 0;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding: 26px 28px;
-    border-radius: 14px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    align-items: stretch;
+    gap: 0;
   }
 
-  #direction .direction-principle-head {
+  #outcome .outcome-learn-row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    margin: 0;
+    padding: 28px 0;
+    border-top: none;
+    border-bottom: none;
+  }
+
+  #outcome .outcome-learn-row:last-child {
+    border-bottom: none;
+  }
+
+  #outcome .outcome-learn-mark {
     display: flex;
-    gap: 16px;
+    flex-direction: column;
     align-items: flex-start;
+    gap: 10px;
+    padding-top: 4px;
   }
 
-  #direction .direction-principle-index {
+  #outcome .outcome-learn-index {
     font-family: var(--font-sans);
-    font-size: clamp(26px, 2.8vw, 34px);
+    font-size: 13px;
     font-weight: 600;
-    color: var(--yellow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
     line-height: 1;
-    letter-spacing: -0.03em;
+  }
+
+  #outcome .outcome-learn-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--yellow-light);
+    border: 1px solid rgba(245, 197, 24, 0.45);
+    display: grid;
+    place-items: center;
+    color: var(--black);
     flex-shrink: 0;
   }
 
-  #direction .direction-principle-head-text h3 {
-    font-family: var(--font-sans);
-    font-size: 17px;
-    font-weight: 600;
-    margin: 0 0 8px;
-    line-height: 1.28;
-    letter-spacing: -0.01em;
-    color: var(--black);
+  #outcome .outcome-learn-icon svg {
+    width: 20px;
+    height: 20px;
+    display: block;
   }
 
-  #direction .direction-principle-tagline {
-    font-family: var(--font-sans);
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--yellow-dark);
-    margin: 0;
-    line-height: 1.4;
+  #outcome .outcome-learn-copy {
+    min-width: 0;
   }
 
-  #direction .direction-principle-body {
-    font-family: var(--font-sans);
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--mid);
-    line-height: 1.68;
-    margin: 0;
-  }
-
-  @media (max-width: 720px) {
-    #direction .direction-principles-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  #direction .direction-ia-heading {
+  #outcome .outcome-learn-title {
     font-family: var(--font-sans);
     font-size: 18px;
     font-weight: 600;
     line-height: 1.35;
     letter-spacing: -0.01em;
+    text-transform: none;
     color: var(--black);
-    margin: 6px 0 12px;
+    margin: 0 0 8px;
   }
 
-  #direction .direction-ia-svg-wrap {
-    max-width: 800px;
-    margin: 32px auto;
-    padding: 0;
-    background: none;
-    border: none;
-    border-radius: 0;
-    color: var(--black);
-    box-sizing: border-box;
-  }
-
-  #direction .direction-ia-svg-wrap svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* Outcome: headline stats + testing takeaways */
-  #outcome .outcome-metrics-wrap {
-    margin-bottom: 48px;
-  }
-
-  #outcome .outcome-test-learn-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    max-width: 640px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  #outcome .outcome-test-learn-list li {
+  #outcome .outcome-learn-body {
     font-family: var(--font-sans);
     font-size: 18px;
     font-weight: 400;
-    line-height: 1.55;
+    line-height: 1.78;
     color: var(--mid);
     margin: 0;
-    padding-left: 1.15rem;
-    position: relative;
+    max-width: 42em;
   }
 
-  #outcome .outcome-test-learn-list li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.65em;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--yellow-dark);
-    opacity: 0.9;
+  @media (max-width: 640px) {
+    #outcome .outcome-learn-row {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 24px 0;
+    }
+
+    #outcome .outcome-learn-mark {
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      padding-top: 0;
+    }
   }
 
   #outcome .outcome-hero-stats,
-  #glance .outcome-hero-stats {
+  #hero .hero-glance .outcome-hero-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 32px;
@@ -1687,14 +2004,14 @@
 
   @media (max-width: 720px) {
     #outcome .outcome-hero-stats,
-    #glance .outcome-hero-stats {
+    #hero .hero-glance .outcome-hero-stats {
       grid-template-columns: 1fr;
       gap: 28px;
     }
   }
 
   #outcome .outcome-hero-stat-num,
-  #glance .outcome-hero-stat-num {
+  #hero .hero-glance .outcome-hero-stat-num {
     font-family: var(--font-sans);
     font-weight: 600;
     font-size: clamp(36px, 3.8vw, 48px);
@@ -1704,7 +2021,7 @@
   }
 
   #outcome .outcome-metrics-heading,
-  #glance .outcome-metrics-heading {
+  #hero .hero-glance .outcome-metrics-heading {
     font-family: var(--font-sans);
     font-size: 18px;
     font-weight: 600;
@@ -1718,34 +2035,77 @@
     margin-bottom: 20px;
   }
 
-  #glance .glance-stats-block > .outcome-metrics-heading {
-    margin-bottom: 20px;
+  #hero .hero-glance .glance-stats-block > .outcome-metrics-heading {
+    margin-bottom: 10px;
   }
 
-  #glance .glance-stats-block .outcome-hero-stats {
+  #hero .hero-glance .glance-stats-block .outcome-hero-stats {
     margin-top: 0;
     margin-bottom: 0;
+    gap: 20px;
   }
 
+
+
+
+  /* Typography matched to the Wroteback case study:
+     DM Serif Display headings, General Sans body text, same sizes. */
+  .main h1 {
+    font-family: "DM Serif Display", serif !important;
+    font-size: 32px !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em !important;
+    font-weight: 400 !important;
+  }
+  .main h2,
+  .main .display {
+    font-family: "DM Serif Display", serif !important;
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+    font-weight: 400 !important;
+  }
+  .main h3 {
+    font-family: "DM Serif Display", serif !important;
+    font-size: 18px !important;
+    line-height: 1.5 !important;
+    letter-spacing: -0.02em !important;
+    font-weight: 400 !important;
+  }
+  .main p,
+  .main li,
+  .main .lead,
+  .main .body-text {
+    font-family: "General Sans", sans-serif !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    font-weight: 400 !important;
+  }
+
+  /* Closing block, same as Wroteback: DM Serif title, General Sans body, slate button */
+  .case-close{max-width:880px;margin:56px 0 0;padding:0;border:none;box-sizing:border-box}
+  .case-close .case-close-title{font-family:"DM Serif Display",serif !important;font-size:28px !important;line-height:1.2 !important;letter-spacing:-.02em !important;font-weight:400 !important;color:#1a1a18 !important;margin:0 0 12px !important}
+  .case-close .case-close-body{font-family:"General Sans",sans-serif !important;font-size:15px !important;line-height:1.5 !important;font-weight:400 !important;color:rgba(50,64,79,.8) !important;margin:0 !important}
+  .case-close .case-close-cta{display:inline-flex;align-items:center;margin-top:20px;padding:12px 22px;border-radius:999px;background:#32404F;color:#fff !important;font-family:"General Sans",sans-serif;font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;transition:opacity .15s}
+  .case-close .case-close-cta:hover{opacity:.88}
 </style>
 </head>
 <body>
 
+<div class="layout">
+
 <!-- ─── SIDEBAR NAV ─── -->
 <nav class="sidebar" id="sidebar">
-  <a href="/" target="_top" rel="noopener noreferrer" class="sidebar-back" aria-label="Back to portfolio">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-    Back
-  </a>
+  <a href="/?lens=product#work" target="_top" rel="noopener noreferrer" class="sidebar-back" aria-label="Back to Work">← Back</a>
   <div class="sidebar-nav-links">
     <a href="#hero">Introduction</a>
-    <a href="#glance">Project at a Glance</a>
     <a href="#problem">Problem &amp; context</a>
     <a href="#tension">What's broken</a>
     <a href="#insights">Key insights</a>
-    <a href="#direction">Design direction</a>
+    <a href="#ia">Information architecture</a>
     <a href="#solution">Solution</a>
     <a href="#outcome">Outcome</a>
+    <a href="#reflection">Reflection</a>
   </div>
 </nav>
 
@@ -1763,11 +2123,15 @@
             muted
             loop
             playsinline
+            webkit-playsinline
             preload="auto"
             disablepictureinpicture
+            controlslist="nodownload nofullscreen noremoteplayback"
+            tabindex="-1"
             aria-label="SafeYelli product screen recording"
             src="/safeyelli2.mp4"
           ></video>
+          <div class="video-click-shield" aria-hidden="true"></div>
         </div>
       </div>
     </div>
@@ -1776,13 +2140,8 @@
       <div class="hero-detail-inner">
         <div class="hero-title-row">
           <h1 class="hero-case-title"><span class="safe">Safe</span><span class="yelli">Yelli</span></h1>
-          <p class="hero-case-tagline">SafeYelli is an information website that empowers women to navigate urban India safely through real-time incident reporting, interactive heat mapping, and community-verified safety intelligence.</p>
+          <p class="hero-case-tagline">SafeYelli is a website that helps women in urban India move through their city more safely. People report incidents anonymously, and every report shows up on a live map others can explore by time, place and type.</p>
         </div>
-        <p class="hero-case-lead">The narrative below ties research to product decisions, but the spine of the work is design: a map-led, responsive experience that turns community signals into something people can read and act on quickly.</p>
-        <a href="/safeyelli-research" target="_top" rel="noopener noreferrer" class="site-link-hero" style="margin-right:16px;">
-          Research case study
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-        </a>
         <a href="https://safeyelli.in" target="_blank" rel="noopener noreferrer" class="site-link-hero">
           Visit safeyelli.in
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
@@ -1796,66 +2155,48 @@
               </div>
               <div>
                 <span class="hero-panel-label">Timeline</span>
-                <div class="hero-panel-value">2021 to ongoing</div>
+                <div class="hero-panel-value">2021 to 2023</div>
               </div>
               <div>
                 <span class="hero-panel-label">Team</span>
                 <div class="hero-panel-value">2 UX Designers, 1 UX Researcher, 2 PMs</div>
               </div>
+              <div>
+                <span class="hero-panel-label">Platform</span>
+                <div class="hero-panel-value">Web (responsive)</div>
+              </div>
             </div>
-          </div>
-          <div class="hero-platform-footer">
-            <span class="hero-panel-label">Platform</span>
-            <div class="hero-panel-value">Web (responsive)</div>
           </div>
           <div class="hero-aside-block">
             <span class="hero-panel-label">What I did</span>
-            <p class="hero-aside-body">From IA through build: map-first layout, explore and report patterns, responsive UI, and usability testing when safety felt urgent.</p>
             <ul class="hero-aside-list">
-              <li>Shipped the responsive site in code</li>
-              <li>Research-led IA and map-first flows</li>
-              <li>Personas, journeys, and multi-round usability validation</li>
+              <li>Joined after the first layout was set, and took the product from information architecture through build</li>
+              <li>Redesigned map exploration and incident reporting around how people actually decide whether a route feels safe</li>
+              <li>Built and shipped the responsive site in code</li>
+              <li>Tested the flows through personas, journey maps and 10+ rounds of usability testing</li>
             </ul>
-            <p class="hero-aside-body">I joined SafeYelli after the initial layout was established. My work focused on taking the existing structure forward, refining the map-first experience, improving reporting flows, and validating decisions with real users across multiple rounds of testing.</p>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── PROJECT AT A GLANCE ─── -->
-  <section id="glance">
-    <div class="section-inner fade-in">
-      <div class="chapter-label">Executive Summary</div>
-      <h2 class="display">Project at a <em>Glance</em></h2>
-      <p class="lead">SafeYelli is an information website that empowers women to navigate urban India safely through real-time incident reporting, interactive heat mapping, and community-verified safety intelligence.</p>
-
-      <div class="glance-block">
-        <div class="glance-heading">The Challenge:</div>
-        <div class="body-text">Choosing a route through <span class="glance-kw">unfamiliar or high-risk areas</span> meant guessing with incomplete information. There was no single place for <span class="glance-kw">comprehensive, real-time safety data</span> that matched how decisions are made on the ground. Existing tools didn&apos;t capture the lived reality of navigating urban streets, especially after dark.</div>
-      </div>
-      <div class="glance-block">
-        <div class="glance-heading">Our Response:</div>
-        <div class="body-text">We designed a <span class="glance-kw">citizen-centric platform</span> where the community can <span class="glance-kw">report, verify, and share</span> what happens where they live and work, so discrete incidents add up to <span class="glance-kw">collective intelligence</span> everyone can plan from.</div>
-      </div>
-
-      <div class="glance-stats-block">
-        <h3 class="outcome-metrics-heading">By the numbers</h3>
-        <div class="outcome-hero-stats">
-          <div>
-            <div class="outcome-hero-stat-num">~15K</div>
-            <div style="font-family:var(--font-sans);font-size:18px;font-weight:600;color:var(--black);margin-top:8px;line-height:1.35;letter-spacing:-0.01em;">Active Users</div>
-            <div style="font-family:var(--font-sans);font-size:18px;font-weight:400;color:var(--mid);margin-top:4px;line-height:1.78;">Approximate, based on available analytics at time of departure</div>
-          </div>
-          <div>
-            <div class="outcome-hero-stat-num">25K+</div>
-            <div style="font-family:var(--font-sans);font-size:18px;font-weight:600;color:var(--black);margin-top:8px;line-height:1.35;letter-spacing:-0.01em;">Safety Reports</div>
-            <div style="font-family:var(--font-sans);font-size:18px;font-weight:400;color:var(--mid);margin-top:4px;line-height:1.78;">Community contributions visible on the map</div>
-          </div>
-          <div>
-            <div class="outcome-hero-stat-num">10+</div>
-            <div style="font-family:var(--font-sans);font-size:18px;font-weight:600;color:var(--black);margin-top:8px;line-height:1.35;letter-spacing:-0.01em;">Usability Sessions</div>
-            <div style="font-family:var(--font-sans);font-size:18px;font-weight:400;color:var(--mid);margin-top:4px;line-height:1.78;">Informal testing rounds across the design process</div>
+          <div class="hero-glance fade-in">
+            <div class="section-label">Executive Summary</div>
+            <h2 class="display hero-glance-title">One person&apos;s report helps the next person plan.</h2>
+            <p class="body-text hero-glance-story">Women choosing a route through an unfamiliar or risky area had no real-time safety information to go on, especially after dark. We built a site where people report incidents anonymously and see what others reported on a shared map.</p>
+            <div class="glance-stats-block">
+              <h3 class="outcome-metrics-heading">In 2023</h3>
+              <div class="outcome-hero-stats">
+                <div>
+                  <div class="outcome-hero-stat-num">~15K</div>
+                  <div class="glance-stat-title">active users</div>
+                </div>
+                <div>
+                  <div class="outcome-hero-stat-num">~10K</div>
+                  <div class="glance-stat-title">safety reports on the map</div>
+                </div>
+                <div>
+                  <div class="outcome-hero-stat-num">10+</div>
+                  <div class="glance-stat-title">usability sessions</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1866,10 +2207,10 @@
 
   <section id="problem" class="alt">
     <div class="section-inner fade-in">
-      <div class="chapter-label">Problem &amp; context</div>
+      <div class="section-label">Problem &amp; context</div>
       <h2 class="display">A map that doesn&apos;t answer the <em>real</em> question</h2>
       <p class="lead">Women moving through Indian cities plan around a layer that doesn&apos;t exist on Google: which streets feel safe <em>right now</em>, for <em>someone like them</em>, at <em>this hour</em>.</p>
-      <p class="body-text">Official crime data is sparse, delayed, and disconnected from what people ask before they leave the house or the office: &ldquo;Is this route worth it tonight?&rdquo; That gap shows up as changed plans, longer commutes, money spent on cabs, and endless check-ins with family: small decisions that add up to a hidden tax on mobility and peace of mind.</p>
+      <p class="body-text">Official crime data is sparse, delayed, and disconnected from what people actually ask before they leave the house. That gap shows up as changed plans, longer commutes, money spent on cabs, and a hidden tax on mobility and peace of mind.</p>
 
       <div class="glance-stats-block" style="margin-top:40px;">
         <div class="glance-grid no-stagger">
@@ -1894,207 +2235,129 @@
   </section>
 
   <section id="framing">
-    <div class="section-inner fade-in bridge-section">
+    <div class="section-inner bridge-section">
       <div class="bridge-grid">
         <div class="bridge-left">
           <div class="bridge-kicker">Framing</div>
           <h2 class="bridge-headline">Maps answer minutes and meters, not whether a street feels okay tonight.</h2>
         </div>
         <div class="bridge-body">
-          <p>I kept hearing a question that speed and distance alone never answer: whether a route would feel acceptable for someone like them, at that hour. For me, the gap between sparse official data and that <span class="glance-kw">lived decision</span> was the real <span class="glance-kw">design problem</span>, not something a single feature could patch.</p>
-          <p>I set out to hold community-grounded reporting on a map people already know how to read, without turning pain into spectacle. I wasn&apos;t trying to replace judgment with charts; I wanted peer signal, time, and place clear enough that safer planning felt possible. What kept surfacing in my interviews and survey work became the backbone of information architecture and the <span class="glance-kw">map-first experience</span>, from first load through reporting back.</p>
+          <p>People kept asking a question that speed and distance never answer: will this route feel okay for someone like me, at this hour? The gap between sparse official data and that everyday decision became the real design problem.</p>
+          <p>I wanted time, place and reports from other women to be clear enough to plan with, on a map people already know how to read. And it had to do that without turning people&apos;s pain into a spectacle.</p>
         </div>
       </div>
+      <figure class="framing-nav-video" id="framing-nav-figure">
+        <video
+          id="framing-nav-video"
+          src="/safeyelli-navigation-vs-safeyelli.mp4"
+          poster="/safeyelli-navigation-vs-safeyelli-poster.jpg"
+          autoplay
+          muted
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          disablepictureinpicture
+          controlslist="nodownload nofullscreen noremoteplayback"
+          width="2000"
+          height="1150"
+          aria-label="Standard navigation shows the fastest route. SafeYelli shows the same route at 4 PM and at 10 PM, with reports along it after dark and a safer route suggested."
+        ></video>
+        <div class="video-click-shield" aria-hidden="true"></div>
+      </figure>
     </div>
   </section>
 
   <section id="tension" class="alt">
     <div class="section-inner fade-in">
-      <div class="chapter-label">What&apos;s actually broken</div>
+      <div class="section-label">What&apos;s actually broken</div>
       <h2 class="display">Navigation tools ignore <em>time</em> and <em>trust</em></h2>
       <p class="lead">The problem wasn&apos;t &ldquo;no safety app.&rdquo; It was that the products people already use for directions treat safety as out of scope.</p>
-      <p class="body-text">A street can be fast and well lit on the map and still feel hostile after dark. Users weren&apos;t asking for more charts; they needed lived, time-aware, place-based intelligence that matched how fear actually shows up in a week, not how crime is filed on a form.</p>
-      <p class="body-text">Across interviews and a broad survey, the same pattern held: people constantly adapt routes, timing, and mode using informal knowledge and word of mouth. When that breaks down (new city, new job, late night), they improvise. <strong>Existing tools optimized for efficiency, not for the temporal, social reality of moving through public space as a woman.</strong></p>
+      <p class="body-text">A street can be fast and well lit on the map and still feel unsafe after dark. People didn&apos;t need more charts; they needed to know what a street is like at the hour they&apos;d walk it.</p>
+      <figure class="tension-street-video" id="tension-street-figure">
+        <img
+          class="tension-street-still"
+          src="/safeyelli-same-street-4pm-10pm-final.jpg"
+          alt="Same street at 4 PM with no community reports versus 10 PM with six community reports and a suggestion to consider another route."
+          width="2000"
+          height="1162"
+          decoding="async"
+        />
+        <video
+          id="tension-street-video"
+          src="/safeyelli-same-street-4pm-10pm.mp4"
+          muted
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          disablepictureinpicture
+          width="2000"
+          height="1162"
+          aria-label="Animation comparing the same street at 4 PM and 10 PM"
+        ></video>
+        <div class="video-click-shield" aria-hidden="true"></div>
+      </figure>
     </div>
   </section>
 
   <section id="insights" class="alt">
     <div class="section-inner fade-in">
-      <div class="chapter-label yellow">Key insights</div>
-      <h2 class="display">Two findings that <em>reframed</em> the product</h2>
-      <p class="lead">Interviews, survey write-ins, and headline stats from the same study. After synthesis, not nice-to-haves: <strong>constraints</strong> the design had to obey.</p>
+      <div class="section-label">Key insights</div>
+      <h2 class="display">Two findings that shaped the product</h2>
+      <p class="lead">Interviews and the survey kept pointing at the same two gaps from the street scene: time and trust. They became rules the design had to follow.</p>
 
       <div class="pillar-grid" style="grid-template-columns:1fr 1fr;">
         <div class="pillar" style="border-color:var(--yellow);">
           <div class="pillar-num" style="font-size:48px;">01</div>
-          <h3>Safety is temporal</h3>
-          <p>In interviews, the <strong>same streets and crossings</strong> read completely differently at 4&nbsp;PM vs 10&nbsp;PM. <strong>83%</strong> already changed routes or timing weekly for safety, so <strong>time of day</strong> had to be first-class and easy to act on, not buried in settings.</p>
+          <h3>Time changes everything</h3>
+          <p>In interviews, people described the same street completely differently at 4&nbsp;PM and at 10&nbsp;PM. <strong>83%</strong> already changed their route or timing every week to feel safer.</p>
+          <p class="pillar-implication">→ So time of day had to be front and center, not hidden in settings.</p>
         </div>
         <div class="pillar" style="border-color:var(--yellow);">
           <div class="pillar-num" style="font-size:48px;">02</div>
-          <h3>Trust flows from peers</h3>
-          <p><strong>67%</strong> preferred <strong>community-verified, recent, local</strong> signal to distant official stats; distant authority felt cold on the street. The product had to read as <strong>collective sensemaking</strong>, not a top-down dashboard.</p>
+          <h3>People trust people like them</h3>
+          <p><strong>67%</strong> trusted recent reports from people nearby more than official crime data, which felt distant and out of date.</p>
+          <p class="pillar-implication">→ So the map had to be filled in by its community, not handed down from above.</p>
         </div>
       </div>
-      <p class="body-text" style="margin-top:32px;">Those patterns plus the <strong>survey benchmarks</strong> above pointed to one move: <strong>a citizen-powered safety layer on the city</strong> with reporting, verification, map exploration, and <strong>privacy</strong> in the core offer, not bolted on after.</p>
+      <p class="body-text" style="margin-top:32px;">Together, these pointed to one product: a shared map that people fill in themselves, with time built in and privacy protected from the start.</p>
     </div>
   </section>
 
-  <section id="direction">
+  <section id="ia">
     <div class="section-inner fade-in">
-      <div class="chapter-label">Design direction</div>
-      <h2 class="display">Principles I used to judge <em>every</em> iteration</h2>
-      <p class="lead">Temporal safety and peer trust were inputs; four checks gated layout, flow, and defaults before build.</p>
-
-      <div class="direction-block">
-        <p class="direction-block-label">Framework</p>
-        <p class="body-text" style="margin-bottom:0;">Each principle is a <strong>decision gate</strong>: orientation, time and place in filters, trust on the map, reporting that protects the sharer, not polish.</p>
-      </div>
-
-      <div class="direction-principles-grid">
-        <article class="principle direction-principle-card" aria-labelledby="dir-p1-title">
-          <div class="direction-principle-head">
-            <span class="direction-principle-index" aria-hidden="true">01</span>
-            <div class="direction-principle-head-text">
-              <h3 id="dir-p1-title">Map first, readable in seconds</h3>
-              <p class="direction-principle-tagline">Stress-first entry</p>
-            </div>
-          </div>
-          <p class="direction-principle-body">Under stress, the <strong>map</strong> carries the first read of the area: no hero walls or intros before context.</p>
-        </article>
-        <article class="principle direction-principle-card" aria-labelledby="dir-p2-title">
-          <div class="direction-principle-head">
-            <span class="direction-principle-index" aria-hidden="true">02</span>
-            <div class="direction-principle-head-text">
-              <h3 id="dir-p2-title">Time and place are inputs, not filters buried in settings</h3>
-              <p class="direction-principle-tagline">Match the research</p>
-            </div>
-          </div>
-          <p class="direction-principle-body">Same street, different hour, different risk. Filters lead with <strong>when and where</strong>, not a buried category list.</p>
-        </article>
-        <article class="principle direction-principle-card" aria-labelledby="dir-p3-title">
-          <div class="direction-principle-head">
-            <span class="direction-principle-index" aria-hidden="true">03</span>
-            <div class="direction-principle-head-text">
-              <h3 id="dir-p3-title">Trust you can interrogate</h3>
-              <p class="direction-principle-tagline">Plain language, visible provenance</p>
-            </div>
-          </div>
-          <p class="direction-principle-body">Say how corroboration works: recency, locality, uncertainty, so people can <strong>trust or challenge</strong> the map, not a black box.</p>
-        </article>
-        <article class="principle direction-principle-card" aria-labelledby="dir-p4-title">
-          <div class="direction-principle-head">
-            <span class="direction-principle-index" aria-hidden="true">04</span>
-            <div class="direction-principle-head-text">
-              <h3 id="dir-p4-title">Privacy and control as part of the emotional design</h3>
-              <p class="direction-principle-tagline">Reporting that feels safe</p>
-            </div>
-          </div>
-          <p class="direction-principle-body">Anonymity and precision control mattered for willingness to report; the flow had to feel <strong>emotionally safe</strong> before tech privacy could help.</p>
-        </article>
-      </div>
-
-      <div class="direction-block" style="margin-top:48px;">
-        <p class="direction-block-label">Information architecture</p>
-        <h3 class="direction-ia-heading">How the three loops connect</h3>
-        <p class="body-text" style="margin-bottom:0;">The IA was built around three distinct user modes named explore, report, and act, each with its own entry point and flow, but all feeding back into the same live map layer. This loop structure meant every report made the product more useful for the next person.</p>
-        <div class="direction-ia-svg-wrap">
-          <svg width="100%" viewBox="0 0 680 580" role="img" style="display:block; margin: 0 auto;">
-            <title>SafeYelli information architecture</title>
-            <defs>
-              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </marker>
-            </defs>
-
-            <!-- Entry -->
-            <text font-size="12" fill="currentColor" opacity="0.5" x="340" y="20" text-anchor="middle">User arrives</text>
-            <line x1="340" y1="26" x2="340" y2="44" stroke="currentColor" opacity="0.3" stroke-width="1" marker-end="url(#arrow)"/>
-
-            <!-- Homepage -->
-            <rect x="190" y="48" width="300" height="52" rx="8" fill="#EF9F27" fill-opacity="0.12" stroke="#EF9F27" stroke-width="1"/>
-            <text font-size="15" font-weight="500" fill="currentColor" x="340" y="70" text-anchor="middle">Homepage</text>
-            <text font-size="12" fill="currentColor" opacity="0.55" x="340" y="89" text-anchor="middle">Hero map · filters · bilingual header</text>
-
-            <!-- Branch lines -->
-            <line x1="340" y1="100" x2="340" y2="120" stroke="currentColor" opacity="0.2" stroke-width="1"/>
-            <line x1="113" y1="120" x2="567" y2="120" stroke="currentColor" opacity="0.2" stroke-width="1"/>
-            <line x1="113" y1="120" x2="113" y2="140" stroke="currentColor" opacity="0.3" stroke-width="1" marker-end="url(#arrow)"/>
-            <line x1="340" y1="120" x2="340" y2="140" stroke="currentColor" opacity="0.3" stroke-width="1" marker-end="url(#arrow)"/>
-            <line x1="567" y1="120" x2="567" y2="140" stroke="currentColor" opacity="0.3" stroke-width="1" marker-end="url(#arrow)"/>
-
-            <!-- Column labels -->
-            <text font-size="11" fill="currentColor" opacity="0.4" x="113" y="137" text-anchor="middle">Explore</text>
-            <text font-size="11" fill="currentColor" opacity="0.4" x="340" y="137" text-anchor="middle">Report</text>
-            <text font-size="11" fill="currentColor" opacity="0.4" x="567" y="137" text-anchor="middle">Community</text>
-
-            <!-- Row 1 -->
-            <rect x="30" y="144" width="166" height="52" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
-            <text font-size="13" font-weight="500" fill="currentColor" x="113" y="164" text-anchor="middle">Map exploration</text>
-            <text font-size="11" fill="currentColor" opacity="0.55" x="113" y="182" text-anchor="middle">Filter by time, year, type</text>
-
-            <rect x="257" y="144" width="166" height="52" rx="8" fill="#1D9E75" fill-opacity="0.08" stroke="#1D9E75" stroke-width="1"/>
-            <text font-size="13" font-weight="500" fill="currentColor" x="340" y="164" text-anchor="middle">Report incident</text>
-            <text font-size="11" fill="currentColor" opacity="0.55" x="340" y="182" text-anchor="middle">Persistent CTA, always visible</text>
-
-            <rect x="484" y="144" width="166" height="52" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
-            <text font-size="13" font-weight="500" fill="currentColor" x="567" y="164" text-anchor="middle">Community projects</text>
-            <text font-size="11" fill="currentColor" opacity="0.55" x="567" y="182" text-anchor="middle">Mapping sessions · Hebbala</text>
-
-            <!-- Connectors row 1 to 2 -->
-            <line x1="113" y1="196" x2="113" y2="218" stroke="currentColor" opacity="0.3" stroke-width="1" marker-end="url(#arrow)"/>
-            <line x1="340" y1="196" x2="340" y2="218" stroke="currentColor" opacity="0.3" stroke-width="1" marker-end="url(#arrow)"/>
-            <line x1="567" y1="196" x2="567" y2="218" stroke="currentColor" opacity="0.3" stroke-width="1" marker-end="url(#arrow)"/>
-
-            <!-- Row 2 -->
-            <rect x="30" y="222" width="166" height="52" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
-            <text font-size="13" font-weight="500" fill="currentColor" x="113" y="242" text-anchor="middle">Incident detail</text>
-            <text font-size="11" fill="currentColor" opacity="0.55" x="113" y="260" text-anchor="middle">Pin tap · anonymous view</text>
-
-            <rect x="257" y="222" width="166" height="52" rx="8" fill="#1D9E75" fill-opacity="0.08" stroke="#1D9E75" stroke-width="1"/>
-            <text font-size="13" font-weight="500" fill="currentColor" x="340" y="242" text-anchor="middle">Incident form</text>
-            <text font-size="11" fill="currentColor" opacity="0.55" x="340" y="260" text-anchor="middle">Type · location · time · notes</text>
-
-            <rect x="484" y="222" width="166" height="52" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
-            <text font-size="13" font-weight="500" fill="currentColor" x="567" y="242" text-anchor="middle">Activities &amp; motivations</text>
-            <text font-size="11" fill="currentColor" opacity="0.55" x="567" y="260" text-anchor="middle">Why · blog · contact</text>
-
-            <!-- Connectors row 2 to 3 -->
-            <line x1="113" y1="274" x2="113" y2="296" stroke="currentColor" opacity="0.3" stroke-width="1" marker-end="url(#arrow)"/>
-            <line x1="340" y1="274" x2="340" y2="296" stroke="currentColor" opacity="0.3" stroke-width="1" marker-end="url(#arrow)"/>
-
-            <!-- Row 3 -->
-            <rect x="30" y="300" width="166" height="44" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/>
-            <text font-size="13" font-weight="500" fill="currentColor" x="113" y="322" text-anchor="middle">Street lamps layer</text>
-
-            <rect x="257" y="300" width="166" height="44" rx="8" fill="#1D9E75" fill-opacity="0.08" stroke="#1D9E75" stroke-width="1"/>
-            <text font-size="13" font-weight="500" fill="currentColor" x="340" y="322" text-anchor="middle">Submitted → map pin</text>
-
-            <!-- Feedback loop -->
-            <path d="M257 322 L220 322 L220 430 L257 430" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
-            <text font-size="11" fill="currentColor" opacity="0.4" x="195" y="375" text-anchor="middle">feeds</text>
-            <text font-size="11" fill="currentColor" opacity="0.4" x="195" y="390" text-anchor="middle">map</text>
-
-            <!-- Live map data -->
-            <rect x="190" y="418" width="300" height="52" rx="8" fill="#EF9F27" fill-opacity="0.12" stroke="#EF9F27" stroke-width="1"/>
-            <text font-size="15" font-weight="500" fill="currentColor" x="340" y="440" text-anchor="middle">Live map data</text>
-            <text font-size="12" fill="currentColor" opacity="0.55" x="340" y="459" text-anchor="middle">Community-powered safety layer</text>
-
-          </svg>
-        </div>
-      </div>
+      <div class="section-label">Information architecture</div>
+      <h2 class="display">Three paths, one live map</h2>
+      <p class="body-text">People come to SafeYelli to do one of three things: explore the map, report an incident, or join community work. I gave each one its own path from the homepage.</p>
+      <p class="body-text" style="margin-bottom:0;">All three paths feed the same live map. Every report carries a time and place, so the map can answer &ldquo;at this hour,&rdquo; and every pin comes from someone in the community.</p>
+      <figure class="ia-sitemap-video" id="ia-sitemap-figure">
+        <video
+          id="ia-sitemap-video"
+          src="/safeyelli-site-map.mp4"
+          poster="/safeyelli-site-map-final.jpg"
+          muted
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          disablepictureinpicture
+          width="2000"
+          height="1250"
+          aria-label="SafeYelli site map animation"
+        ></video>
+        <div class="video-click-shield" aria-hidden="true"></div>
+      </figure>
     </div>
   </section>
+
 
   <section id="solution" class="alt">
     <div class="section-inner fade-in solution-wide">
-      <div class="chapter-label outline">Solution</div>
+      <div class="section-label">Solution</div>
       <h2 class="display">A <em>system</em>, not a single screen</h2>
       <p class="lead">SafeYelli connects three loops: <strong>see</strong> what&apos;s happening on the map, <strong>report</strong> so the map stays alive and local, and <strong>act</strong> with flows that support planning and urgency.</p>
       <p class="body-text" style="margin-bottom:40px;">The site is the public face of that system: map-led layout, filters that match how people talk about risk (when, where, what happened), and IA tested so emergency-oriented paths stay discoverable while the rest stays scannable.</p>
 
       <style>
-        .solution-wide { max-width: min(1180px, 100%) !important; }
+        .solution-wide { max-width: min(var(--content-max), 100%) !important; }
         .homepage-feature { display: flex; align-items: flex-start; gap: 14px; }
         .hf-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
         .yellow-dot { background: var(--yellow); }
@@ -2104,7 +2367,7 @@
         .video-annotate-wrap {
           position: relative;
           overflow: hidden;
-          background: var(--surface);
+          background: #fff;
           width: 100%;
           aspect-ratio: 16 / 9;
           max-height: min(82vh, 960px);
@@ -2261,12 +2524,17 @@
             muted
             loop
             playsinline
+            webkit-playsinline
             preload="auto"
+            disablepictureinpicture
+            controlslist="nodownload nofullscreen noremoteplayback"
+            tabindex="-1"
             onerror="this.style.display='none'; document.getElementById('video-placeholder').style.display='flex';"
           ></video>
           <div id="video-placeholder" style="display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:32px; position:absolute; inset:0; background:var(--black);">
             <div style="font-size:14px; font-weight:600; color:rgba(255,255,255,0.9);">Add map walkthrough video</div>
           </div>
+          <div class="video-click-shield" aria-hidden="true"></div>
           <div class="video-annotate-layer" role="group" aria-label="Map walkthrough: hover or focus each pin for more detail">
             <div class="anno-tag anno-center" tabindex="0" role="button" aria-label="1. Bilingual header. English and Kannada so the product matches how the city speaks." style="left: 18%; top: 12%;"><span class="anno-num" aria-hidden="true">1</span><div class="anno-text" aria-hidden="true"><span class="anno-title">Bilingual header</span><span class="anno-detail">English and Kannada so the product matches how the city speaks.</span></div></div>
             <div class="anno-tag anno-center" tabindex="0" role="button" aria-label="2. Hero map. Full-screen map with incident markers and a quick read of the city." style="left: 60%; top: 40%;"><span class="anno-num" aria-hidden="true">2</span><div class="anno-text" aria-hidden="true"><span class="anno-title">Hero map</span><span class="anno-detail">Full-screen map with incident markers and a quick read of the city.</span></div></div>
@@ -2286,18 +2554,22 @@
       <div class="video-annotate-wrap" style="margin-top:20px;">
           <video
             id="reporting-video"
-            src="/safeyelli2.mp4"
+            src="/safeyelli-reporting-recording.mp4"
             autoplay
             muted
             loop
             playsinline
+            webkit-playsinline
             preload="auto"
+            disablepictureinpicture
+            controlslist="nodownload nofullscreen noremoteplayback"
+            tabindex="-1"
             onerror="this.style.display='none';"
           ></video>
+          <div class="video-click-shield" aria-hidden="true"></div>
           <div class="video-annotate-layer" role="group" aria-label="Reporting walkthrough: hover or focus each pin for more detail">
             <div class="anno-tag anno-center" tabindex="0" role="button" aria-label="1. Anonymous reporting. Defaults that lower the social cost of speaking up." style="left: 50%; top: 20%;"><span class="anno-num" aria-hidden="true">1</span><div class="anno-text" aria-hidden="true"><span class="anno-title">Anonymous reporting</span><span class="anno-detail">Defaults that lower the social cost of speaking up.</span></div></div>
             <div class="anno-tag anno-center" tabindex="0" role="button" aria-label="2. Map pin. Place the incident with control over how precise the location is." style="left: 50%; top: 48%;"><span class="anno-num" aria-hidden="true">2</span><div class="anno-text" aria-hidden="true"><span class="anno-title">Map pin</span><span class="anno-detail">Place the incident with control over how precise the location is.</span></div></div>
-            <div class="anno-tag anno-center" tabindex="0" role="button" aria-label="3. Context fields. Type, time, and optional detail so reports stay structured." style="left: 50%; top: 78%;"><span class="anno-num" aria-hidden="true">3</span><div class="anno-text" aria-hidden="true"><span class="anno-title">Context fields</span><span class="anno-detail">Type, time, and optional detail so reports stay structured.</span></div></div>
           </div>
       </div>
 
@@ -2335,19 +2607,21 @@
         <div style="display:flex; flex-direction:column; gap:16px;">
           <div class="solution-media-frame">
             <video
+              id="community-ground-video"
+              src="/safeyelli-community-ground-recording.mp4"
               autoplay
               muted
               loop
               playsinline
+              webkit-playsinline
               preload="auto"
+              disablepictureinpicture
+              controlslist="nodownload nofullscreen noremoteplayback"
+              tabindex="-1"
               style="width:100%; height:auto; display:block; vertical-align:top;"
-              aria-label="Community mapping initiatives, SafeYelli"
-            >
-              <source
-                src="https://dp03rp1jubcqskjz.public.blob.vercel-storage.com/cloudinary-migrate/Screen_Recording_2026-04-22_at_2.05.44_AM_oamdkl.mov"
-                type="video/quicktime"
-              />
-            </video>
+              aria-label="Community mapping initiatives: neighborhood workshops and grassroots mapping"
+            ></video>
+            <div class="video-click-shield" aria-hidden="true"></div>
           </div>
           <div style="background:var(--yellow-light); border-left:3px solid var(--yellow); border-radius:0 10px 10px 0; padding:16px 20px;">
             <span style="font-family:var(--font-sans); font-size:18px; font-weight:600; line-height:1.78; color:var(--dark);">Why it mattered: </span>
@@ -2361,51 +2635,77 @@
   <!-- ─── OUTCOME ─── -->
   <section id="outcome" class="outcome-section" style="border-bottom:none;">
     <div class="section-inner fade-in">
-      <div class="chapter-label yellow">The Result</div>
+      <div class="section-label">Outcome</div>
 
-      <!-- ── Outcome & impact ── -->
-      <h2 class="display">What <em>changed</em></h2>
-      <p class="lead" style="margin-bottom:40px;">Validation showed the mental model stuck: strong task success, faster flows after IA work, and real adoption as proof that temporal, community-first safety tooling was the right bet.</p>
+      <h2 class="display">People understood it without being taught.</h2>
+      <p class="lead" style="margin-bottom:40px;">Usability testing and early use showed the map-first model worked. Three findings stood out.</p>
 
-      <!-- 3 headline stats (no icons) -->
-      <div class="outcome-hero-stats">
-        <div>
-          <div class="outcome-hero-stat-num">~15K</div>
-          <div style="font-family:var(--font-sans);font-size:18px;font-weight:600;color:var(--black);margin-top:8px;line-height:1.35;letter-spacing:-0.01em;">Active Users</div>
-          <div style="font-family:var(--font-sans);font-size:18px;font-weight:400;color:var(--mid);margin-top:4px;line-height:1.78;">Approximate, based on available analytics at time of departure</div>
-        </div>
-        <div>
-          <div class="outcome-hero-stat-num">25K+</div>
-          <div style="font-family:var(--font-sans);font-size:18px;font-weight:600;color:var(--black);margin-top:8px;line-height:1.35;letter-spacing:-0.01em;">Safety Reports</div>
-          <div style="font-family:var(--font-sans);font-size:18px;font-weight:400;color:var(--mid);margin-top:4px;line-height:1.78;">Community contributions visible on the map</div>
-        </div>
-        <div>
-          <div class="outcome-hero-stat-num">10+</div>
-          <div style="font-family:var(--font-sans);font-size:18px;font-weight:600;color:var(--black);margin-top:8px;line-height:1.35;letter-spacing:-0.01em;">Usability Sessions</div>
-          <div style="font-family:var(--font-sans);font-size:18px;font-weight:400;color:var(--mid);margin-top:4px;line-height:1.78;">Informal testing rounds across the design process</div>
-        </div>
-      </div>
-
-      <div style="height:1px;background:var(--border);margin:56px 0;"></div>
-
-      <!-- What we learned from testing (replaces prior percentage bars) -->
       <div class="outcome-metrics-wrap">
         <h3 class="outcome-metrics-heading">What we learned from testing</h3>
-        <ul class="outcome-test-learn-list">
-          <li>Users oriented to the map immediately without instruction.</li>
-          <li>The time-of-day filter was the most-used feature after launch.</li>
-          <li>Anonymous reporting removed the biggest barrier to submission. Participants said they wouldn&apos;t have reported otherwise.</li>
+        <ul class="outcome-learn-stack">
+          <li class="outcome-learn-row">
+            <div class="outcome-learn-mark" aria-hidden="true">
+              <span class="outcome-learn-index">01</span>
+              <span class="outcome-learn-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s-6.5-4.35-6.5-10A6.5 6.5 0 0 1 12 4.5 6.5 6.5 0 0 1 18.5 11c0 5.65-6.5 10-6.5 10z"/>
+                  <circle cx="12" cy="11" r="2.25"/>
+                </svg>
+              </span>
+            </div>
+            <div class="outcome-learn-copy">
+              <h4 class="outcome-learn-title">The map explained itself</h4>
+              <p class="outcome-learn-body">Participants started reading the map right away, with no instructions. A familiar map was the right place to start.</p>
+            </div>
+          </li>
+          <li class="outcome-learn-row">
+            <div class="outcome-learn-mark" aria-hidden="true">
+              <span class="outcome-learn-index">02</span>
+              <span class="outcome-learn-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="8.25"/>
+                  <path d="M12 7.5v4.75l3.25 1.75"/>
+                </svg>
+              </span>
+            </div>
+            <div class="outcome-learn-copy">
+              <h4 class="outcome-learn-title">Time of day mattered most</h4>
+              <p class="outcome-learn-body">The time-of-day filter became the most-used feature after launch. That confirmed our first insight: safety depends on the hour.</p>
+            </div>
+          </li>
+          <li class="outcome-learn-row">
+            <div class="outcome-learn-mark" aria-hidden="true">
+              <span class="outcome-learn-index">03</span>
+              <span class="outcome-learn-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3.75a4 4 0 0 0-4 4v1.5H7.25A2.75 2.75 0 0 0 4.5 12v5.75A2.75 2.75 0 0 0 7.25 20.5h9.5a2.75 2.75 0 0 0 2.75-2.75V12a2.75 2.75 0 0 0-2.75-2.75H16V7.75a4 4 0 0 0-4-4z"/>
+                  <path d="M10 14.25h4"/>
+                </svg>
+              </span>
+            </div>
+            <div class="outcome-learn-copy">
+              <h4 class="outcome-learn-title">Anonymity unlocked reporting</h4>
+              <p class="outcome-learn-body">Anonymous reporting removed the biggest barrier to sharing. Several participants said they wouldn&apos;t have reported otherwise.</p>
+            </div>
+          </li>
         </ul>
       </div>
+    </div>
+  </section>
 
-      <div style="height:1px;background:var(--border);margin:56px 0;"></div>
-
-      <!-- Closing quote + CTA -->
-      <div class="outcome-quote">
-        <span class="hero-panel-label">Reflection</span>
-        <p>The biggest surprise was that community trust didn&apos;t come from the product. It came from showing up in person. The grassroots mapping sessions built credibility that no interface decision could have. That taught me design is only part of the system.</p>
-        <p style="margin-top:1.15rem;">If I started again, I&apos;d define success metrics with the team before launch, not after. Leaving without clear measurement in place meant the product&apos;s real impact was always harder to prove than it deserved to be.</p>
-      </div>
+  <section id="reflection" aria-labelledby="reflection-heading">
+    <div class="section-inner">
+      <div class="section-label" id="reflection-heading">Reflection</div>
+      <ul class="reflection-grid">
+        <li class="reflection-item">
+          <h2 class="reflection-item-title">Trust came from showing up.</h2>
+          <p class="reflection-item-body">The biggest surprise was that community trust didn&apos;t come from the product. It came from showing up in person. The grassroots mapping sessions built credibility that no interface decision could have. That taught me design is only part of the system.</p>
+        </li>
+        <li class="reflection-item">
+          <h2 class="reflection-item-title">Define success before launch.</h2>
+          <p class="reflection-item-body">If I started again, I&apos;d define success metrics with the team before launch, not after. Leaving without clear measurement in place meant the product&apos;s real impact was always harder to prove than it deserved to be.</p>
+        </li>
+      </ul>
 
       <div style="margin-top: 56px; display:flex; align-items:center; gap: 20px;">
         <a href="https://safeyelli.in" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--black);font-family:var(--font-sans);font-size:15px;font-weight:600;padding:16px 28px;border-radius:10px;text-decoration:none;letter-spacing:0.02em;transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 32px rgba(245,197,24,0.25)';" onmouseout="this.style.transform='';this.style.boxShadow='';">
@@ -2415,9 +2715,16 @@
         <span style="font-family:var(--font-sans); font-size:18px; font-weight:400; line-height:1.78; color:var(--muted);">safeyelli.in</span>
       </div>
 
-      <div class="case-study-research-wrap">
+      <div class="case-study-research-wrap" id="want-research">
         <p class="case-study-research-heading">Want to see the research?</p>
-        <a href="/safeyelli-research" target="_parent" rel="noopener" class="case-study-research-cta" aria-label="Open SafeYelli research case study">
+        <a
+          href="/safeyelli-research"
+          target="_top"
+          rel="noopener"
+          class="case-study-research-cta"
+          aria-label="Open SafeYelli research case study"
+          onclick="try{sessionStorage.setItem('portfolioSafeYelliReturnResearch','1')}catch(e){}"
+        >
           <div class="case-study-research-cta-thumb">
             <img src="/safeyelli-research-hero-bottu-map.png" alt="Bottu Map workshop on community mapping for safety research" width="240" height="180" loading="lazy" decoding="async" />
           </div>
@@ -2429,26 +2736,278 @@
         </a>
       </div>
     </div>
-  </section>
+  
+<section class="case-close">
+  <h2 class="case-close-title">This is a small part of the story.</h2>
+  <p class="case-close-body">SafeYelli shaped how I think about trust in a reporting tool. I&apos;d love to walk you through the research, the decisions that didn&apos;t make this page, and what we learned from testing.</p>
+  <a class="case-close-cta" href="mailto:kanishkabalaji2002@gmail.com">Get in touch</a>
+</section>
+</section>
 
 </main>
 
+</div>
+
+
 <script>
-  // ─── HERO VIDEO: loop + autoplay (fallback if browser ignores attribute) ───
+  // ─── Hold-final MP4s: play once when truly visible, then hold ───
   (function () {
-    const v = document.getElementById('hero-case-video');
-    if (!v) return;
-    v.loop = true;
-    v.muted = true;
-    const tryPlay = function () {
-      v.play().catch(function () {});
-    };
-    v.addEventListener('loadeddata', tryPlay);
-    v.addEventListener('ended', function () {
-      v.currentTime = 0;
-      tryPlay();
+    var SPECS = [
+      { videoId: 'framing-nav-video', figureId: 'framing-nav-figure' },
+      { videoId: 'tension-street-video', figureId: 'tension-street-figure' },
+      { videoId: 'ia-sitemap-video', figureId: 'ia-sitemap-figure' }
+    ];
+
+    function isPainted(el) {
+      var node = el;
+      while (node && node.nodeType === 1) {
+        var s = window.getComputedStyle(node);
+        if (s.display === 'none' || s.visibility === 'hidden') return false;
+        if (parseFloat(s.opacity) < 0.05) return false;
+        node = node.parentElement;
+      }
+      var r = el.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      return r.bottom > vh * 0.12 && r.top < vh * 0.88;
+    }
+
+    SPECS.forEach(function (spec) {
+      var video = document.getElementById(spec.videoId);
+      var figure = document.getElementById(spec.figureId);
+      if (!video) return;
+
+      var done = false;
+      var started = false;
+      var target = figure || video;
+
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.controls = false;
+      video.loop = false;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+      video.removeAttribute('controls');
+
+      function finish() {
+        if (done) return;
+        done = true;
+        try { video.pause(); } catch (e) {}
+        if (figure) {
+          figure.classList.remove('is-playing');
+          figure.classList.add('is-done');
+        }
+      }
+
+      function reveal() {
+        if (done || !figure) return;
+        figure.classList.add('is-playing');
+      }
+
+      function tryPlay() {
+        if (done) return;
+        if (!isPainted(target)) return;
+        video.muted = true;
+        var p = video.play();
+        if (p && typeof p.then === 'function') {
+          p.then(function () {
+            started = true;
+            reveal();
+          }).catch(function () {});
+        } else {
+          started = true;
+          reveal();
+        }
+      }
+
+      function startIfReady() {
+        if (done) return;
+        if (!isPainted(target)) return;
+        tryPlay();
+      }
+
+      video.addEventListener('ended', finish);
+      video.addEventListener('playing', function () {
+        started = true;
+        reveal();
+      });
+      video.addEventListener('pause', function () {
+        if (done) return;
+        if (!isPainted(target)) return;
+        if (video.ended) return;
+        tryPlay();
+      });
+
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) startIfReady();
+          });
+        }, { threshold: [0, 0.15, 0.35], rootMargin: '0px 0px -8% 0px' });
+        obs.observe(target);
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!done && !started) startIfReady();
+      }, { passive: true });
+
+      var tries = 0;
+      var poll = setInterval(function () {
+        if (done || started || ++tries > 40) {
+          clearInterval(poll);
+          return;
+        }
+        startIfReady();
+      }, 250);
     });
-    tryPlay();
+  })();
+
+  // ─── Return to research CTA after visiting the research case study ───
+  (function () {
+    var KEY = 'portfolioSafeYelliReturnResearch';
+    var el = document.getElementById('want-research');
+    if (!el) return;
+
+    function shouldScroll() {
+      var hash = '';
+      try {
+        hash = window.location.hash || (window.parent !== window ? window.parent.location.hash : '');
+      } catch (e) {
+        hash = window.location.hash || '';
+      }
+      var flagged = false;
+      try {
+        flagged = sessionStorage.getItem(KEY) === '1';
+        if (flagged) sessionStorage.removeItem(KEY);
+      } catch (e) {}
+      return hash === '#want-research' || flagged;
+    }
+
+    if (!shouldScroll()) return;
+
+    function go() {
+      el.scrollIntoView({ block: 'start', behavior: 'auto' });
+    }
+    if (document.readyState === 'complete') {
+      requestAnimationFrame(go);
+    } else {
+      window.addEventListener('load', function () {
+        requestAnimationFrame(go);
+      });
+    }
+  })();
+
+  // ─── All videos: no controls; shields; keep looping demos playing ───
+  (function () {
+    var HOLD_IDS = {
+      'ia-sitemap-video': true,
+      'framing-nav-video': true,
+      'tension-street-video': true
+    };
+
+    document.querySelectorAll('.video-click-shield').forEach(function (shield) {
+      ['click', 'mousedown', 'mouseup', 'dblclick', 'touchstart', 'touchend', 'contextmenu'].forEach(function (evt) {
+        shield.addEventListener(evt, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }, true);
+      });
+    });
+
+    document.querySelectorAll('video').forEach(function (v) {
+      v.controls = false;
+      v.removeAttribute('controls');
+      v.setAttribute('disablepictureinpicture', '');
+      v.setAttribute('controlslist', 'nodownload nofullscreen noremoteplayback');
+      v.setAttribute('tabindex', '-1');
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+
+      ['click', 'mousedown', 'mouseup', 'dblclick', 'touchstart', 'touchend', 'contextmenu'].forEach(function (evt) {
+        v.addEventListener(evt, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }, true);
+      });
+
+      if (HOLD_IDS[v.id]) return;
+
+      v.addEventListener('pause', function () {
+        if (!v.ended) v.play().catch(function () {});
+      });
+    });
+
+    function keepLooping(video) {
+      if (!video) return;
+      video.loop = true;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.controls = false;
+      video.setAttribute('muted', '');
+      video.setAttribute('autoplay', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+      video.removeAttribute('controls');
+
+      var tryPlay = function () {
+        video.muted = true;
+        video.play().catch(function () {});
+      };
+      video.addEventListener('loadeddata', tryPlay);
+      video.addEventListener('canplay', tryPlay);
+      video.addEventListener('playing', function () {
+        video.muted = true;
+      });
+      video.addEventListener('ended', function () {
+        video.currentTime = 0;
+        tryPlay();
+      });
+      tryPlay();
+
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) tryPlay();
+          });
+        }, { threshold: 0.1 });
+        obs.observe(video);
+      }
+    }
+
+    keepLooping(document.getElementById('hero-case-video'));
+    keepLooping(document.getElementById('safeyelli-video'));
+    keepLooping(document.getElementById('reporting-video'));
+    keepLooping(document.getElementById('community-ground-video'));
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      ['hero-case-video', 'safeyelli-video', 'reporting-video', 'community-ground-video'].forEach(function (id) {
+        var v = document.getElementById(id);
+        if (v) {
+          v.muted = true;
+          v.play().catch(function () {});
+        }
+      });
+    });
+
+    // Kick hero as soon as the iframe document is ready.
+    setTimeout(function () {
+      var hero = document.getElementById('hero-case-video');
+      if (hero) {
+        hero.muted = true;
+        hero.play().catch(function () {});
+      }
+    }, 0);
+    setTimeout(function () {
+      var hero = document.getElementById('hero-case-video');
+      if (hero && hero.paused) {
+        hero.muted = true;
+        hero.play().catch(function () {});
+      }
+    }, 400);
   })();
 
   // ─── ACTIVE SIDEBAR LINK ON SCROLL ───
@@ -2500,66 +3059,14 @@
     animObserver.observe(el);
   });
 
-  // Fade left on step lists and principle lists
-  document.querySelectorAll('.step-item, .principle, .homepage-feature').forEach((el, i) => {
+  // Fade left on step lists and homepage features
+  document.querySelectorAll('.step-item, .homepage-feature').forEach((el, i) => {
     el.classList.add('fade-left');
     el.style.transitionDelay = `${i * 0.07}s`;
     animObserver.observe(el);
   });
 
-  // Scale in chapter labels
-  document.querySelectorAll('.chapter-label').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'scale(0.85) translateY(8px)';
-    el.style.transition = 'opacity 0.4s cubic-bezier(0.34,1.56,0.64,1), transform 0.4s cubic-bezier(0.34,1.56,0.64,1)';
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.style.opacity = '1';
-          e.target.style.transform = 'scale(1) translateY(0)';
-          obs.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    obs.observe(el);
-  });
-
-  // ─── ANIMATED COUNTERS ───
-  function animateCounter(el) {
-    const original = el.textContent.trim();
-    // Match: optional prefix, digits, optional suffix (%, k+, +, s, min, etc)
-    const match = original.match(/^([^0-9]*)([0-9]+(?:\.[0-9]+)?)(.*)$/);
-    if (!match) return;
-    const prefix = match[1];
-    const target = parseFloat(match[2]);
-    const suffix = match[3];
-    const isFloat = match[2].includes('.');
-    const duration = 1600;
-    const start = performance.now();
-    const easeOut = t => 1 - Math.pow(1 - t, 3);
-
-    function tick(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const val = easeOut(progress) * target;
-      el.textContent = prefix + (isFloat ? val.toFixed(1) : Math.round(val)) + suffix;
-      if (progress < 1) requestAnimationFrame(tick);
-      else el.textContent = original; // snap to exact final value
-    }
-    requestAnimationFrame(tick);
-  }
-
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animateCounter(entry.target);
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  document.querySelectorAll('.outcome-num, .finding-pct, .outcome-hero-stat-num').forEach(el => {
-    counterObserver.observe(el);
-  });
+  // Stat numbers stay static (no count-up animation).
 
   // ─── ANIMATED PROGRESS BARS ───
   document.querySelectorAll('.bar-fill').forEach(el => {
