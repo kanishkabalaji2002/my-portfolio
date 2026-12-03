@@ -237,6 +237,17 @@
     overflow: hidden;
   }
 
+  /* Phone: side-by-side layouts (some set inline) stack into one column */
+  @media (max-width: 720px) {
+    [style*="grid-template-columns:1fr 3fr"],
+    [style*="grid-template-columns:1fr 1fr"],
+    [style*="grid-template-columns: 1fr 3fr"],
+    [style*="grid-template-columns: 1fr 1fr"] {
+      grid-template-columns: 1fr !important;
+    }
+    .section-inner, #solution .video-annotate-wrap, #solution .solution-media-frame { max-width: 100%; min-width: 0; }
+  }
+
   #solution .solution-media-frame video {
     display: block;
     width: 100%;
@@ -2091,6 +2102,11 @@
   .case-close .case-close-cta{display:inline-flex;align-items:center;margin-top:20px;padding:12px 22px;border-radius:999px;background:#111110;color:#fff !important;font-family:"General Sans",sans-serif;font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;transition:opacity .15s}
   .case-close .case-close-cta:hover{opacity:.88}
 
+  /* Phone: the top bar comes from case-study-nav.css; this keeps the footer padding */
+  @media (max-width: 960px) {
+    .more-projects { padding: 24px 24px 60px !important; }
+  }
+
   /* Same classes as the Wroteback case study. */
   .case-study .label { font-size: 15px; color: rgba(50, 64, 79, 0.8); }
   .case-study .value { font-size: 15px; color: #32404F; }
@@ -2142,6 +2158,7 @@
     text-decoration: none;
   }
 </style>
+<link rel="stylesheet" href="/case-study-nav.css">
 </head>
 <body>
 
@@ -3162,5 +3179,6 @@
     });
   }, 800);
 </script>
+<script src="/case-study-shared.js"></script>
 </body>
 </html>

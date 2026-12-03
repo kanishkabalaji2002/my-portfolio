@@ -207,6 +207,21 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
   /* #reflection already carries the 60px left offset, so nested blocks must not add their own */
   #reflection > .case-close { margin-left: 0 !important; }
   .case-close { padding-left: 0 !important; padding-right: 0 !important; }
+
+  /* Phone: the desktop 60px indent and 880px column above would push content off the screen */
+  @media (max-width: 960px) {
+    section { padding-left: 24px !important; padding-right: 24px !important; }
+    .inner { max-width: 100% !important; }
+    .ticker-wrap, .bq { margin-left: 0 !important; max-width: 100% !important; }
+    div[style*="gap:80px"] { margin-left: 0 !important; padding: 32px 0 !important; }
+    div[style*="padding:0 48px;"] { padding-left: 24px !important; padding-right: 24px !important; }
+    div[style*="padding:48px 48px 32px"] { padding-left: 24px !important; }
+    .hero-title .line1, .hero-title .line2, .hero-title .line3 { font-size: 40px !important; }
+    div[style*="width:fit-content"] { max-width: 100% !important; }
+    .redesign-tab { padding: 10px 12px !important; flex: 1 1 auto; }
+  }
+
+  /* Phone: the top bar comes from case-study-nav.css */
   div[style*="max-width:1200px"] { max-width: 880px !important; margin-left: 0 !important; margin-right: auto !important; }
   div[style*="padding:0 48px;"] { padding-left: 60px !important; padding-right: 48px !important; }
   div[style*="padding:60px 60px 0"], div[style*="padding:0 60px 80px"] { padding-left: 0 !important; padding-right: 0 !important; }
@@ -236,6 +251,7 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/case-study-nav.css">
 </head>
 <body>
 
@@ -876,5 +892,6 @@ function showVersion(v) {
   videos.forEach(function(v){ v.removeAttribute('autoplay'); obs.observe(v); });
 })();
 </script>
+<script src="/case-study-shared.js"></script>
 </body>
 </html>

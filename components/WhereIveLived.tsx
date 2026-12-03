@@ -19,7 +19,8 @@ const pctY = (lat: number) => ((66 - lat) / 74) * 100;
 const vbX = (lon: number) => (pctX(lon) / 100) * MAP_W;
 const vbY = (lat: number) => (pctY(lat) / 100) * MAP_H;
 
-type LabelSide = "left" | "right" | "top" | "bottom";
+/** "topleft" sits above the pin and extends to its left, for pins close to the right edge of a phone. */
+type LabelSide = "left" | "right" | "top" | "topleft" | "bottom";
 
 type Place = {
   id: string;
@@ -48,7 +49,8 @@ const PLACES: Place[] = [
     line: "Where it started.",
     lat: 13.08,
     lon: 80.27,
-    labelSide: "right",
+    // Above the pin and to its left: a side label runs off the right edge of a phone.
+    labelSide: "topleft",
     small: true,
     hit: "right",
   },
@@ -129,6 +131,7 @@ const LABEL_SIDE_CLASS: Record<LabelSide, string> = {
   left: "right-[calc(50%_+_9px)] top-1/2 -translate-y-1/2",
   right: "left-[calc(50%_+_9px)] top-1/2 -translate-y-1/2",
   top: "bottom-[calc(50%_+_9px)] left-1/2 -translate-x-1/2",
+  topleft: "bottom-[calc(50%_+_9px)] right-4",
   bottom: "top-[calc(50%_+_9px)] left-1/2 -translate-x-1/2",
 };
 

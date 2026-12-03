@@ -805,6 +805,15 @@
   .challenge-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
   .challenge-card p { font-size: 14px; line-height: 1.6; opacity: 0.8; }
 
+  /* Phone: card grids stack into one column instead of three cramped ones */
+  @media (max-width: 720px) {
+    .challenge-grid, .pillar-grid, .glance-grid, .method-cards, .finding-grid, .ds-grid,
+    .flow-grid, .insight-grid, .theme-mini-grid, .research-quadrant-grid, .participant-maps-gallery,
+    .stat-grid, .voice-quotes-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
   /* ─── CALLOUT BOX ─── */
   .callout {
     background: var(--yellow-light);
@@ -2342,7 +2351,17 @@
     font-family: "General Sans", sans-serif !important;
   }
   .case-close .case-close-cta:hover{opacity:.88}
+
+  /* Phone: the top bar comes from case-study-nav.css. The hidden method tooltips are taken out of
+     layout until a dot is tapped, so they no longer make the page scroll sideways. */
+  @media (max-width: 960px) {
+    .rq-tooltip { display: none; }
+    .rq-dot:hover .rq-tooltip,
+    .rq-dot:focus-visible .rq-tooltip,
+    .rq-dot:focus-within .rq-tooltip { display: block; }
+  }
 </style>
+<link rel="stylesheet" href="/case-study-nav.css">
 </head>
 <body>
 
@@ -3237,5 +3256,6 @@
     });
   }, 800);
 </script>
+<script src="/case-study-shared.js"></script>
 </body>
 </html>
