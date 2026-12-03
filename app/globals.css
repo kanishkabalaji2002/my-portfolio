@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-inter), ui-monospace, monospace;
+  --font-sans: "General Sans", ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 html {
@@ -17,10 +17,11 @@ html {
   scroll-padding-top: 4.5rem;
 }
 
-html, body {
+html,
+body {
   background: #ffffff;
   color: var(--foreground);
-  font-family: var(--font-inter), ui-sans-serif, sans-serif;
+  font-family: "General Sans", ui-sans-serif, sans-serif;
   font-weight: 400;
 }
 
@@ -57,8 +58,13 @@ html, body {
 }
 
 @keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
 }
 
 .animate-blink {
@@ -114,19 +120,37 @@ html {
 }
 
 @keyframes tool-pop {
-  0%   { opacity: 0; transform: scale(0.4) rotate(var(--r, 0deg)); }
-  65%  { opacity: 1; transform: scale(1.1) rotate(var(--r, 0deg)); }
-  100% { opacity: 1; transform: scale(1) rotate(var(--r, 0deg)); }
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(var(--r, 0deg));
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.1) rotate(var(--r, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--r, 0deg));
+  }
 }
 
 @keyframes tool-bob {
-  0%, 100% { transform: rotate(var(--r, 0deg)) translateY(0px); }
-  50%       { transform: rotate(var(--r, 0deg)) translateY(-6px); }
+  0%,
+  100% {
+    transform: rotate(var(--r, 0deg)) translateY(0px);
+  }
+  50% {
+    transform: rotate(var(--r, 0deg)) translateY(-6px);
+  }
 }
 
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .animate-marquee {
@@ -245,3 +269,149 @@ html {
   }
 }
 
+/* Mode switch: work cards rise in on a role change (stagger set inline per card) */
+@keyframes mode-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mode-card-in {
+  animation: mode-card-in 450ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-card-in {
+    animation: none;
+  }
+}
+
+/* Role menu (AI greeting), chat pill and chat panel entrances */
+@keyframes role-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.role-menu-in {
+  transform-origin: top center;
+  animation: role-menu-in 300ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes chat-pill-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-pill-in {
+  animation: chat-pill-in 300ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes chat-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chat-panel-in {
+  animation: chat-panel-in 250ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role-menu-in,
+  .chat-pill-in,
+  .chat-panel-in {
+    animation: none;
+  }
+}
+
+/* "Who am I talking to?" dialog: fade in and rise 8px */
+@keyframes role-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.role-dialog[open] {
+  animation: role-rise 350ms ease-out both;
+}
+
+.role-rise {
+  animation: role-rise 300ms ease-out both;
+}
+
+/* Chat bubble text: each word fades in and rises 4px, staggered inline */
+@keyframes role-word {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.role-word {
+  display: inline-block;
+  animation: role-word 260ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role-dialog[open],
+  .role-rise,
+  .role-word {
+    animation: none;
+  }
+}
+
+/* Chat: three pulsing dots while KB is thinking */
+@keyframes chat-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.chat-dot {
+  animation: chat-dot 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-dot {
+    animation: none;
+    opacity: 0.6;
+  }
+}

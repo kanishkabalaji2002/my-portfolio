@@ -287,7 +287,7 @@
     .hero-detail-meta-stack {
       margin-top: 32px;
       padding-top: 32px;
-      border-top: 1px solid var(--border);
+      border-top: none;
       display: flex;
       flex-direction: column;
       align-items: stretch;
@@ -306,11 +306,6 @@
       align-items: start;
     }
 
-    #introduction .hero-meta-cell--spacer {
-      visibility: hidden;
-      pointer-events: none;
-    }
-
     #introduction .hero-platform-footer {
       margin-top: 28px;
     }
@@ -318,7 +313,7 @@
     #introduction .hero-aside-block {
       margin-top: 28px;
       padding-top: 28px;
-      border-top: 1px solid var(--border);
+      border-top: none;
     }
 
     .hero-panel-label {
@@ -332,10 +327,11 @@
     }
 
     .hero-panel-value {
-      font-size: 17px;
+      font-family: "General Sans", sans-serif;
+      font-size: 15px;
       font-weight: 400;
-      color: #3c3c38;
-      line-height: 1.65;
+      color: #333;
+      line-height: 1.5;
     }
 
     #introduction .hero-aside-body {
@@ -796,7 +792,7 @@
       list-style: none;
       margin: 0;
       padding: 0;
-      border-top: 1px solid var(--border);
+      border-top: none;
     }
 
     .problem-step {
@@ -1108,7 +1104,7 @@
       list-style: none;
       margin: 8px 0 0;
       padding: 0;
-      border-top: 1px solid var(--border);
+      border-top: none;
     }
 
     .target-user-profile-row {
@@ -1182,7 +1178,7 @@
       list-style: none;
       margin: 32px 0 0;
       padding: 0;
-      border-top: 1px solid var(--border);
+      border-top: none;
     }
 
     .findings-list .finding {
@@ -1234,7 +1230,7 @@
     .findings-pullquotes {
       margin-top: clamp(40px, 5vw, 52px);
       padding-top: clamp(28px, 4vw, 40px);
-      border-top: 1px solid var(--border);
+      border-top: none;
     }
 
     .findings-pullquotes-label {
@@ -1383,7 +1379,7 @@
     .research-insights {
       margin-top: 56px;
       padding-top: 48px;
-      border-top: 1px solid var(--border);
+      border-top: none;
     }
 
     .research-insights-label {
@@ -1795,7 +1791,7 @@
     .redesign-block + .redesign-block {
       margin-top: 56px;
       padding-top: 48px;
-      border-top: 1px solid var(--border);
+      border-top: none;
     }
 
 
@@ -1813,7 +1809,7 @@
     .reflection-item {
       margin: 0;
       padding: 0;
-      border-top: 1px solid var(--border);
+      border-top: none;
       padding-top: 20px;
     }
 
@@ -3043,9 +3039,6 @@
       #introduction .hero-meta-grid {
         grid-template-columns: 1fr 1fr;
       }
-      #introduction .hero-meta-cell--spacer {
-        display: none;
-      }
       .hero-case-tagline {
         max-width: none;
       }
@@ -3125,7 +3118,6 @@
       .content { padding: 40px 24px 24px; }
       .he-grid { grid-template-columns: 1fr; }
       #introduction .hero-meta-grid { grid-template-columns: 1fr; }
-      #introduction .hero-meta-cell--spacer { display: none; }
       .method-row {
         grid-template-columns: 1fr;
       }
@@ -3202,10 +3194,45 @@
   .case-close{max-width:880px;margin:56px 0 0;padding:0;border:none;box-sizing:border-box}
   .case-close .case-close-title{font-family:"DM Serif Display",serif !important;font-size:28px !important;line-height:1.2 !important;letter-spacing:-.02em !important;font-weight:400 !important;color:#1a1a18 !important;margin:0 0 12px !important}
   .case-close .case-close-body{font-family:"General Sans",sans-serif !important;font-size:15px !important;line-height:1.5 !important;font-weight:400 !important;color:rgba(50,64,79,.8) !important;margin:0 !important}
-  .case-close .case-close-cta{display:inline-flex;align-items:center;margin-top:20px;padding:12px 22px;border-radius:999px;background:#32404F;color:#fff !important;font-family:"General Sans",sans-serif;font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;transition:opacity .15s}
+  .case-close .case-close-cta{display:inline-flex;align-items:center;margin-top:20px;padding:12px 22px;border-radius:999px;background:#111110;color:#fff !important;font-family:"General Sans",sans-serif;font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;transition:opacity .15s}
   .case-close .case-close-cta:hover{opacity:.88}
+
+  /* What I did bullets match the meta values: General Sans, 15px, 1.5 line height, #333. */
+  #introduction .hero-aside-list li {
+    font-family: "General Sans", sans-serif !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    color: #333 !important;
+  }
+  #introduction .hero-aside-list li::before {
+    top: 0.8em;
+  }
+
+  /* Mono index and labels: side nav, ← Back, section eyebrows, and the My role / What I did labels.
+     Same spec as the Wroteback case study: Geist Mono, 13px, uppercase, 0.08em tracking, #8A8A8A. */
+  .main .hero-panel-label,
+  .main .section-label,
+  .sidebar .sidebar-back,
+  .sidebar .sidebar-nav-links a {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8A8A8A;
+  }
+  .sidebar .sidebar-back:hover,
+  .sidebar .sidebar-nav-links a:hover {
+    color: #111110;
+  }
+  .sidebar .sidebar-nav-links a.active {
+    color: #111110;
+    font-weight: 600;
+  }
 </style>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
 </head>
 <body>
@@ -3260,24 +3287,23 @@
               <div class="hero-meta-grid">
                 <div class="hero-meta-cell">
                   <span class="hero-panel-label">My role</span>
-                  <div class="hero-panel-value">UX designer and researcher</div>
+                  <div class="hero-panel-value value">UX designer and researcher</div>
                 </div>
                 <div class="hero-meta-cell">
                   <span class="hero-panel-label">Timeline</span>
-                  <div class="hero-panel-value">Jan – Aug 2026</div>
+                  <div class="hero-panel-value value">Jan – Aug 2026</div>
                 </div>
                 <div class="hero-meta-cell">
                   <span class="hero-panel-label">Team</span>
-                  <div class="hero-panel-value">UW: 2 designers, 2 researchers · Copart: 1 senior designer, 1 product manager</div>
+                  <div class="hero-panel-value value">UW: 2 designers, 2 researchers · Copart: 1 senior designer, 1 product manager</div>
                 </div>
-                <div class="hero-meta-cell hero-meta-cell--spacer" aria-hidden="true"></div>
                 <div class="hero-meta-cell">
                   <span class="hero-panel-label">Client</span>
-                  <div class="hero-panel-value">Copart, through the UW MHCID capstone</div>
+                  <div class="hero-panel-value value">Copart, through the UW MHCID capstone</div>
                 </div>
                 <div class="hero-meta-cell">
                   <span class="hero-panel-label">Platform</span>
-                  <div class="hero-panel-value">Responsive web</div>
+                  <div class="hero-panel-value value">Responsive web</div>
                 </div>
               </div>
             </div>

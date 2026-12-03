@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { Inter } from "next/font/google";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { caseSerif } from "@/lib/fonts";
+import { caseSerif, monoFont } from "@/lib/fonts";
 import { publicBlobVideo } from "@/lib/publicBlobVideos";
 import { projectsForLens } from "@/lib/portfolioLens";
+import { ROLE_ORDER, type ViewKey } from "@/content/modes";
+import { useMode } from "@/components/ModeContext";
 import ScoutCardVideo from "@/components/ScoutCardVideo";
 import {
   SpotlightImagePlaceholder,
@@ -32,12 +33,6 @@ interface Project {
   tags?: string[];
   mediaBg?: string;
 }
-
-
-const cardFont = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 
 const SAFEYELLI_WORK_CARD_MP4 = "/safeyelli-work-card-recording.mp4";
@@ -279,8 +274,29 @@ function ProjectMedia({ project }: { project: Project }) {
   );
 }
 
+type WorkItem = { project: Project; tagline?: string };
+
+/** Human view: the Product lens. Role views: the role's lead cards in order, then the rest of Product. */
+function itemsForView(view: ViewKey): WorkItem[] {
+  const productOrder = projectsForLens(projects, "product");
+  if (view === "human") return productOrder.map((project) => ({ project }));
+
+  const byId = new Map(projects.map((p) => [p.id, p] as const));
+  const lead: WorkItem[] = [];
+  for (const { id, tagline } of ROLE_ORDER[view]) {
+    const project = byId.get(id);
+    if (project) lead.push({ project, tagline });
+  }
+  const leadIds = new Set(lead.map((item) => item.project.id));
+  const rest = productOrder
+    .filter((project) => !leadIds.has(project.id))
+    .map((project) => ({ project }));
+  return [...lead, ...rest];
+}
+
 export default function Projects() {
-  const visibleProjects = useMemo(() => projectsForLens(projects, "product"), []);
+  const { activeView, changeCount } = useMode();
+  const items = useMemo(() => itemsForView(activeView), [activeView]);
 
   return (
     <section
@@ -291,10 +307,10 @@ export default function Projects() {
       <div className="mx-auto w-full max-w-7xl px-0 sm:px-4 md:px-8 lg:px-12">
         <div className="w-full max-w-[1200px]">
           <div
-            className={`relative z-0 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 md:gap-6 ${cardFont.className}`}
+            className="relative z-0 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 md:gap-6"
             style={{ isolation: "isolate" }}
           >
-            {visibleProjects.map((project) => {
+            {items.map(({ project, tagline }, index) => {
               const card = (
                 <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-300 ease-out group-hover:shadow-[0_10px_32px_rgba(0,0,0,0.1)]">
                   <ProjectMedia project={project} />
@@ -307,13 +323,20 @@ export default function Projects() {
                         {project.shortTitle}
                       </h3>
                       {project.date ? (
-                        <p className="[font-family:'General_Sans',ui-sans-serif,sans-serif] shrink-0 whitespace-nowrap text-[13px] font-medium tracking-wide text-gray-500">
+                        <p
+                          className="shrink-0 whitespace-nowrap text-[13px] font-normal uppercase"
+                          style={{
+                            fontFamily: monoFont.style.fontFamily,
+                            letterSpacing: "0.08em",
+                            color: "#8A8A8A",
+                          }}
+                        >
                           {project.date}
                         </p>
                       ) : null}
                     </div>
                     <p className="[font-family:'General_Sans',ui-sans-serif,sans-serif] mt-2 text-[15px] leading-relaxed text-gray-600 sm:text-base">
-                      {project.description}
+                      {tagline ?? project.description}
                     </p>
                   </div>
                 </article>
@@ -329,10 +352,13 @@ export default function Projects() {
 
               return (
                 <Link
-                  key={project.id}
+                  key={`${changeCount}-${project.id}`}
                   href={project.link}
-                  className="group block"
-                  style={{ textDecoration: "none" }}
+                  className={`group block${changeCount > 0 ? " mode-card-in" : ""}`}
+                  style={{
+                    textDecoration: "none",
+                    ...(changeCount > 0 ? { animationDelay: `${index * 60}ms` } : {}),
+                  }}
                   {...(project.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   aria-label={`Open ${project.shortTitle} case study`}
                 >

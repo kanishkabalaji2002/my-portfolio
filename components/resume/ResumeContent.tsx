@@ -1,13 +1,8 @@
 import Image from "next/image";
-import { DM_Serif_Display } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { caseSerif, monoFont } from "@/lib/fonts";
 import { RESUME_PDF_URL } from "@/lib/resumeUrl";
-
-const resumeSerif = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: "400",
-});
 
 /** General Sans (loaded in app/layout.tsx), the body face used in the Wroteback case study */
 const resumeSans = "[font-family:'General_Sans',ui-sans-serif,sans-serif]";
@@ -112,7 +107,8 @@ function ExternalLinkIcon() {
 function SectionHeading({ children }: { children: ReactNode }) {
   return (
     <h2
-      className={`${resumeSerif.className} mb-4 text-[28px] font-normal leading-[1.2] tracking-[-0.02em] text-gray-900`}
+      className={`${caseSerif.className} mb-4 text-[1.25rem] font-normal tracking-tight text-gray-950 sm:text-[1.4rem]`}
+      style={{ letterSpacing: "-0.02em" }}
     >
       {children}
     </h2>
@@ -135,21 +131,31 @@ function ResumeRow({
   date: string;
 }) {
   return (
-    <li className="flex items-center gap-4 py-3 sm:gap-8 sm:py-3.5">
-      <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-md bg-gray-100">
+    <li className="col-span-4 grid grid-cols-subgrid items-center py-3 sm:py-3.5">
+      <div className="relative h-8 w-8 overflow-hidden rounded-md bg-gray-100">
         <Image src={logo} alt={alt} fill className="object-cover" sizes="32px" />
       </div>
       <a
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="group inline-flex w-[9.5rem] shrink-0 items-center gap-1.5 text-left text-[15px] font-medium text-gray-900 transition-colors hover:text-gray-600 sm:w-[11rem]"
+        className="group flex min-w-0 items-center gap-1.5 text-left text-[15px] font-medium text-[#111] transition-colors hover:text-gray-600 [font-family:'General_Sans',ui-sans-serif,sans-serif]"
       >
         <span className="truncate">{name}</span>
         <ExternalLinkIcon />
       </a>
-      <p className="min-w-0 flex-1 text-left text-[15px] text-gray-700">{detail}</p>
-      <p className="ml-auto w-[5.5rem] shrink-0 text-right text-sm text-gray-400 tabular-nums sm:w-[6.5rem] sm:text-[15px]">{date}</p>
+      <p
+        className="min-w-0 text-left text-[15px] text-[#8A8A8A] sm:whitespace-nowrap"
+        style={{ fontFamily: monoFont.style.fontFamily }}
+      >
+        {detail}
+      </p>
+      <p
+        className="text-right text-sm tabular-nums text-[#8A8A8A] sm:text-[15px]"
+        style={{ fontFamily: monoFont.style.fontFamily }}
+      >
+        {date}
+      </p>
     </li>
   );
 }
@@ -200,16 +206,12 @@ export function ResumeContent() {
                 people&apos;s trust.
               </p>
               <p className={bodyClass}>
-                As a designer, I get energy from the messy middle, where user research meets interaction decisions and
-                systems start to make sense. I care about products that feel considered, not just functional. Lately
-                I&apos;ve been deep in AI-driven workflows, thinking about how to make complex systems feel legible and
-                human.
+                I get energy from the messy middle, where research meets interaction decisions and systems start to
+                make sense. Lately I&apos;ve been deep in AI workflows, making complex systems feel legible and human.
               </p>
               <p className={bodyClass}>
-                Outside of design, I&apos;m a committed homebody who steps outside the moment Seattle decides to be
-                sunny. I chase sunsets, walk new neighborhoods, rewatch This Is Us for the fifth time, and spend race
-                weekends rooting for Red Bull. I grew up in Bangalore, studied design there, and followed curiosity all
-                the way to the Pacific Northwest.
+                Outside of design, I chase sunsets, walk new neighborhoods and spend race weekends rooting for Red
+                Bull. I grew up in Chennai and Bangalore, followed curiosity to Seattle, and now I&apos;m in New York.
               </p>
               <p className={bodyClass}>
                 I&apos;m open to full-time roles. If you&apos;re hiring, reach out on{" "}
@@ -242,7 +244,7 @@ export function ResumeContent() {
 
               <section className="pt-2">
                 <SectionHeading>Work Experience</SectionHeading>
-                <ul>
+                <ul className="grid grid-cols-[2rem_minmax(0,9.5rem)_minmax(0,1fr)_5.5rem] gap-x-4 sm:grid-cols-[2rem_minmax(16.5rem,max-content)_minmax(max-content,1fr)_6.5rem] sm:gap-x-8">
                   {WORK.map((job) => (
                     <ResumeRow
                       key={job.name}
@@ -259,7 +261,7 @@ export function ResumeContent() {
 
               <section className="pt-2">
                 <SectionHeading>Education</SectionHeading>
-                <ul>
+                <ul className="grid grid-cols-[2rem_minmax(0,9.5rem)_minmax(0,1fr)_5.5rem] gap-x-4 sm:grid-cols-[2rem_minmax(16.5rem,max-content)_minmax(max-content,1fr)_6.5rem] sm:gap-x-8">
                   {EDUCATION.map((edu) => (
                     <ResumeRow
                       key={edu.name}

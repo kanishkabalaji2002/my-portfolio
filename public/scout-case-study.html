@@ -6,8 +6,8 @@
 <title>Scout: Competitive UX Intelligence · Kanishka Balaji</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <script defer src="https://cdn.jsdelivr.net/npm/@mux/mux-player@2/dist/mux-player.js"></script>
 <style>
@@ -26,7 +26,7 @@
   --surface-soft:#fafafa;
   --white:#fff;
   --sidebar-w:260px;
-  --font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font:"General Sans",sans-serif;
   --nav-scroll-gap:20px;
 }
 html{
@@ -62,8 +62,8 @@ main section[id]{scroll-margin-top:var(--nav-scroll-gap)}
 }
 .sidebar-back:hover{color:var(--ink)}
 .sidebar-nav-links{
-  flex:1;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:6px;
-  width:100%;min-height:0;padding:12px 0;
+  flex:1;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;
+  width:100%;min-height:0;padding:20px 0 28px;overflow-y:auto;
 }
 .sidebar-nav-links a{
   font-family:var(--font);font-size:16px;font-weight:400;color:#aaa;text-decoration:none;padding:8px 0;
@@ -108,7 +108,7 @@ main section[id]{scroll-margin-top:var(--nav-scroll-gap)}
 main{max-width:none;width:100%;margin:0;padding:48px 52px 48px;min-width:0;flex:1 1 auto}
 
 .section-eyebrow{font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin-bottom:12px}
-.story-section{margin-top:56px;padding-top:48px;border-top:1px solid var(--border-hair)}
+.story-section{margin-top:56px;padding-top:48px;border-top: none}
 .story-section:first-of-type{margin-top:0;padding-top:0;border-top:none}
 .story-head{max-width:720px;margin-bottom:24px}
 .story-title{font-family:var(--font);font-size:clamp(22px,3vw,28px);font-weight:600;letter-spacing:-.03em;color:var(--ink);line-height:1.15;margin-bottom:12px}
@@ -508,9 +508,6 @@ main strong,
 main b{font-weight:600 !important;font-family:inherit !important}
 main .outcome-tile strong{font-family:"General Sans",sans-serif !important}
 main .outcome-tile span{font-family:"General Sans",sans-serif !important;font-size:15px !important;line-height:1.5 !important}
-main .section-eyebrow,
-main .intro-eyebrow,
-main .gap-table-caption,
 main .pill-row span,
 main .task-constraints,
 main .store-link{font-family:"General Sans",sans-serif !important}
@@ -541,8 +538,38 @@ main .action-media-embed video{max-width:100% !important}
   .case-close{max-width:880px;margin:56px 0 0;padding:0;border:none;box-sizing:border-box}
   .case-close .case-close-title{font-family:"DM Serif Display",serif !important;font-size:28px !important;line-height:1.2 !important;letter-spacing:-.02em !important;font-weight:400 !important;color:#1a1a18 !important;margin:0 0 12px !important}
   .case-close .case-close-body{font-family:"General Sans",sans-serif !important;font-size:15px !important;line-height:1.5 !important;font-weight:400 !important;color:rgba(50,64,79,.8) !important;margin:0 !important}
-  .case-close .case-close-cta{display:inline-flex;align-items:center;margin-top:20px;padding:12px 22px;border-radius:999px;background:#32404F;color:#fff !important;font-family:"General Sans",sans-serif;font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;transition:opacity .15s}
+  .case-close .case-close-cta{display:inline-flex;align-items:center;margin-top:20px;padding:12px 22px;border-radius:999px;background:#111110;color:#fff !important;font-family:"General Sans",sans-serif;font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;transition:opacity .15s}
   .case-close .case-close-cta:hover{opacity:.88}
+
+/* Same classes as the Wroteback case study. */
+.case-study .label { font-size: 15px; color: rgba(50, 64, 79, 0.8); }
+.case-study .value { font-size: 15px; color: #32404F; }
+.case-study .hero-panel-value { font-family: "General Sans", sans-serif; color: #2a2a27; }
+
+/* Mono index and labels: side nav, ← Back, section eyebrows, and the role label.
+   Same spec everywhere: Geist Mono, 13px, uppercase, 0.08em tracking, #8A8A8A. */
+.case-study .hero-panel-label.label,
+.case-study .section-label,
+.sidebar .sidebar-back,
+.sidebar .sidebar-toggle,
+.sidebar .sidebar-nav-links a {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8A8A8A;
+}
+.sidebar .sidebar-back:hover,
+.sidebar .sidebar-nav-links a:hover { color: #111110; }
+.sidebar .sidebar-nav-links a.active,
+.sidebar .sidebar-nav-links a.newly-active {
+  color: #111110;
+  font-weight: 600;
+  background: none;
+  text-decoration: none;
+}
 </style>
 </head>
 <body>
@@ -569,7 +596,7 @@ main .action-media-embed video{max-width:100% !important}
   </div>
 </nav>
 
-<main>
+<main class="case-study">
   <section id="intro" class="intro story-section">
     <div class="intro-hero-wrap" id="scout-hero-wrap">
       <video
@@ -599,7 +626,6 @@ main .action-media-embed video{max-width:100% !important}
         </div>
       </div>
     </div>
-    <p class="intro-eyebrow">Case study</p>
     <h1>Scout: competitive UX intelligence in your browser</h1>
     <p class="intro-deck"><strong>A tool that makes competitive analysis as fast as opening a new tab.</strong> Scout is a Chrome extension that reframes &ldquo;what&rsquo;s broken&rdquo; into <strong>what you can learn</strong> from any competitor site, with Gemini-powered insights, on-page annotations, and a report you could hand to a client.</p>
 
@@ -627,8 +653,8 @@ main .action-media-embed video{max-width:100% !important}
 
     <div class="intro-foot">
       <div>
-        <h2>My role</h2>
-        <p><strong>Product designer and developer:</strong> positioning, UX writing, UI, extension architecture, Gemini integration, annotations, tooltips, and PNG report export.</p>
+        <h2 class="hero-panel-label label">My role</h2>
+        <p class="hero-panel-value value"><strong>Product designer and developer:</strong> positioning, UX writing, UI, extension architecture, Gemini integration, annotations, tooltips, and PNG report export.</p>
         <a class="store-link" href="https://chrome.google.com/webstore/detail/ecmkeokcmiflgkfnnhbcmcklmdobkila" target="_blank" rel="noopener noreferrer">Get Scout on the Chrome Web Store →</a>
         <p class="intro-chrome-callout">5-star Chrome Web Store review within hours of launch -- the first external user called it &lsquo;incredibly useful for anyone involved in product, UX, or competitive analysis.&rsquo;</p>
       </div>
@@ -637,7 +663,7 @@ main .action-media-embed video{max-width:100% !important}
 
   <section id="origin" class="story-section">
     <header class="story-head">
-      <p class="section-eyebrow">Origin</p>
+      <p class="section-eyebrow section-label">Origin</p>
       <h2 class="story-title">Why I built it</h2>
       <p class="story-lead">I wanted a Chrome extension for three reasons: I wanted a piece of work that lived outside slides and demos, I wanted to learn how to ship something real, and, most importantly, I wanted a tool like this to exist.</p>
     </header>
@@ -648,13 +674,13 @@ main .action-media-embed video{max-width:100% !important}
 
   <section id="process" class="story-section">
     <header class="story-head">
-      <p class="section-eyebrow">Process</p>
+      <p class="section-eyebrow section-label">Process</p>
       <h2 class="story-title">How Scout came together</h2>
     </header>
 
     <div id="situation" class="process-block">
     <header class="story-head">
-      <p class="section-eyebrow">Situation</p>
+      <p class="section-eyebrow section-label">Situation</p>
       <h3 class="story-subtitle">Competitive analysis is broken for designers</h3>
       <p class="story-lead"><strong>61% of UX professionals</strong> do competitive analysis on every project. Yet the process hasn&rsquo;t changed in years. Open a competitor&rsquo;s website, take notes in Figma, screenshot elements, write up observations. Repeat for every page, every competitor.</p>
     </header>
@@ -663,7 +689,7 @@ main .action-media-embed video{max-width:100% !important}
       <p>None of them tell a designer what a competitor is optimizing for, where users are likely dropping off, or what strategic patterns they&rsquo;re using.</p>
     </div>
 
-    <p class="gap-table-caption">Gap analysis comparison</p>
+    <p class="gap-table-caption section-label">Gap analysis comparison</p>
     <div class="table-scroll" role="region" aria-label="Gap analysis comparison table">
       <table class="gap-table">
         <thead>
@@ -706,7 +732,7 @@ main .action-media-embed video{max-width:100% !important}
 
     <div id="task" class="process-block">
     <header class="story-head">
-      <p class="section-eyebrow">Task</p>
+      <p class="section-eyebrow section-label">Task</p>
       <h3 class="story-subtitle">One click. Any website. Full competitive brief.</h3>
       <p class="story-lead">Design and build a competitive UX intelligence tool that gives any designer a structured analysis of any competitor&rsquo;s website in one click. No setup. No account. Free.</p>
     </header>
@@ -726,7 +752,7 @@ main .action-media-embed video{max-width:100% !important}
 
     <div id="action" class="process-block">
     <header class="story-head">
-      <p class="section-eyebrow">Action</p>
+      <p class="section-eyebrow section-label">Action</p>
       <h3 class="story-subtitle">Six decisions that shaped the product</h3>
     </header>
     <article class="action-decision-block action-decision-block--media-xl" aria-labelledby="action-decision-1-title">
@@ -814,7 +840,7 @@ main .action-media-embed video{max-width:100% !important}
 
   <section id="challenges" class="story-section">
     <header class="story-head">
-      <p class="section-eyebrow">Build</p>
+      <p class="section-eyebrow section-label">Build</p>
       <h2 class="story-title">The hard parts</h2>
       <p class="story-lead">The hardest part wasn&rsquo;t any single thing: it was all of it at once.</p>
     </header>
@@ -827,7 +853,7 @@ main .action-media-embed video{max-width:100% !important}
 
   <section id="product" class="story-section">
     <header class="story-head">
-      <p class="section-eyebrow">What Scout does</p>
+      <p class="section-eyebrow section-label">What Scout does</p>
       <h2 class="story-title">One click on any site</h2>
       <p class="story-lead">Everything runs locally in the extension workflow (analysis, overlay, export), with no account and no API key for the user.</p>
     </header>
@@ -856,7 +882,7 @@ main .action-media-embed video{max-width:100% !important}
 
   <section id="reviews" class="story-section">
     <header class="story-head">
-      <p class="section-eyebrow">Reviews</p>
+      <p class="section-eyebrow section-label">Reviews</p>
       <h2 class="story-title">Within a couple hours of launch</h2>
       <p class="reviews-meta">Three people had tried it. One of the reviews in the Chrome Web Store said this. They gave it five stars.</p>
     </header>
@@ -886,7 +912,7 @@ main .action-media-embed video{max-width:100% !important}
 
   <section id="reflection" class="story-section">
     <header class="story-head">
-      <p class="section-eyebrow">Reflection</p>
+      <p class="section-eyebrow section-label">Reflection</p>
       <h2 class="story-title">After shipping</h2>
       <p class="story-lead">You don&rsquo;t really know a thing until it&rsquo;s out in the world, not in a deck, but in someone&rsquo;s browser with a store listing behind it.</p>
     </header>

@@ -1,11 +1,6 @@
-import { DM_Serif_Display } from "next/font/google";
 import { AboutIpod } from "@/components/about/AboutIpod";
 import { AboutPhotobooth } from "@/components/about/AboutPhotobooth";
-
-const caseSerif = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: "400",
-});
+import { caseSerif } from "@/lib/fonts";
 
 /** General Sans (loaded in app/layout.tsx), the body face used across the case studies */
 const labSans = "[font-family:'General_Sans',ui-sans-serif,sans-serif]";

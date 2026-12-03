@@ -1,14 +1,9 @@
 "use client";
 
-import { DM_Serif_Display } from "next/font/google";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { caseSerif } from "@/lib/fonts";
 import "./about-cursor-hero.css";
-
-const caseSerif = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: "400",
-});
 
 /** General Sans (loaded in app/layout.tsx), the body face used across the case studies */
 const generalSans = "[font-family:'General_Sans',ui-sans-serif,sans-serif]";
@@ -609,7 +604,7 @@ export function CursorHero() {
           designer. researcher. slightly obsessed with food.
         </p>
         <p
-          className="mb-4 font-normal text-[#666]"
+          className="font-normal text-[#666]"
           style={{
             fontSize: "clamp(14px, 1.6vw, 19px)",
             fontWeight: 400,
@@ -618,19 +613,6 @@ export function CursorHero() {
         >
           I design the way I eat: curiously, experimentally, always looking for
           the next interesting thing.
-        </p>
-        <p
-          className="font-normal text-[#888]"
-          style={{
-            fontSize: "clamp(13px, 1.4vw, 17px)",
-            fontWeight: 400,
-            lineHeight: 1.7,
-          }}
-        >
-          I believe the best design comes from genuine curiosity. I&apos;ve spent years learning how
-          people think, what they need, and where products quietly fail them. Every project starts
-          with a question and ends with something that feels obvious in hindsight, like it
-          couldn&apos;t have been any other way.
         </p>
       </div>
 

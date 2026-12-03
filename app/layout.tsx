@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import Script from "next/script";
+import { monoFont } from "@/lib/fonts";
+import { ModeProvider } from "@/components/ModeContext";
+import RoleDialog from "@/components/RoleDialog";
+import AskWidget from "@/components/AskWidget";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -27,7 +24,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`h-full antialiased ${inter.variable}`}>
+    <html lang="en" className={`h-full antialiased ${monoFont.variable}`}>
       <head>
         {/* General Sans: case study body font (same source as the case studies) */}
         <link
@@ -40,7 +37,11 @@ export default function RootLayout({
           src="https://w.soundcloud.com/player/api.js"
           strategy="beforeInteractive"
         />
-        {children}
+        <ModeProvider>
+          {children}
+          <RoleDialog />
+          <AskWidget />
+        </ModeProvider>
       </body>
     </html>
   );

@@ -7,7 +7,7 @@
 }
 
 .about-photobooth-root {
-  font-family: var(--font-photo-ui), "Inter", sans-serif;
+  font-family: "General Sans", ui-sans-serif, sans-serif;
 }
 
 .about-photobooth-root .booth-machine {
@@ -32,7 +32,7 @@
   justify-content: space-between;
 }
 .about-photobooth-root .booth-brand {
-  font-family: var(--font-photo-ui), "Inter", sans-serif;
+  font-family: "General Sans", ui-sans-serif, sans-serif;
   font-size: 1.35rem;
   color: white;
   letter-spacing: 0.05em;
@@ -193,7 +193,7 @@
   opacity: 1;
 }
 .about-photobooth-root .countdown-num {
-  font-family: var(--font-photo-ui), "Inter", sans-serif;
+  font-family: "General Sans", ui-sans-serif, sans-serif;
   font-size: 10rem;
   color: white;
   text-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
@@ -320,7 +320,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-photo-ui), "Inter", sans-serif;
+  font-family: "General Sans", ui-sans-serif, sans-serif;
   font-size: 1.4rem;
   color: #aaa;
 }
@@ -403,7 +403,7 @@
   border: none;
   border-radius: 50px;
   color: white;
-  font-family: var(--font-photo-ui), "Inter", sans-serif;
+  font-family: "General Sans", ui-sans-serif, sans-serif;
   font-size: 1.05rem;
   letter-spacing: 0.1em;
   cursor: pointer;

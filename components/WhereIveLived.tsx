@@ -8,7 +8,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { caseSerif } from "@/lib/fonts";
+import { caseSerif, monoFont } from "@/lib/fonts";
 
 /** world-dots.svg is an equirectangular map: lon -142..106, lat 66..-8, viewBox 1160 x 346. */
 const MAP_W = 1160;
@@ -219,9 +219,12 @@ export default function WhereIveLived({ children }: WhereIveLivedProps) {
           <h2 className={`${caseSerif.className} text-[clamp(1.25rem,3vw,1.875rem)] font-normal leading-[1.15] tracking-[-0.02em] text-gray-900`}>
             Next stop: your team?
           </h2>
-          <p className="shrink-0 whitespace-nowrap text-xs tabular-nums text-gray-500 sm:text-sm">
+          <p
+            className="shrink-0 whitespace-nowrap text-xs tabular-nums text-[#8A8A8A] sm:text-sm"
+            style={{ fontFamily: monoFont.style.fontFamily }}
+          >
             <span>New York</span>
-            {nyTime ? <span className="ml-2 font-medium text-gray-900">{nyTime}</span> : null}
+            {nyTime ? <span className="ml-2 font-bold text-[#111110]">{nyTime}</span> : null}
           </p>
         </div>
         <p className="mt-2 text-base leading-relaxed text-gray-500">

@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet"><style>
   .case-study { color: #32404F; }
 
@@ -294,7 +295,7 @@
     min-width: 0;
     margin-top: 36px;
     padding-top: 36px;
-    border-top: 1px solid var(--border);
+    border-top: none;
   }
 
   #hero .hero-aside-list {
@@ -308,10 +309,10 @@
 
   #hero .hero-aside-list li {
     font-family: var(--font-inter);
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 400;
-    line-height: 1.72;
-    color: #4a4a46;
+    line-height: 1.65;
+    color: #2a2a27;
     padding-left: 1.05em;
     position: relative;
   }
@@ -320,7 +321,7 @@
     content: '';
     position: absolute;
     left: 0;
-    top: 0.55em;
+    top: 0.8em;
     width: 5px;
     height: 5px;
     border-radius: 50%;
@@ -337,7 +338,7 @@
   #hero .hero-aside-block {
     margin-top: 28px;
     padding-top: 28px;
-    border-top: 1px solid var(--border);
+    border-top: none;
   }
 
   #hero .hero-meta-grid {
@@ -427,7 +428,7 @@
   #hero .hero-glance {
     margin-top: 40px;
     padding-top: 40px;
-    border-top: 1px solid var(--border);
+    border-top: none;
   }
 
   #hero .hero-glance .section-label {
@@ -699,14 +700,14 @@
     margin-top: 14px;
   }
 
-  /* Closing button, same shape as the Google Pay case study button, in Wroteback's slate */
+  /* Closing button, same shape as the Google Pay case study button, in black */
   .case-study .reflection-cta {
     display: inline-flex;
     align-items: center;
     margin-top: 20px;
     padding: 12px 22px;
     border-radius: 999px;
-    background: #32404F;
+    background: #111110;
     color: #ffffff;
     font-family: "General Sans", sans-serif;
     font-size: 15px;
@@ -813,7 +814,7 @@
   .overview-problem {
     margin-top: 40px;
     padding-top: 28px;
-    border-top: 1px solid var(--border);
+    border-top: none;
   }
 
   .overview-problem h3 {
@@ -832,22 +833,46 @@
   }
 
   .case-study #hero .hero-aside-list li {
-    color: #3c3c38;
+    color: #2a2a27;
   }
 
   .case-study .hero-panel-value {
     color: #2a2a27;
   }
 
-  /* One UI face across nav and supporting text (headings stay DM Serif) */
-  body .sidebar-back,
-  body .sidebar-nav-links a,
-  .case-study .section-label,
-  .case-study .hero-panel-label,
+  /* General Sans for supporting text (headings stay DM Serif; labels and nav are mono, see below) */
   .case-study .hero-panel-value,
   .case-study .site-link-hero,
   .case-study #hero .hero-aside-list li {
     font-family: "General Sans", sans-serif;
+  }
+
+  /* Mono index and labels: side nav, ← Back, section eyebrows, and the MY ROLE / WHAT I DID labels.
+     Same spec everywhere: Geist Mono, 13px, uppercase, 0.08em tracking, #8A8A8A. */
+  .case-study .hero-panel-label.label,
+  .case-study .section-label,
+  .sidebar .sidebar-back,
+  .sidebar .sidebar-nav-links a {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8A8A8A;
+  }
+
+  /* Side nav: the section you're in goes dark and bold */
+  .sidebar .sidebar-back:hover,
+  .sidebar .sidebar-nav-links a:hover {
+    color: #111110;
+  }
+  .sidebar .sidebar-nav-links a.active,
+  .sidebar .sidebar-nav-links a.newly-active {
+    color: #111110;
+    font-weight: 600;
+    background: none;
+    text-decoration: none;
   }
 
   @media (max-width: 900px) {
@@ -912,7 +937,7 @@
             <div class="hero-meta-grid">
               <div>
                 <span class="hero-panel-label label">My role</span>
-                <div class="hero-panel-value value">Product designer and researcher, co-founder</div>
+                <div class="hero-panel-value value">Product designer and researcher</div>
               </div>
               <div>
                 <span class="hero-panel-label label">Timeline</span>

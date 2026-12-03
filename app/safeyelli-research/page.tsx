@@ -5,7 +5,7 @@ export default function SafeYelliResearchPage() {
     <SiteNavIframeShell
       title="SafeYelli research case study"
       aria-label="SafeYelli research case study"
-      src="/safeyelli-research-case-study.html"
+      src="/safeyelli-research-case-study.html?v=timeline"
     />
   );
 }

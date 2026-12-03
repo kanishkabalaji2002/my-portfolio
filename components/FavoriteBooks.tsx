@@ -1,13 +1,9 @@
 "use client"
-import { Inter } from "next/font/google"
 import { useEffect, useRef, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 
-const booksFont = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-})
+/** General Sans (loaded in app/layout.tsx) */
+const booksFontFamily = "'General Sans', ui-sans-serif, sans-serif"
 
 const books = [
   {
@@ -113,7 +109,7 @@ export function FavoriteBooks() {
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "1.5rem", marginBottom: "3.5rem" }}>
         <div style={{ width: 60, height: 1, background: "#555" }} />
-        <span style={{ fontFamily: booksFont.style.fontFamily, fontSize: 14, letterSpacing: "0.22em", color: "#fff" }}>
+        <span style={{ fontFamily: booksFontFamily, fontSize: 14, letterSpacing: "0.22em", color: "#fff" }}>
           FAVORITE BOOKS
         </span>
         <div style={{ width: 60, height: 1, background: "#555" }} />
@@ -144,7 +140,7 @@ export function FavoriteBooks() {
                 <span style={{
                   writingMode: "vertical-rl",
                   transform: "rotate(180deg)",
-                  fontFamily: booksFont.style.fontFamily,
+                  fontFamily: booksFontFamily,
                   fontSize: 13,
                   letterSpacing: "0.08em",
                   color: book.spineText,
@@ -180,7 +176,7 @@ export function FavoriteBooks() {
                   position: "relative",
                 }}>
                   <p style={{
-                    fontFamily: booksFont.style.fontFamily,
+                    fontFamily: booksFontFamily,
                     fontSize: 18,
                     color: book.coverText,
                     textAlign: "center",
@@ -191,12 +187,12 @@ export function FavoriteBooks() {
                     {book.title}
                   </p>
                   {book.sub && (
-                    <p style={{ fontFamily: booksFont.style.fontFamily, fontSize: 11, letterSpacing: "0.12em", color: book.coverText, opacity: 0.6, textTransform: "uppercase" }}>
+                    <p style={{ fontFamily: booksFontFamily, fontSize: 11, letterSpacing: "0.12em", color: book.coverText, opacity: 0.6, textTransform: "uppercase" }}>
                       {book.sub}
                     </p>
                   )}
                   {book.author && (
-                    <p style={{ position: "absolute", bottom: "1rem", fontFamily: booksFont.style.fontFamily, fontSize: 10, letterSpacing: "0.15em", color: book.coverText, opacity: 0.5, textTransform: "uppercase" }}>
+                    <p style={{ position: "absolute", bottom: "1rem", fontFamily: booksFontFamily, fontSize: 10, letterSpacing: "0.15em", color: book.coverText, opacity: 0.5, textTransform: "uppercase" }}>
                       {book.author}
                     </p>
                   )}

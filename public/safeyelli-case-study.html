@@ -6,13 +6,13 @@
 <title>SafeYelli: UX Case Study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --font-sans: 'Inter', sans-serif;
-    --font-inter: 'Inter', sans-serif;
+    --font-sans: "General Sans", sans-serif;
+    --font-inter: "General Sans", sans-serif;
     --yellow: #F5C518;
     --yellow-light: #FFF8D6;
     --yellow-dark: #D4A800;
@@ -345,7 +345,7 @@
     min-width: 0;
     margin-top: 36px;
     padding-top: 36px;
-    border-top: 1px solid var(--border);
+    border-top: none;
   }
 
   /* Match Copart intro body scale */
@@ -376,8 +376,8 @@
     font-family: var(--font-inter);
     font-size: 17px;
     font-weight: 400;
-    line-height: 1.72;
-    color: #4a4a46;
+    line-height: 1.65;
+    color: #3c3c38;
     padding-left: 1.05em;
     position: relative;
   }
@@ -409,7 +409,7 @@
   #hero .hero-aside-block {
     margin-top: 28px;
     padding-top: 28px;
-    border-top: 1px solid var(--border);
+    border-top: none;
   }
 
   #hero .hero-meta-grid {
@@ -470,7 +470,7 @@
   /* ─── SECTIONS (match Copart content column) ─── */
   section {
     padding: 64px 52px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: none;
     position: relative;
   }
 
@@ -533,7 +533,7 @@
   #hero .hero-glance {
     margin-top: 40px;
     padding-top: 40px;
-    border-top: 1px solid var(--border);
+    border-top: none;
   }
 
   #hero .hero-glance .section-label {
@@ -1439,7 +1439,7 @@
   .reflection-item {
     margin: 0;
     padding: 20px 0 0;
-    border-top: 1px solid var(--border);
+    border-top: none;
   }
 
   .reflection-item-title {
@@ -1729,13 +1729,15 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 15px;
-    font-weight: 600;
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
     color: var(--yellow-dark);
     text-decoration: underline;
     text-underline-offset: 4px;
-    letter-spacing: 0.02em;
-    text-transform: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     margin-bottom: 0;
     transition: color 0.2s;
   }
@@ -1926,13 +1928,13 @@
   }
 
   #outcome .outcome-learn-index {
-    font-family: var(--font-sans);
+    font-family: "Geist Mono", ui-monospace, monospace;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 400;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--muted);
-    line-height: 1;
+    color: #8A8A8A;
+    line-height: 1.4;
   }
 
   #outcome .outcome-learn-icon {
@@ -1958,11 +1960,11 @@
   }
 
   #outcome .outcome-learn-title {
-    font-family: var(--font-sans);
+    font-family: "DM Serif Display", serif;
     font-size: 18px;
-    font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
     text-transform: none;
     color: var(--black);
     margin: 0 0 8px;
@@ -2086,8 +2088,59 @@
   .case-close{max-width:880px;margin:56px 0 0;padding:0;border:none;box-sizing:border-box}
   .case-close .case-close-title{font-family:"DM Serif Display",serif !important;font-size:28px !important;line-height:1.2 !important;letter-spacing:-.02em !important;font-weight:400 !important;color:#1a1a18 !important;margin:0 0 12px !important}
   .case-close .case-close-body{font-family:"General Sans",sans-serif !important;font-size:15px !important;line-height:1.5 !important;font-weight:400 !important;color:rgba(50,64,79,.8) !important;margin:0 !important}
-  .case-close .case-close-cta{display:inline-flex;align-items:center;margin-top:20px;padding:12px 22px;border-radius:999px;background:#32404F;color:#fff !important;font-family:"General Sans",sans-serif;font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;transition:opacity .15s}
+  .case-close .case-close-cta{display:inline-flex;align-items:center;margin-top:20px;padding:12px 22px;border-radius:999px;background:#111110;color:#fff !important;font-family:"General Sans",sans-serif;font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;transition:opacity .15s}
   .case-close .case-close-cta:hover{opacity:.88}
+
+  /* Same classes as the Wroteback case study. */
+  .case-study .label { font-size: 15px; color: rgba(50, 64, 79, 0.8); }
+  .case-study .value { font-size: 15px; color: #32404F; }
+
+  .case-study .hero-panel-value,
+  .case-study #hero .hero-aside-list li {
+    font-family: "General Sans", sans-serif;
+  }
+
+  .case-study .hero-panel-value {
+    color: #2a2a27;
+  }
+
+  .case-study #hero .hero-aside-list li {
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.65 !important;
+    color: #2a2a27 !important;
+  }
+
+  .case-study #hero .hero-aside-list li::before {
+    top: 0.8em;
+  }
+
+  /* Mono index and labels: side nav, ← Back, section eyebrows, and the MY ROLE / WHAT I DID labels.
+     Same spec everywhere: Geist Mono, 13px, uppercase, 0.08em tracking, #8A8A8A. */
+  .case-study .hero-panel-label.label,
+  .case-study .section-label,
+  .sidebar .sidebar-back,
+  .sidebar .sidebar-nav-links a {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8A8A8A;
+  }
+
+  .sidebar .sidebar-back:hover,
+  .sidebar .sidebar-nav-links a:hover {
+    color: #111110;
+  }
+  .sidebar .sidebar-nav-links a.active,
+  .sidebar .sidebar-nav-links a.newly-active {
+    color: #111110;
+    font-weight: 600;
+    background: none;
+    text-decoration: none;
+  }
 </style>
 </head>
 <body>
@@ -2109,7 +2162,7 @@
   </div>
 </nav>
 
-<main class="main">
+<main class="main case-study">
 
   <section id="hero" class="hero">
     <!-- Hero video: same file as home Work card (`public/safeyelli2.mp4`) -->
@@ -2150,25 +2203,25 @@
           <div class="hero-meta-footer">
             <div class="hero-meta-grid">
               <div>
-                <span class="hero-panel-label">My role</span>
-                <div class="hero-panel-value">UX Designer &amp; Researcher</div>
+                <span class="hero-panel-label label">My role</span>
+                <div class="hero-panel-value value">UX Designer &amp; Researcher</div>
               </div>
               <div>
-                <span class="hero-panel-label">Timeline</span>
-                <div class="hero-panel-value">2021 to 2023</div>
+                <span class="hero-panel-label label">Timeline</span>
+                <div class="hero-panel-value value">2021 to 2023</div>
               </div>
               <div>
-                <span class="hero-panel-label">Team</span>
-                <div class="hero-panel-value">2 UX Designers, 1 UX Researcher, 2 PMs</div>
+                <span class="hero-panel-label label">Team</span>
+                <div class="hero-panel-value value">2 UX Designers, 1 UX Researcher, 2 PMs</div>
               </div>
               <div>
-                <span class="hero-panel-label">Platform</span>
-                <div class="hero-panel-value">Web (responsive)</div>
+                <span class="hero-panel-label label">Platform</span>
+                <div class="hero-panel-value value">Web (responsive)</div>
               </div>
             </div>
           </div>
           <div class="hero-aside-block">
-            <span class="hero-panel-label">What I did</span>
+            <span class="hero-panel-label label">What I did</span>
             <ul class="hero-aside-list">
               <li>Joined after the first layout was set, and took the product from information architecture through build</li>
               <li>Redesigned map exploration and incident reporting around how people actually decide whether a route feels safe</li>

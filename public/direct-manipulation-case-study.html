@@ -6,7 +6,6 @@
 <title>Direct Manipulation · Kanishka Balaji</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -19,7 +18,8 @@
   --bg:#ffffff;
   --white:#fff;
   --sidebar-w:260px;
-  --font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --content-max:880px;
+  --font:'General Sans',sans-serif;
   --nav-scroll-gap:20px;
   --inspector-shot:220px;
   --inspector-shot-collapsed:88px;
@@ -54,14 +54,14 @@ main section[id]{scroll-margin-top:var(--nav-scroll-gap)}
 .sidebar-nav-links a.active{color:var(--ink)}
 .sidebar-nav-links a.active{font-weight:600}
 main{max-width:1200px;width:100%;margin:0 auto;padding:48px 48px 48px;min-width:0;flex:1 1 auto}
-.story-section{margin-top:56px;padding-top:48px;border-top:1px solid var(--border-hair)}
+.story-section{margin-top:56px;padding-top:48px;border-top:none}
 .story-section:first-of-type{margin-top:0;padding-top:0;border-top:none}
 .intro h1{
   font-size:clamp(34px,4.2vw,48px);font-weight:600;letter-spacing:-.035em;color:var(--ink);
   line-height:1.08;margin:0 0 12px;max-width:18ch;
 }
 .intro-deck{
-  font-size:clamp(18px,1.5vw,20px);color:#525252;line-height:1.65;max-width:42rem;margin:0 0 12px;
+  font-size:clamp(18px,1.5vw,20px);color:#525252;line-height:1.65;margin:0 0 12px;
 }
 .intro-deck:last-of-type{margin-bottom:0}
 .intro-deck strong{display:block;font-size:clamp(20px,1.7vw,24px);font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1.35;margin-bottom:0}
@@ -71,21 +71,21 @@ main{max-width:1200px;width:100%;margin:0 auto;padding:48px 48px 48px;min-width:
 .intro-hero-video{
   display:block;width:100%;height:auto;border:0;outline:none;background:#ffffff;vertical-align:top;
 }
-.intro-meta-grid{margin:32px 0 0;padding-top:32px;border-top:1px solid var(--border-hair);max-width:42rem}
+.intro-meta-grid{margin:32px 0 0;padding-top:32px;border-top:1px solid var(--border-hair)}
 .intro-meta-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;margin-bottom:32px;max-width:32rem}
 @media(max-width:680px){.intro-meta-top{grid-template-columns:1fr;gap:22px}}
 .intro-meta-label{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);margin-bottom:8px}
 .intro-meta-value{font-size:clamp(17px,1.4vw,18px);font-weight:600;color:var(--ink);line-height:1.45;margin:0}
 .intro-meta-prose{font-size:18px;color:#525252;line-height:1.65;margin:0}
 .intro-meta-prose strong{font-weight:600;color:var(--ink)}
-.intro-meta-did ul{list-style:none;padding:0;margin:0;max-width:42rem}
+.intro-meta-did ul{list-style:none;padding:0;margin:0}
 .intro-meta-did li{position:relative;padding-left:1.15em;margin-bottom:12px;font-size:clamp(17px,1.4vw,18px);color:#525252;line-height:1.6}
 .intro-meta-did li:last-child{margin-bottom:0}
 .intro-meta-did li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#c5cad3}
 .story-title{font-size:clamp(24px,3vw,30px);font-weight:600;letter-spacing:-.03em;color:var(--ink);line-height:1.15;margin-bottom:16px}
 .story-subtitle{font-size:clamp(18px,1.8vw,22px);font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.25;margin:28px 0 12px}
 .story-subtitle:first-of-type{margin-top:8px}
-.story-prose{font-size:clamp(17px,1.4vw,18px);color:#525252;line-height:1.7;max-width:42rem}
+.story-prose{font-size:clamp(17px,1.4vw,18px);color:#525252;line-height:1.7}
 .story-prose p{margin-bottom:1rem}
 .story-prose p:last-child{margin-bottom:0}
 .story-prose strong{font-weight:600;color:var(--ink)}
@@ -211,7 +211,7 @@ main{max-width:1200px;width:100%;margin:0 auto;padding:48px 48px 48px;min-width:
 }
 
   /* Closing block, same as Wroteback: DM Serif title, General Sans body, slate button */
-  .case-close{max-width:880px;margin:56px 0 0;padding:0;border:none;box-sizing:border-box}
+  .case-close{max-width:min(var(--content-max),100%);margin:56px 0 0;padding:0;border:none;box-sizing:border-box}
   .case-close .case-close-title{font-family:"DM Serif Display",serif !important;font-size:28px !important;line-height:1.2 !important;letter-spacing:-.02em !important;font-weight:400 !important;color:#1a1a18 !important;margin:0 0 12px !important}
   .case-close .case-close-body{font-family:"General Sans",sans-serif !important;font-size:15px !important;line-height:1.5 !important;font-weight:400 !important;color:rgba(50,64,79,.8) !important;margin:0 !important}
   .case-close .case-close-cta{display:inline-flex;align-items:center;margin-top:20px;padding:12px 22px;border-radius:999px;background:#32404F;color:#fff !important;font-family:"General Sans",sans-serif;font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;transition:opacity .15s}
@@ -245,7 +245,10 @@ main{max-width:1200px;width:100%;margin:0 auto;padding:48px 48px 48px;min-width:
   .github-link{font-size:15px}
 
   /* ---- Hero: same structure as Wroteback (video, title + tagline row, meta grid, What I did) ---- */
-  .hero-video-wrap{width:100%;max-width:880px;border-radius:16px;overflow:hidden;background:#fff;line-height:0}
+  /* Same text column as Wroteback: .section-inner and .hero-detail-inner, capped at --content-max */
+  .section-inner{max-width:min(var(--content-max),100%);margin:0}
+  .hero-detail-inner{max-width:min(var(--content-max),100%);margin:0;display:flex;flex-direction:column;align-items:stretch}
+  .hero-video-wrap{width:100%;max-width:min(var(--content-max),100%);border-radius:16px;overflow:hidden;background:#fff;line-height:0}
   .hero-video-wrap video{display:block;width:100%;height:auto;border:0;outline:none;background:#fff}
   .hero-title-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(18px,3vw,42px);margin-bottom:14px}
   .hero-title-row h1{margin:0;flex:0 1 auto}
@@ -253,13 +256,13 @@ main{max-width:1200px;width:100%;margin:0 auto;padding:48px 48px 48px;min-width:
   .hero-tagline p{margin:0}
   .hero-tagline p + p{margin-top:12px}
   .hero-tagline strong{font-weight:600;color:#1a1a18}
-  .hero-detail-meta-stack{display:flex;flex-direction:column;align-items:stretch;min-width:0;margin-top:36px;padding-top:36px;border-top:1px solid var(--border-hair)}
+  .hero-detail-meta-stack{display:flex;flex-direction:column;align-items:stretch;min-width:0;margin-top:36px;padding-top:36px;border-top:none}
   .hero-meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;align-items:start}
   .hero-panel-label{display:block;font-family:"General Sans",sans-serif;font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#5f5f5b;margin-bottom:8px}
   .hero-panel-value{font-family:"General Sans",sans-serif;font-size:15px;font-weight:400;line-height:1.65;color:#2a2a27}
-  .hero-aside-block{margin-top:28px;padding-top:28px;border-top:1px solid var(--border-hair)}
+  .hero-aside-block{margin-top:28px;padding-top:28px;border-top:none}
   .hero-aside-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
-  .hero-aside-list li{position:relative;font-family:"General Sans",sans-serif;font-size:17px;line-height:1.72;color:#3c3c38;padding-left:1.05em}
+  .hero-aside-list li{position:relative;font-family:"General Sans",sans-serif;font-size:15px;line-height:1.65;color:#2a2a27;padding-left:1.05em}
   .hero-aside-list li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:#1a1a18;opacity:.22}
   @media(max-width:960px){
     .hero-meta-grid{grid-template-columns:1fr 1fr}
@@ -268,6 +271,24 @@ main{max-width:1200px;width:100%;margin:0 auto;padding:48px 48px 48px;min-width:
     .hero-meta-grid{grid-template-columns:1fr}
     .hero-tagline{padding-top:0;flex:1 1 100%}
   }
+  /* ---- Fonts and sizes match Wroteback: DM Serif headings, General Sans text, Geist Mono labels and sidebar ---- */
+  main p,
+  main li{font-family:"General Sans",sans-serif;font-size:15px;line-height:1.5}
+  .product-media figcaption{font-family:"General Sans",sans-serif;font-size:13px;font-weight:400}
+
+  .sidebar-back,
+  .sidebar-nav-links a{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;font-weight:400;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:#8A8A8A}
+  .sidebar-back:hover,
+  .sidebar-nav-links a:hover{color:#111110}
+  .sidebar-nav-links a.active{color:#111110;font-weight:600}
+
+  .hero-panel-label,
+  .intro-meta-label,
+  .intro-tags,
+  .more-project-tag{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;font-weight:400;line-height:1.4;letter-spacing:.08em;text-transform:uppercase}
+
+  .more-projects-heading{font-family:"DM Serif Display",serif;font-size:28px;font-weight:400;line-height:1.2;letter-spacing:-.02em}
+  .more-project-title{font-family:"DM Serif Display",serif;font-size:18px;font-weight:400;line-height:1.5;letter-spacing:-.02em}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
@@ -311,6 +332,7 @@ main{max-width:1200px;width:100%;margin:0 auto;padding:48px 48px 48px;min-width:
     </div>
     </div>
     <div class="hero-detail-panel">
+      <div class="hero-detail-inner">
       <div class="hero-title-row">
         <h1>Direct Manipulation</h1>
         <div class="hero-tagline">
@@ -344,12 +366,13 @@ main{max-width:1200px;width:100%;margin:0 auto;padding:48px 48px 48px;min-width:
           </ul>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
   <section id="product" class="story-section">
     <h2 class="story-title">Product</h2>
-    <div class="story-prose">
+    <div class="story-prose section-inner">
       <p>Click any element on your running dev site and a Figma-style properties panel appears: typography, color, spacing, radius, opacity, content.</p>
       <p>Style changes apply instantly via injected CSS rules. When you stop dragging, they debounce and write to <code>inspector-overrides.css</code> with <code>!important</code> so they survive the cascade. Text edits write directly to the matching JSX or TSX file. Vite&rsquo;s HMR picks up the diff automatically.</p>
       <p>An MCP server exposes the same writeback layer to Claude and Cursor. Whether the change comes from a slider or a chat message, it lands in the same place.</p>
@@ -402,17 +425,17 @@ main{max-width:1200px;width:100%;margin:0 auto;padding:48px 48px 48px;min-width:
     <h2 class="story-title">Process</h2>
 
     <h3 class="story-subtitle">Situation</h3>
-    <div class="story-prose">
+    <div class="story-prose section-inner">
       <p>Every time I vibe coded with Claude or Cursor, the same friction showed up. The code came together fast. The refining didn&rsquo;t. I kept going back to chat to describe things I could already see: &ldquo;make that bigger,&rdquo; &ldquo;that blue is too dark,&rdquo; &ldquo;more padding.&rdquo; Figma solved this for design files. Nothing solved it for the running site.</p>
     </div>
 
     <h3 class="story-subtitle">Task</h3>
-    <div class="story-prose">
+    <div class="story-prose section-inner">
       <p>Build a tool that lets you click any element on localhost, edit it like Figma, and write the change back to source. Zero friction. Works with Claude and Cursor.</p>
     </div>
 
     <h3 class="story-subtitle">Action</h3>
-    <div class="story-prose">
+    <div class="story-prose section-inner">
       <p>Three things had to work together: an overlay UI in the browser, a file-writer that persisted changes, and an MCP layer so AI could do the same thing from chat.</p>
       <p>The panel mirrors Figma&rsquo;s property panel across Typography, Color, Spacing, Content, and Image. Every design decision was forced by a constraint. System fonts only, because web fonts silently fall back. <code>!important</code> on every CSS rule, because without it the cascade wins. &ldquo;Ask AI&rdquo; as a real <code>&lt;a&gt;</code> tag, not a button, because Chrome blocks programmatic clicks on custom URL schemes.</p>
       <p>The file-writer runs alongside the dev server over WebSocket. CSS writes to a single overrides file. Text changes search JSX and replace in place so Vite&rsquo;s HMR picks up the diff. A 600ms debounce keeps the live preview instant while the file writes stay clean.</p>
@@ -422,7 +445,7 @@ main{max-width:1200px;width:100%;margin:0 auto;padding:48px 48px 48px;min-width:
 
   <section id="design-decisions" class="story-section">
     <h2 class="story-title">Design decisions</h2>
-    <div class="story-prose">
+    <div class="story-prose section-inner">
       <p>The panel is dark and compact on purpose. It has to sit next to the site without competing with it. Every control either persists, like CSS writeback and JSX text replacement, or is explicitly preview-only, like local image upload. That distinction is surfaced in the UI so you always know what survives a refresh.</p>
       <p>&ldquo;Ask AI&rdquo; is a real <code>&lt;a&gt;</code> tag, not a button. Chrome blocks programmatic clicks on custom URL schemes. Making it a genuine anchor the user clicks was the only reliable way to open Claude Desktop with the prompt pre-filled.</p>
       <p>System fonts only in the font picker. Web fonts need a <code>@font-face</code> or <code>&lt;link&gt;</code> in the project to load. Offering Inter or Geist and watching them silently fall back felt dishonest.</p>
@@ -431,7 +454,7 @@ main{max-width:1200px;width:100%;margin:0 auto;padding:48px 48px 48px;min-width:
 
   <section id="result" class="story-section">
     <h2 class="story-title">Result</h2>
-    <div class="story-prose">
+    <div class="story-prose section-inner">
       <p>A working tool that persists typography, color, spacing, text, and image changes to real source files. Tested on a live Next.js e-commerce site and a Vite + React project. Ships as a Vite plugin and a Next.js component. One line to install either way.</p>
       <p>The Tailwind mapper is built. Class swapping is next, which is what makes this real for most vibe-coded sites. After that: React prop editing and multi-element selection.</p>
     </div>
@@ -439,7 +462,7 @@ main{max-width:1200px;width:100%;margin:0 auto;padding:48px 48px 48px;min-width:
 
   <section id="whats-next" class="story-section">
     <h2 class="story-title">What&rsquo;s next</h2>
-    <div class="story-prose">
+    <div class="story-prose section-inner">
       <p>Component-aware editing for prop-level changes. Tailwind class swapping for AI-generated code. A shareable inspector session for async design review. The core bet stays the same: shorten the distance between seeing a problem in the UI and shipping the fix.</p>
       <a class="github-link" href="https://github.com/kanishkabalaji2002/direct-manipulation" target="_blank" rel="noopener noreferrer">View source on GitHub →</a>
     </div>

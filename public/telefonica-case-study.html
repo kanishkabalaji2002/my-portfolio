@@ -6,8 +6,8 @@
 <title>Google Pay as a payment method · Telefónica | Kanishka Balaji</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -24,7 +24,7 @@
   --surface-soft:#f5f5f5;
   --white:#fff;
   --sidebar-w:260px;
-  --font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font:"General Sans",sans-serif;
   --nav-scroll-gap:20px;
 }
 html{
@@ -213,12 +213,12 @@ main{max-width:none;width:100%;margin:0;padding:48px 52px 48px;min-width:0;flex:
 .hero-title-row .hero-case-title{margin:0;flex:1 1 100%}
 .hero-case-tagline{font-family:"General Sans",sans-serif;font-size:clamp(17px,2vw,19px);font-weight:400;line-height:1.65;color:#3c3c38;margin:0;flex:1 1 0;min-width:0;max-width:none;width:100%;padding-top:.15em}
 @media(max-width:640px){.hero-case-tagline{padding-top:0;flex:1 1 100%}}
-.hero-detail-meta-stack{display:flex;flex-direction:column;align-items:stretch;min-width:0;margin-top:36px;padding-top:36px;border-top:1px solid var(--border)}
+.hero-detail-meta-stack{display:flex;flex-direction:column;align-items:stretch;min-width:0;margin-top:36px;padding-top:36px;border-top: none}
 .hero-meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;align-items:start}
 @media(max-width:720px){.hero-meta-grid{grid-template-columns:1fr}}
 .hero-panel-label{font-family:"General Sans",sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#5f5f5b;margin-bottom:8px;display:block}
 .hero-panel-value{font-family:"General Sans",sans-serif;font-size:17px;font-weight:400;color:#2a2a27;line-height:1.65}
-.hero-aside-block{margin-top:28px;padding-top:28px;border-top:1px solid var(--border)}
+.hero-aside-block{margin-top:28px;padding-top:28px;border-top: none}
 
 .outcome-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 16px;margin:0}
 @media(max-width:720px){.outcome-tiles{grid-template-columns:1fr}}
@@ -435,8 +435,7 @@ main{max-width:none;width:100%;margin:0;padding:48px 52px 48px;min-width:0;flex:
 }
 
 /* Typography and content width matched to the Wroteback case study:
-   DM Serif Display headings, General Sans body text, same sizes, 880px text column.
-   Small uppercase labels stay Inter, as they do in Wroteback. */
+   DM Serif Display headings, General Sans body text, same sizes, 880px text column. */
 main h1 {
   font-family: "DM Serif Display", serif !important;
   font-size: 32px !important;
@@ -484,6 +483,42 @@ main .brief-body {
 .hero-panel-label{font-family:"General Sans",sans-serif;font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#5f5f5b;margin-bottom:8px}
 .hero-panel-value{font-family:"General Sans",sans-serif;font-size:15px;font-weight:400;line-height:1.65;color:#2a2a27}
 @media(max-width:640px){.hero-case-tagline{padding-top:0;flex:1 1 100%}}
+
+/* Same classes as the Wroteback case study. */
+.case-study .label { font-size: 15px; color: rgba(50, 64, 79, 0.8); }
+.case-study .value { font-size: 15px; color: #32404F; }
+
+.case-study .hero-panel-value {
+  font-family: "General Sans", sans-serif;
+  color: #2a2a27;
+}
+
+/* Mono index and labels: side nav, ← Back, section eyebrows, and the role / timeline labels.
+   Same spec everywhere: Geist Mono, 13px, uppercase, 0.08em tracking, #8A8A8A. */
+.case-study .hero-panel-label.label,
+.case-study .section-label,
+.sidebar .sidebar-back,
+.sidebar .sidebar-nav-links a {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8A8A8A;
+}
+
+.sidebar .sidebar-back:hover,
+.sidebar .sidebar-nav-links a:hover {
+  color: #111110;
+}
+.sidebar .sidebar-nav-links a.active,
+.sidebar .sidebar-nav-links a.newly-active {
+  color: #111110;
+  font-weight: 600;
+  background: none;
+  text-decoration: none;
+}
 </style>
 </head>
 <body>
@@ -502,7 +537,7 @@ main .brief-body {
   </div>
 </nav>
 
-<main>
+<main class="case-study">
   <section id="intro" class="intro story-section">
     <div class="intro-hero-wrap">
       <video
@@ -529,24 +564,24 @@ main .brief-body {
           <div class="hero-meta-footer">
             <div class="hero-meta-grid">
               <div>
-                <span class="hero-panel-label">Role</span>
-                <div class="hero-panel-value">Product designer</div>
+                <span class="hero-panel-label label">Role</span>
+                <div class="hero-panel-value value">Product designer</div>
               </div>
               <div>
-                <span class="hero-panel-label">Client</span>
-                <div class="hero-panel-value">Telefónica</div>
+                <span class="hero-panel-label label">Client</span>
+                <div class="hero-panel-value value">Telefónica</div>
               </div>
               <div>
-                <span class="hero-panel-label">Company</span>
-                <div class="hero-panel-value">BORN · Tech Mahindra</div>
+                <span class="hero-panel-label label">Company</span>
+                <div class="hero-panel-value value">BORN · Tech Mahindra</div>
               </div>
               <div>
-                <span class="hero-panel-label">Timeline</span>
-                <div class="hero-panel-value">7 months</div>
+                <span class="hero-panel-label label">Timeline</span>
+                <div class="hero-panel-value value">7 months</div>
               </div>
               <div>
-                <span class="hero-panel-label">Team</span>
-                <div class="hero-panel-value">3 designers, 1 PM</div>
+                <span class="hero-panel-label label">Team</span>
+                <div class="hero-panel-value value">3 designers, 1 PM</div>
               </div>
             </div>
           </div>
@@ -574,7 +609,7 @@ main .brief-body {
 
   <section id="problem" class="story-section">
     <header class="story-head">
-      <p class="section-eyebrow">Problem</p>
+      <p class="section-eyebrow section-label">Problem</p>
       <h2 class="story-title">A new way to pay is a new way to lose trust.</h2>
       <p class="story-lead">Telefónica was adding more payment methods, and Google Pay was next. People stick with payment methods they already trust, so they skip a new option that looks or works differently, or they quit halfway through.</p>
     </header>
@@ -593,7 +628,7 @@ main .brief-body {
 
   <section id="approach" class="story-section">
     <header class="story-head">
-      <p class="section-eyebrow">Approach</p>
+      <p class="section-eyebrow section-label">Approach</p>
       <h2 class="story-title">Make Google Pay feel like the methods people already use.</h2>
       <p class="story-lead">I added Google Pay to the same list as Direct Debit and PayPal, with the same row layout, radio button and icon. I designed every screen for both mobile and desktop.</p>
     </header>
@@ -625,7 +660,7 @@ main .brief-body {
 
   <section id="flows" class="story-section">
     <header class="story-head">
-      <p class="section-eyebrow">The flow</p>
+      <p class="section-eyebrow section-label">The flow</p>
       <h2 class="story-title">From account settings to a saved payment method in five steps.</h2>
       <p class="story-lead">People start in their account settings and open Payment Methods. From there, I kept the whole journey to one path with one decision point: did verification work or not.</p>
     </header>
@@ -636,7 +671,7 @@ main .brief-body {
 
   <section id="solution" class="story-section">
     <header class="story-head">
-      <p class="section-eyebrow">Solution</p>
+      <p class="section-eyebrow section-label">Solution</p>
       <h2 class="story-title">The screens.</h2>
       <p class="story-lead">These are my low-fi wireframes. The final designs are under NDA, so reach out and I'll walk you through them.</p>
     </header>
@@ -673,7 +708,7 @@ main .brief-body {
 
   <section id="reflection" class="story-section">
     <header class="story-head">
-      <p class="section-eyebrow">Outcome</p>
+      <p class="section-eyebrow section-label">Outcome</p>
       <h2 class="story-title">Google Pay shipped.</h2>
       <p class="story-lead">Google Pay went live as a payment method alongside Direct Debit and PayPal. I designed every state on mobile and desktop, from wireframes to hi-fi prototypes for handoff.</p>
     </header>

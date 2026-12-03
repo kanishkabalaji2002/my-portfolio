@@ -1,19 +1,10 @@
 "use client";
 
-import { Inter } from "next/font/google";
 import { useEffect, useRef } from "react";
 import "./about-photobooth.css";
 
-const interPhoto = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-photo-ui",
-});
-
-/** Resolved family for canvas `ctx.font` (matches next/font subset). */
-const photoCanvasFamily = interPhoto.style.fontFamily;
+/** General Sans (loaded in app/layout.tsx). Canvas `ctx.font` needs a plain family string. */
+const photoCanvasFamily = '"General Sans", ui-sans-serif, sans-serif';
 
 const PB = {
   video: "about-pb-video",
@@ -733,7 +724,7 @@ export function AboutPhotobooth() {
   return (
     <div
       ref={rootRef}
-      className={`about-photobooth-root shrink-0 ${interPhoto.variable}`}
+      className="about-photobooth-root shrink-0"
     >
       <div className="booth-machine">
         <div className="booth-top">

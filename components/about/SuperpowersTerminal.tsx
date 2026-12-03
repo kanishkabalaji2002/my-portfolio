@@ -1,19 +1,8 @@
 "use client";
 
-import { DM_Serif_Display, Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-
-const terminalFont = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
-
-const aboutHeadingFont = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: "400",
-});
+import { caseSerif } from "@/lib/fonts";
 
 const FIRST_LINE = "> scanning kanishka.exe...";
 
@@ -270,7 +259,7 @@ export function SuperpowersTerminal() {
     >
       <div className="relative z-10 text-center">
         <h2
-          className={`mb-4 leading-[1.08] tracking-[-0.03em] text-gray-900 ${aboutHeadingFont.className}`}
+          className={`mb-4 leading-[1.08] tracking-[-0.03em] text-gray-900 ${caseSerif.className}`}
           style={{ fontSize: "clamp(22px, 2.8vw, 36px)", fontWeight: 500 }}
         >
           honestly though.
@@ -283,7 +272,7 @@ export function SuperpowersTerminal() {
         </p>
 
         <div
-          className={`relative z-10 mx-auto max-w-[560px] overflow-hidden rounded-xl border border-gray-200 bg-white text-left shadow-[0_8px_30px_rgba(0,0,0,0.06)] ${terminalFont.className}`}
+          className={`relative z-10 mx-auto max-w-[560px] overflow-hidden rounded-xl border border-gray-200 bg-white text-left shadow-[0_8px_30px_rgba(0,0,0,0.06)]`}
         >
           <div className="flex shrink-0 items-center gap-2 border-b border-gray-200 bg-[#f4f4f5] px-4 py-2.5 font-sans">
             <span className="h-3 w-3 shrink-0 rounded-full bg-[#ff5f57]" aria-hidden />
@@ -325,7 +314,7 @@ export function SuperpowersTerminal() {
 
       <div
         ref={measureRef}
-        className={`pointer-events-none invisible fixed -left-[9999px] top-0 w-[calc(100%-2rem)] max-w-[560px] px-4 py-4 text-[12px] md:text-[14px] ${terminalFont.className}`}
+        className={`pointer-events-none invisible fixed -left-[9999px] top-0 w-[calc(100%-2rem)] max-w-[560px] px-4 py-4 text-[12px] md:text-[14px]`}
         aria-hidden
       >
         <div className="flex flex-col gap-1">

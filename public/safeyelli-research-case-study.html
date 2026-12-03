@@ -6,10 +6,12 @@
 <title>SafeYelli: UX research case study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: "General Sans", sans-serif;
     --yellow: #111111;
     --yellow-light: #f3f4f6;
     --yellow-dark: #111111;
@@ -25,7 +27,7 @@
     --navy: #0c1f3f;
     --navy-soft: rgba(12, 31, 63, 0.62);
     --sidebar-w: 260px;
-    --content-max: 820px;
+    --content-max: 880px;
     /* Quadrant plot: visible yellow dots (--yellow is ink elsewhere on this page) */
     --rq-dot-fill: #d4a20c;
   }
@@ -115,12 +117,13 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: stretch;
     gap: 6px;
     width: 100%;
     min-height: 0;
-    padding: 12px 0;
+    padding: 20px 0 28px;
+    overflow-y: auto;
   }
 
   .sidebar-nav-links a {
@@ -173,13 +176,14 @@
   }
 
   .hero-video-stage {
-    padding: 48px 80px 28px;
+    padding: 48px 52px 28px;
     background: var(--white);
   }
 
   .hero-video-inner {
-    max-width: min(1200px, 100%);
-    margin: 0 auto;
+    width: 100%;
+    max-width: min(var(--content-max), 100%);
+    margin: 0;
   }
 
   /* Hero media: cover fills frame (no letterboxing) */
@@ -226,9 +230,9 @@
 
   .hero-detail-panel {
     border-top: none;
-    border-bottom: 1px solid var(--border);
+    border-bottom: none;
     background: var(--white);
-    padding: 40px 80px 72px;
+    padding: 28px 52px 44px;
   }
 
   /* Keep hero metadata block pinned to Inter explicitly. */
@@ -241,8 +245,8 @@
   }
 
   .hero-detail-inner {
-    max-width: min(1200px, 100%);
-    margin: 0 auto;
+    max-width: min(var(--content-max), 100%);
+    margin: 0;
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -316,7 +320,7 @@
     min-width: 0;
     margin-top: 36px;
     padding-top: 36px;
-    border-top: 1px solid var(--border);
+    border-top: none;
   }
 
   /* Match #problem: .lead + .body-text */
@@ -414,7 +418,10 @@
       max-height: 56vh;
     }
     .hero-detail-panel {
-      padding: 28px 24px 56px;
+      padding: 28px 24px 40px;
+    }
+    section:not(#hero) {
+      padding: 48px 24px;
     }
     #hero .hero-meta-grid {
       grid-template-columns: 1fr 1fr;
@@ -429,15 +436,16 @@
 
   /* ─── SECTIONS ─── */
   section {
-    padding: 100px 80px;
-    border-bottom: 1px solid var(--border);
+    padding: 64px 52px;
+    border-bottom: none;
     position: relative;
   }
 
   section:last-of-type { border-bottom: none; }
 
   .section-inner {
-    max-width: var(--content-max);
+    max-width: min(var(--content-max), 100%);
+    margin: 0;
   }
 
   /* ─── CHAPTER LABEL ─── */
@@ -585,7 +593,7 @@
 
   /* Bridge: thinking / intent between Problem and Tension */
   #framing .bridge-section {
-    max-width: min(1000px, 100%);
+    max-width: min(var(--content-max), 100%);
   }
 
   .bridge-grid {
@@ -1308,7 +1316,7 @@
 
   /* Methods section: give the quadrant more horizontal room than default body column */
   #methods .section-inner {
-    max-width: min(1040px, 100%);
+    max-width: min(var(--content-max), 100%);
   }
 
   #methods .methods-intro-media {
@@ -1629,7 +1637,7 @@
   #survey-data .bar-pct { width: 42px; }
 
   /* ─── SECTION ALTERNATING BG ─── */
-  section.alt { background: var(--surface); }
+  section.alt { background: #fff; }
 
   .site-link-hero {
     display: inline-flex;
@@ -2093,8 +2101,8 @@
   /* ─── More projects (outside .layout so sticky sidebar ends after Outcomes) ─── */
   .more-projects {
     margin: 0;
-    padding: 24px 80px 80px;
-    padding-left: calc(var(--sidebar-w) + 80px);
+    padding: 24px 52px 80px;
+    padding-left: calc(var(--sidebar-w) + 52px);
     box-sizing: border-box;
     width: 100%;
   }
@@ -2115,7 +2123,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
-    max-width: min(1060px, 100%);
+    max-width: min(var(--content-max), 100%);
   }
 
   .more-project-card {
@@ -2191,11 +2199,150 @@
   .case-close{max-width:880px;margin:56px 0 0;padding:0;border:none;box-sizing:border-box}
   .case-close .case-close-title{font-family:"DM Serif Display",serif !important;font-size:28px !important;line-height:1.2 !important;letter-spacing:-.02em !important;font-weight:400 !important;color:#1a1a18 !important;margin:0 0 12px !important}
   .case-close .case-close-body{font-family:"General Sans",sans-serif !important;font-size:15px !important;line-height:1.5 !important;font-weight:400 !important;color:rgba(50,64,79,.8) !important;margin:0 !important}
-  .case-close .case-close-cta{display:inline-flex;align-items:center;margin-top:20px;padding:12px 22px;border-radius:999px;background:#32404F;color:#fff !important;font-family:"General Sans",sans-serif;font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;transition:opacity .15s}
+  .case-close .case-close-cta{display:inline-flex;align-items:center;margin-top:20px;padding:12px 22px;border-radius:999px;background:#111110;color:#fff !important;font-family:"General Sans",sans-serif;font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;transition:opacity .15s}
+
+  /* Match Wroteback: DM Serif headings, General Sans 15px body, Geist Mono labels, 880px column. */
+  .case-study h1,
+  .case-study .hero-case-title {
+    font-family: "DM Serif Display", serif !important;
+    font-size: 32px !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em !important;
+    font-weight: 400 !important;
+    color: #111110 !important;
+  }
+  .case-study h2,
+  .case-study .display,
+  .case-study .bridge-headline,
+  .more-projects-heading {
+    font-family: "DM Serif Display", serif !important;
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+    font-weight: 400 !important;
+    color: #111110 !important;
+  }
+  .case-study h3,
+  .case-study h4,
+  .case-study .glance-heading,
+  .case-study .glance-stats-title,
+  .case-study .outcome-metrics-heading,
+  .case-study .method-card h3,
+  .case-study .research-quadrant-wrap h3,
+  .case-study .pillar h3,
+  .case-study #solution h3 {
+    font-family: "DM Serif Display", serif !important;
+    font-size: 18px !important;
+    line-height: 1.5 !important;
+    letter-spacing: -0.02em !important;
+    font-weight: 400 !important;
+    text-transform: none !important;
+    color: #111110 !important;
+  }
+  .case-study .display em,
+  .case-study h1 em,
+  .case-study h2 em,
+  .case-study .hero-case-title .yelli,
+  .case-study .hero-case-title .safe {
+    font-family: inherit !important;
+    font-style: normal !important;
+    font-weight: 400 !important;
+    color: inherit !important;
+  }
+  .case-study p,
+  .case-study li,
+  .case-study .body-text,
+  .case-study .lead,
+  .case-study .hero-case-tagline,
+  .case-study .hero-case-lead,
+  .case-study .hero-aside-body,
+  .case-study .hero-panel-value,
+  .case-study .rq-lead,
+  .case-study .bridge-body p,
+  .case-study .glance-label,
+  .case-study .glance-stat-title,
+  .case-study .hero-mini-stat-cap,
+  .case-study .method-card p,
+  .case-study .pillar p,
+  .case-study .outcome-test-learn-list li,
+  .case-study .site-link-hero,
+  .case-study [style*="font-size"]:not(h1):not(h2):not(h3):not(h4):not(a) {
+    font-family: "General Sans", sans-serif !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    color: rgba(50, 64, 79, 0.8) !important;
+  }
+  .case-study .lead,
+  .case-study .hero-case-tagline,
+  .case-study .outcome-test-learn-list {
+    max-width: none !important;
+  }
+  .case-study .hero-case-tagline {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+  }
+  .case-study .hero-panel-value,
+  .case-study #hero .hero-aside-list li,
+  .case-study .site-link-hero {
+    color: #2a2a27 !important;
+  }
+  .case-study .hero-panel-value {
+    line-height: 1.65 !important;
+  }
+  .case-study .glance-num,
+  .case-study .outcome-hero-stat-num,
+  .case-study .hero-mini-stat-num {
+    font-family: "DM Serif Display", serif !important;
+    font-weight: 400 !important;
+    color: #111110 !important;
+  }
+  .case-study .chapter-label,
+  .case-study .hero-panel-label,
+  .case-study .hero-mini-stats-label,
+  .case-study .section-label,
+  .sidebar .sidebar-back,
+  .sidebar .sidebar-nav-links a {
+    font-family: "Geist Mono", ui-monospace, monospace !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #8A8A8A !important;
+    background: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .case-study .chapter-label {
+    display: block;
+    margin-bottom: 20px;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .sidebar .sidebar-back:hover,
+  .sidebar .sidebar-nav-links a:hover,
+  .sidebar .sidebar-nav-links a.active,
+  .sidebar .sidebar-nav-links a.newly-active {
+    color: #111110 !important;
+  }
+  .sidebar .sidebar-nav-links a.active,
+  .sidebar .sidebar-nav-links a.newly-active {
+    font-weight: 600 !important;
+    background: none !important;
+    text-decoration: none !important;
+  }
+  .case-study .rq-label,
+  .case-study .rq-sublabel,
+  .case-study .rq-dot-name,
+  .case-study .bar-label,
+  .case-study .bar-pct {
+    font-family: "General Sans", sans-serif !important;
+  }
   .case-close .case-close-cta:hover{opacity:.88}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -2220,7 +2367,7 @@
   </div>
 </nav>
 
-<main class="main">
+<main class="main case-study">
 
   <section id="hero" class="hero">
     <!-- Hero: Bottu Map field workshop (same asset as SafeYelli Research work card) -->
@@ -2276,25 +2423,25 @@
           <div class="hero-meta-footer">
             <div class="hero-meta-grid">
               <div>
-                <span class="hero-panel-label">My role</span>
-                <div class="hero-panel-value">UX Designer &amp; Researcher (IA, responsive UI, validation)</div>
+                <span class="hero-panel-label label">My role</span>
+                <div class="hero-panel-value value">UX Designer &amp; Researcher (IA, responsive UI, validation)</div>
               </div>
               <div>
-                <span class="hero-panel-label">Timeline</span>
-                <div class="hero-panel-value">2021 to ongoing</div>
+                <span class="hero-panel-label label">Timeline</span>
+                <div class="hero-panel-value value">2021-2023</div>
               </div>
               <div>
-                <span class="hero-panel-label">Team</span>
-                <div class="hero-panel-value">2 UX Designers, 1 UX Researcher, 2 PMs</div>
+                <span class="hero-panel-label label">Team</span>
+                <div class="hero-panel-value value">2 UX Designers, 1 UX Researcher, 2 PMs</div>
               </div>
             </div>
           </div>
           <div class="hero-platform-footer">
-            <span class="hero-panel-label">Platform</span>
-            <div class="hero-panel-value">Web (responsive)</div>
+            <span class="hero-panel-label label">Platform</span>
+            <div class="hero-panel-value value">Web (responsive)</div>
           </div>
           <div class="hero-aside-block">
-            <span class="hero-panel-label">Research contribution</span>
+            <span class="hero-panel-label label">Research contribution</span>
             <p class="hero-aside-body">Field research and interviews in Bangalore, survey design and cleaning (n=1,247 completes), affinity mapping with inter-rater reliability, member checking, and triangulation with analytics, plus IA for the responsive site and multi-round usability on map and reporting flows.</p>
             <ul class="hero-aside-list">
               <li>45 semi-structured interviews (45–60 min); contextual inquiry &amp; diary studies</li>
@@ -2310,7 +2457,7 @@
   <!-- ─── PROJECT AT A GLANCE ─── -->
   <section id="glance">
     <div class="section-inner fade-in">
-      <div class="chapter-label">Executive Summary</div>
+      <div class="chapter-label section-label">Executive Summary</div>
       <h2 class="display">Research &amp; impact at a <em>glance</em></h2>
       <p class="lead">SafeYelli is an information website that empowers women to navigate urban India safely through real-time incident reporting, interactive heat mapping, and community-verified safety intelligence.</p>
       <p class="body-text" style="margin-bottom:28px;">In urban India, millions of women navigate a hidden map of fear: streets that read safe by day shift at night, and efficiency-first navigation rarely encodes <span class="glance-kw">time, trust, or peer signal</span>. The research program combined interviews across Bangalore, a 1,247-response survey, contextual inquiry, diary studies, geospatial analysis, and usability, then surfaced the constraints that made map-first, temporal, community-grounded IA the obvious bet.</p>
@@ -2470,7 +2617,7 @@
 
   <section id="problem" class="alt">
     <div class="section-inner fade-in">
-      <div class="chapter-label">Problem &amp; context</div>
+      <div class="chapter-label section-label">Problem &amp; context</div>
       <h2 class="display">A map that doesn&apos;t answer the <em>real</em> question</h2>
       <p class="lead">Women moving through Indian cities plan around a layer that doesn&apos;t exist on Google: which streets feel safe <em>right now</em>, for <em>someone like them</em>, at <em>this hour</em>.</p>
       <p class="body-text">Official crime data is sparse, delayed, and disconnected from what people ask before they leave the house or the office: &ldquo;Is this route worth it tonight?&rdquo; Navigation products optimize for minutes and meters; they don&apos;t encode the <strong>temporal, social reality</strong> of moving through public space as a woman. That gap shows up as changed plans, longer commutes, cab spend, and check-ins with family, and it lands as a hidden tax on mobility and peace of mind.</p>
@@ -2716,7 +2863,7 @@
 
   <section id="tension" class="alt">
     <div class="section-inner fade-in">
-      <div class="chapter-label">What&apos;s actually broken</div>
+      <div class="chapter-label section-label">What&apos;s actually broken</div>
       <h2 class="display">Navigation tools ignore <em>time</em> and <em>trust</em></h2>
       <p class="lead">The problem wasn&apos;t &ldquo;no safety app.&rdquo; It was that the products people already use for directions treat safety as out of scope.</p>
       <p class="body-text">A street can be fast and well lit on the map and still feel hostile after dark. Users weren&apos;t asking for more charts; they needed lived, time-aware, place-based intelligence that matched how fear actually shows up in a week, not how crime is filed on a form.</p>
@@ -2819,7 +2966,7 @@
 
   <section id="direction">
     <div class="section-inner fade-in">
-      <div class="chapter-label">Research → design</div>
+      <div class="chapter-label section-label">Research → design</div>
       <h2 class="display">Principles I used to judge <em>every</em> iteration</h2>
       <p class="lead">Temporal safety and peer trust were <strong>research inputs</strong>; four checks gated layout, flow, and defaults before build, each traceable to interview and survey patterns below.</p>
 
@@ -2921,7 +3068,7 @@
 
       <!-- Closing quote + CTA -->
       <div class="outcome-quote">
-        <span class="hero-panel-label">Reflection</span>
+        <span class="hero-panel-label label">Reflection</span>
         <p>The biggest surprise was that community trust didn&apos;t come from the product. It came from showing up in person. The grassroots mapping sessions built credibility that no interface decision could have. That taught me design is only part of the system.</p>
         <p style="margin-top:1.15rem;">If I started again, I&apos;d define success metrics with the team before launch, not after. Leaving without clear measurement in place meant the product&apos;s real impact was always harder to prove than it deserved to be.</p>
       </div>
@@ -3022,43 +3169,6 @@
       });
     }, { threshold: 0.5 });
     obs.observe(el);
-  });
-
-  // ─── ANIMATED COUNTERS ───
-  function animateCounter(el) {
-    const original = el.textContent.trim();
-    // Match: optional prefix, digits, optional suffix (%, k+, +, s, min, etc)
-    const match = original.match(/^([^0-9]*)([0-9]+(?:\.[0-9]+)?)(.*)$/);
-    if (!match) return;
-    const prefix = match[1];
-    const target = parseFloat(match[2]);
-    const suffix = match[3];
-    const isFloat = match[2].includes('.');
-    const duration = 1600;
-    const start = performance.now();
-    const easeOut = t => 1 - Math.pow(1 - t, 3);
-
-    function tick(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const val = easeOut(progress) * target;
-      el.textContent = prefix + (isFloat ? val.toFixed(1) : Math.round(val)) + suffix;
-      if (progress < 1) requestAnimationFrame(tick);
-      else el.textContent = original; // snap to exact final value
-    }
-    requestAnimationFrame(tick);
-  }
-
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animateCounter(entry.target);
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  document.querySelectorAll('.outcome-num, .finding-pct, .outcome-hero-stat-num, .stat-num').forEach(el => {
-    counterObserver.observe(el);
   });
 
   // ─── ANIMATED PROGRESS BARS ───

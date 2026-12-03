@@ -1,18 +1,10 @@
 "use client";
 
-import { DM_Serif_Display, Inter } from "next/font/google";
 import { useEffect, useRef } from "react";
-
-const heroFont = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-/** Case study heading font (DM Serif Display) */
-const caseSerif = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: "400",
-});
+import { caseSerif } from "@/lib/fonts";
+import { HUMAN_HEADLINE } from "@/content/modes";
+import { useMode } from "@/components/ModeContext";
+import AiGreeting from "@/components/AiGreeting";
 
 function CompanyInlineLink({
   href,
@@ -35,6 +27,7 @@ function CompanyInlineLink({
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const { isAi } = useMode();
 
   useEffect(() => {
     const v = videoRef.current;
@@ -53,7 +46,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className={`${heroFont.className} flex flex-col overflow-x-clip bg-white pb-0`}>
+    <section className="flex flex-col overflow-x-clip bg-white pb-0">
       {/* Centered hero video — sits just below the fixed nav */}
       <div className="flex w-full justify-center px-4 pt-2 sm:px-6 sm:pt-3 md:px-8 md:pt-4 lg:px-12">
         <div className="w-full max-w-xl overflow-hidden bg-white">
@@ -77,16 +70,20 @@ export default function Hero() {
         <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-0 text-center">
           <div className="mb-5 flex flex-wrap items-center justify-center gap-2 sm:mb-6 sm:gap-3">
             <span className="inline-flex cursor-default select-none items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-[11px] font-normal leading-tight text-gray-700 sm:px-4 sm:py-2 sm:text-sm">
-              MHCID @ UW Seattle
+              MHCID @ UW &apos;26
             </span>
             <span className="inline-flex cursor-default select-none items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-[11px] font-normal leading-tight text-gray-700 sm:px-4 sm:py-2 sm:text-sm">
               Open to full time roles
             </span>
           </div>
 
+          {isAi ? (
+            <AiGreeting />
+          ) : (
+          <>
           <blockquote className="m-0 mb-3 w-full border-0 p-0 text-center [direction:ltr] sm:mb-4">
-            <p className={`w-full text-center text-[clamp(1.05rem,3.8vw,1.7rem)] leading-snug tracking-[-0.01em] text-[#4b5563] [text-wrap:pretty] hyphens-none md:leading-[1.5] lg:leading-[1.55] ${caseSerif.className}`}>
-              I'm a product designer with strengths in interaction design, validated through rigorous research.
+            <p className={`w-full text-center text-[clamp(1.05rem,3.8vw,1.7rem)] leading-snug tracking-[-0.01em] text-[#111110] [text-wrap:pretty] hyphens-none md:leading-[1.5] lg:leading-[1.55] ${caseSerif.className}`}>
+              {HUMAN_HEADLINE}
             </p>
           </blockquote>
           <div className="[font-family:'General_Sans',ui-sans-serif,sans-serif] m-0 w-full space-y-3 text-center text-[17px] font-normal leading-relaxed tracking-[-0.01em] text-[#4b5563] [text-wrap:pretty] sm:text-[18px]">
@@ -104,6 +101,8 @@ export default function Hero() {
               , contributing to how teams define problems, shape interactions, and ship products across B2B, B2C, and AI-driven spaces.
             </p>
           </div>
+          </>
+          )}
         </div>
       </div>
     </section>

@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 
 const labelStyle: CSSProperties = {
-  fontFamily: "'Inter', sans-serif",
+  fontFamily: "'General Sans', sans-serif",
   fontSize: 11,
   fontWeight: 600,
   letterSpacing: "0.14em",
@@ -13,7 +13,7 @@ const labelStyle: CSSProperties = {
 };
 
 const sublabelStyle: CSSProperties = {
-  fontFamily: "'Inter', sans-serif",
+  fontFamily: "'General Sans', sans-serif",
   fontSize: 12,
   fontWeight: 500,
   color: "#a1a1aa",
