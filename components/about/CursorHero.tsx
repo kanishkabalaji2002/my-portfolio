@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { caseSerif } from "@/lib/fonts";
 import "./about-cursor-hero.css";
 
@@ -27,7 +27,10 @@ const imagePool = [
   },
   { src: "/images/about/6.jpg", caption: "my cohort!" },
   { src: "/images/about/7.jpg", caption: "still thinking about this one" },
-  { src: "/images/about/8.jpg", caption: "wrote in chinese for the first time" },
+  {
+    src: "/images/about/8.jpg",
+    caption: "wrote in chinese for the first time",
+  },
   { src: "/images/about/9.jpg", caption: "sunset chaser" },
   { src: "/images/about/10.jpg", caption: "new photo" },
   { src: "/images/about/11.jpg", caption: "new photo" },
@@ -41,16 +44,116 @@ const imagePool = [
 
 /** Casual scattered layout for coarse pointer fallback — kept toward edges, away from center copy. */
 const STATIC_PRINT_LAYOUT = [
-  { poolIndex: 0, left: "3%", top: "10%", width: 176, aspect: 3 / 4, rotate: -6 },
-  { poolIndex: 1, left: "72%", top: "8%", width: 198, aspect: 4 / 3, rotate: 5 },
-  { poolIndex: 2, left: "6%", top: "38%", width: 164, aspect: 4 / 3, rotate: -4 },
-  { poolIndex: 3, left: "78%", top: "28%", width: 188, aspect: 3 / 4, rotate: 6 },
-  { poolIndex: 4, left: "4%", top: "62%", width: 182, aspect: 4 / 3, rotate: -5 },
-  { poolIndex: 5, left: "74%", top: "52%", width: 200, aspect: 3 / 4, rotate: 4 },
-  { poolIndex: 6, left: "10%", top: "78%", width: 170, aspect: 4 / 3, rotate: -3 },
-  { poolIndex: 7, left: "68%", top: "72%", width: 186, aspect: 3 / 4, rotate: 5 },
-  { poolIndex: 8, left: "42%", top: "4%", width: 160, aspect: 4 / 3, rotate: -2 },
-  { poolIndex: 9, left: "44%", top: "76%", width: 172, aspect: 3 / 4, rotate: 3 },
+  {
+    poolIndex: 0,
+    left: "3%",
+    top: "10%",
+    width: 176,
+    aspect: 3 / 4,
+    rotate: -6,
+    mLeft: "0%",
+    mTop: "0%",
+    mWidth: "32%",
+  },
+  {
+    poolIndex: 1,
+    left: "72%",
+    top: "8%",
+    width: 198,
+    aspect: 4 / 3,
+    rotate: 5,
+    mLeft: "34%",
+    mTop: "6%",
+    mWidth: "32%",
+  },
+  {
+    poolIndex: 2,
+    left: "6%",
+    top: "38%",
+    width: 164,
+    aspect: 4 / 3,
+    rotate: -4,
+    mLeft: "0%",
+    mTop: "36%",
+    mWidth: "32%",
+  },
+  {
+    poolIndex: 3,
+    left: "78%",
+    top: "28%",
+    width: 188,
+    aspect: 3 / 4,
+    rotate: 6,
+    mLeft: "34%",
+    mTop: "28%",
+    mWidth: "32%",
+  },
+  {
+    poolIndex: 4,
+    left: "4%",
+    top: "62%",
+    width: 182,
+    aspect: 4 / 3,
+    rotate: -5,
+    mLeft: "0%",
+    mTop: "58%",
+    mWidth: "32%",
+  },
+  {
+    poolIndex: 5,
+    left: "74%",
+    top: "52%",
+    width: 200,
+    aspect: 3 / 4,
+    rotate: 4,
+    mLeft: "34%",
+    mTop: "64%",
+    mWidth: "32%",
+  },
+  {
+    poolIndex: 6,
+    left: "10%",
+    top: "78%",
+    width: 170,
+    aspect: 4 / 3,
+    rotate: -3,
+    mLeft: "0%",
+    mTop: "79%",
+    mWidth: "32%",
+  },
+  {
+    poolIndex: 7,
+    left: "68%",
+    top: "72%",
+    width: 186,
+    aspect: 3 / 4,
+    rotate: 5,
+    mLeft: "66%",
+    mTop: "11%",
+    mWidth: "32%",
+  },
+  {
+    poolIndex: 8,
+    left: "42%",
+    top: "4%",
+    width: 160,
+    aspect: 4 / 3,
+    rotate: -2,
+    mLeft: "66%",
+    mTop: "47%",
+    mWidth: "32%",
+  },
+  {
+    poolIndex: 9,
+    left: "44%",
+    top: "76%",
+    width: 172,
+    aspect: 3 / 4,
+    rotate: 3,
+    mLeft: "66%",
+    mTop: "67%",
+    mWidth: "32%",
+  },
 ] as const;
 
 function shuffleIndices(n: number): number[] {
@@ -185,7 +288,10 @@ function placementAtCursor(
   const minT = SPAWN_EDGE_TOP_PX;
   const maxT = hh - outerH - SPAWN_BOTTOM_MARGIN_PX;
 
-  const tryPlace = (ox: number, oy: number): { left: number; top: number } | null => {
+  const tryPlace = (
+    ox: number,
+    oy: number,
+  ): { left: number; top: number } | null => {
     let left = cursorX - outerW / 2 + ox;
     let top = cursorY - photoH / 2 + oy;
     left = clamp(left, minL, Math.max(minL, maxL));
@@ -288,10 +394,24 @@ export function CursorHero() {
   const [mode, setMode] = useState<"hydrating" | "interactive" | "static">(
     "hydrating",
   );
+  /** Phone-width: keep the headline at the top so drifting photos don't cover it. */
+  const [narrow, setNarrow] = useState(false);
 
   useEffect(() => {
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    setMode(coarse ? "static" : "interactive");
+    const narrowMq = window.matchMedia("(max-width: 640px)");
+    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      setNarrow(narrowMq.matches);
+      // Photos keep drifting on phone and desktop. Frozen collage only if the user asks for less motion.
+      setMode(reducedMq.matches ? "static" : "interactive");
+    };
+    sync();
+    narrowMq.addEventListener("change", sync);
+    reducedMq.addEventListener("change", sync);
+    return () => {
+      narrowMq.removeEventListener("change", sync);
+      reducedMq.removeEventListener("change", sync);
+    };
   }, []);
 
   useEffect(() => {
@@ -491,10 +611,13 @@ export function CursorHero() {
     };
 
     const scheduleNextSpawn = () => {
-      spawnTimerRef.current = window.setTimeout(() => {
-        maybeSpawn();
-        scheduleNextSpawn();
-      }, randBetween(SPAWN_INTERVAL_MIN_MS, SPAWN_INTERVAL_MAX_MS));
+      spawnTimerRef.current = window.setTimeout(
+        () => {
+          maybeSpawn();
+          scheduleNextSpawn();
+        },
+        randBetween(SPAWN_INTERVAL_MIN_MS, SPAWN_INTERVAL_MAX_MS),
+      );
     };
 
     hero.addEventListener("mousemove", onMove);
@@ -518,13 +641,13 @@ export function CursorHero() {
     };
   }, [mode]);
 
-  const interactive = mode === "interactive";
   const showStatic = mode === "static";
+  const phoneLayout = narrow;
 
   return (
     <section
       ref={heroRef}
-      className="relative h-[100vh] overflow-hidden bg-white"
+      className={`cursor-hero-section relative h-[100vh] overflow-hidden bg-white${showStatic ? " is-static" : ""}${phoneLayout ? " is-phone" : ""}`}
       style={{
         cursor: "auto",
       }}
@@ -543,20 +666,28 @@ export function CursorHero() {
               const item = imagePool[slot.poolIndex];
               if (!item) return null;
               const height = Math.round(slot.width / slot.aspect);
+              const printStyle: CSSProperties = phoneLayout
+                ? {
+                    left: slot.mLeft,
+                    top: slot.mTop,
+                    width: slot.mWidth,
+                    transform: `rotate(${slot.rotate}deg)`,
+                  }
+                : {
+                    left: slot.left,
+                    top: slot.top,
+                    transform: `rotate(${slot.rotate}deg)`,
+                  };
+              const photoStyle: CSSProperties = phoneLayout
+                ? { width: "100%", aspectRatio: String(slot.aspect) }
+                : { width: slot.width, height };
               return (
                 <div
                   key={`${slot.poolIndex}-${slot.left}-${slot.top}`}
                   className="cursor-hero-static-print"
-                  style={{
-                    left: slot.left,
-                    top: slot.top,
-                    transform: `rotate(${slot.rotate}deg)`,
-                  }}
+                  style={printStyle}
                 >
-                  <div
-                    className="cursor-hero-static-photo"
-                    style={{ width: slot.width, height }}
-                  >
+                  <div className="cursor-hero-static-photo" style={photoStyle}>
                     {isVideoSrc(item.src) ? (
                       <video
                         className="h-full w-full object-contain"
@@ -575,7 +706,7 @@ export function CursorHero() {
                         alt=""
                         width={slot.width}
                         height={height}
-                        sizes={`${slot.width}px`}
+                        sizes={phoneLayout ? "33vw" : `${slot.width}px`}
                         className="h-full w-full object-contain"
                         draggable={false}
                       />
@@ -590,12 +721,18 @@ export function CursorHero() {
 
       <div
         ref={copyBlockRef}
-        className={`pointer-events-none absolute left-1/2 top-1/2 z-10 max-w-[520px] -translate-x-1/2 -translate-y-1/2 px-4 text-center ${generalSans}`}
+        className={`cursor-hero-copy pointer-events-none z-20 px-5 text-center ${generalSans} ${
+          phoneLayout
+            ? "absolute inset-x-0 top-[72px] max-w-none"
+            : "absolute left-1/2 top-1/2 max-w-[520px] -translate-x-1/2 -translate-y-1/2 px-4"
+        }`}
       >
         <p
-          className={`mb-5 text-[#111] ${caseSerif.className}`}
+          className={`mb-4 text-[#111] sm:mb-5 ${caseSerif.className}`}
           style={{
-            fontSize: "clamp(22px, 2.8vw, 36px)",
+            fontSize: phoneLayout
+              ? "clamp(22px, 7vw, 30px)"
+              : "clamp(22px, 2.8vw, 36px)",
             fontWeight: 400,
             lineHeight: 1.08,
             letterSpacing: "-0.03em",
@@ -606,7 +743,9 @@ export function CursorHero() {
         <p
           className="font-normal text-[#666]"
           style={{
-            fontSize: "clamp(14px, 1.6vw, 19px)",
+            fontSize: phoneLayout
+              ? "clamp(14px, 3.8vw, 17px)"
+              : "clamp(14px, 1.6vw, 19px)",
             fontWeight: 400,
             lineHeight: 1.65,
           }}
@@ -616,9 +755,7 @@ export function CursorHero() {
         </p>
       </div>
 
-      <p
-        className={`cursor-hero-scroll-hint ${generalSans}`}
-      >
+      <p className={`cursor-hero-scroll-hint ${generalSans}`}>
         scroll to explore
       </p>
     </section>

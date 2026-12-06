@@ -53,6 +53,13 @@ const LAB_TILES: LabTile[] = [
     image: "/lab-jellyfish.jpg",
   },
   {
+    id: "3d-model-crushing-a-can",
+    title: "3D model · Crushing a can",
+    category: "built",
+    ratio: 876 / 1154,
+    video: "/lab-3d-crushing-a-can.mp4",
+  },
+  {
     id: "generative-pattern",
     title: "The Met Origins · IEEE VIS 2026",
     category: "research",
@@ -236,7 +243,9 @@ function weaveArticles(tiles: LabTile[]): LabTile[] {
   const rest = tiles.filter((tile) => !tile.id.startsWith("medium-"));
   const total = rest.length + articles.length;
   const articleAt = new Set(
-    articles.map((_, index) => Math.round(((index + 0.65) * total) / articles.length)),
+    articles.map((_, index) =>
+      Math.round(((index + 0.65) * total) / articles.length),
+    ),
   );
   const mixed: LabTile[] = [];
   let restIndex = 0;
@@ -256,7 +265,27 @@ function weaveArticles(tiles: LabTile[]): LabTile[] {
   return mixed;
 }
 
-const MIXED_LAB_TILES = weaveArticles(LAB_TILES);
+/**
+ * Tiles that keep a fixed place in the grid (0-based), however the articles fall.
+ * The 3D model tile sits third, so its label reads 03.
+ */
+const PINNED_TILE_POSITIONS: Record<string, number> = {
+  "3d-model-crushing-a-can": 2,
+};
+
+function pinTiles(tiles: LabTile[]): LabTile[] {
+  const rest = tiles.filter((tile) => !(tile.id in PINNED_TILE_POSITIONS));
+  const pinned = Object.entries(PINNED_TILE_POSITIONS).sort(
+    (a, b) => a[1] - b[1],
+  );
+  for (const [id, position] of pinned) {
+    const tile = tiles.find((item) => item.id === id);
+    if (tile) rest.splice(position, 0, tile);
+  }
+  return rest;
+}
+
+const MIXED_LAB_TILES = pinTiles(weaveArticles(LAB_TILES));
 
 type FilterId = "all" | LabCategory;
 
@@ -302,7 +331,13 @@ function deal<T>(items: T[], columns: number): T[][] {
   return cols;
 }
 
-function LabDialog({ content, onClose }: { content: LabDialogContent; onClose: () => void }) {
+function LabDialog({
+  content,
+  onClose,
+}: {
+  content: LabDialogContent;
+  onClose: () => void;
+}) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -356,7 +391,13 @@ function LabDialog({ content, onClose }: { content: LabDialogContent; onClose: (
   );
 }
 
-function TileMedia({ tile, onOpen }: { tile: LabTile; onOpen: (content: LabDialogContent) => void }) {
+function TileMedia({
+  tile,
+  onOpen,
+}: {
+  tile: LabTile;
+  onOpen: (content: LabDialogContent) => void;
+}) {
   const frameClass = "relative block w-full overflow-hidden bg-[#eeeeea]";
   const frameStyle = { aspectRatio: `1 / ${tile.ratio}` };
 
@@ -460,9 +501,10 @@ export default function LabMasonry() {
   const [dialog, setDialog] = useState<LabDialogContent | null>(null);
 
   // Numbers stay tied to each tile's place in the full list, so filtering never renumbers.
-  const numbered = MIXED_LAB_TILES.map((tile, index) => ({ tile, number: index + 1 })).filter(
-    ({ tile }) => filter === "all" || tile.category === filter,
-  );
+  const numbered = MIXED_LAB_TILES.map((tile, index) => ({
+    tile,
+    number: index + 1,
+  })).filter(({ tile }) => filter === "all" || tile.category === filter);
   const columns = deal(numbered, columnCount);
   // On the full four-column grid, 17 and 18 would start a new row on the left.
   // Place them under 15 and 16 instead.
@@ -479,7 +521,11 @@ export default function LabMasonry() {
 
   return (
     <section className="mx-auto w-full max-w-[1200px] px-4 pb-16 pt-10 sm:px-6 sm:pt-12">
-      <div role="tablist" aria-label="Filter lab work" className="mb-8 flex flex-wrap gap-x-6 gap-y-2">
+      <div
+        role="tablist"
+        aria-label="Filter lab work"
+        className="mb-8 flex flex-wrap gap-x-6 gap-y-2"
+      >
         {FILTERS.map((item) => {
           const active = item.id === filter;
           return (
@@ -490,7 +536,9 @@ export default function LabMasonry() {
               aria-selected={active}
               onClick={() => setFilter(item.id)}
               className={`uppercase transition-colors ${
-                active ? "font-bold text-gray-900" : "text-gray-400 hover:text-gray-700"
+                active
+                  ? "font-bold text-gray-900"
+                  : "text-gray-400 hover:text-gray-700"
               }`}
               style={MONO_STYLE}
             >
@@ -502,10 +550,17 @@ export default function LabMasonry() {
 
       <div className="flex items-start" style={{ gap: 16 }}>
         {columns.map((column, colIndex) => (
-          <div key={colIndex} className="flex min-w-0 flex-1 flex-col" style={{ gap: 24 }}>
+          <div
+            key={colIndex}
+            className="flex min-w-0 flex-1 flex-col"
+            style={{ gap: 24 }}
+          >
             {column.map(({ tile, number }) => (
               <figure key={tile.id} className="m-0">
-                <figcaption className="mb-2 uppercase text-gray-500" style={MONO_STYLE}>
+                <figcaption
+                  className="mb-2 uppercase text-gray-500"
+                  style={MONO_STYLE}
+                >
                   {String(number).padStart(2, "0")}. {tile.title}
                 </figcaption>
                 <TileMedia tile={tile} onOpen={setDialog} />
@@ -515,7 +570,9 @@ export default function LabMasonry() {
         ))}
       </div>
 
-      {dialog ? <LabDialog content={dialog} onClose={() => setDialog(null)} /> : null}
+      {dialog ? (
+        <LabDialog content={dialog} onClose={() => setDialog(null)} />
+      ) : null}
     </section>
   );
 }

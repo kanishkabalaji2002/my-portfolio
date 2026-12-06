@@ -31,7 +31,7 @@ function NavbarChrome({ workHref }: NavbarChromeProps) {
   const isAbout = path === "/about";
 
   const tabBaseClass =
-    "inline-flex shrink-0 items-center rounded-full px-2.5 py-2 text-xs font-normal transition-colors sm:px-4 sm:text-sm";
+    "inline-flex shrink-0 items-center rounded-full px-2.5 py-2 text-xs font-normal transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141414] sm:px-4 sm:text-sm";
   const activeTabClass = "font-bold text-gray-900";
   const inactiveTabClass = "text-gray-500 hover:bg-gray-50 hover:text-gray-900";
 

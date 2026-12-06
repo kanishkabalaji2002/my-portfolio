@@ -137,3 +137,31 @@
     animation: none;
   }
 }
+
+/* Phone: headline stays at the top on a white band so drifting photos don't cover it. */
+.cursor-hero-section.is-phone .cursor-hero-copy {
+  padding-top: 12px;
+  padding-bottom: 20px;
+  background: linear-gradient(
+    to bottom,
+    #fff 0%,
+    #fff 78%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* Reduced-motion fallback only: frozen collage under the headline. */
+.cursor-hero-section.is-phone.is-static .cursor-hero-static-frame {
+  top: 250px;
+  bottom: 56px;
+  inset-inline: 0;
+  z-index: 1;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.cursor-hero-section.is-phone.is-static .cursor-hero-static-inner {
+  width: min(94vw, 400px);
+  height: 100%;
+  max-height: none;
+}

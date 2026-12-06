@@ -68,7 +68,7 @@ export function SiteNavIframeShell({
             aria-label={ariaLabel}
             allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
             style={{ height: `${iframeHeight}px` }}
-            className={`block w-full border-0 ${iframeClassName ?? ""}`}
+            className={`block w-full border-0 outline-none focus:outline-none ${iframeClassName ?? ""}`}
           />
           <Footer />
         </div>
@@ -82,7 +82,7 @@ export function SiteNavIframeShell({
             src={iframeSrc}
             aria-label={ariaLabel}
             allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-            className={`block h-full w-full border-0 ${iframeClassName ?? ""}`}
+            className={`block h-full w-full border-0 outline-none focus:outline-none ${iframeClassName ?? ""}`}
           />
         </div>
       )}

@@ -198,6 +198,12 @@ html {
   }
 }
 
+/* Safari draws a thick black focus ring on iframes after you click inside them. */
+iframe:focus,
+iframe:focus-visible {
+  outline: none;
+}
+
 /* Scout project card video: strip UA chrome that can read as a colored frame */
 .scout-card-video {
   border: none !important;
