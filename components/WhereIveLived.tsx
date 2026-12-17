@@ -8,7 +8,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { caseSerif, monoFont } from "@/lib/fonts";
+import { monoFont } from "@/lib/fonts";
 
 /** world-dots.svg is an equirectangular map: lon -142..106, lat 66..-8, viewBox 1160 x 346. */
 const MAP_W = 1160;
@@ -219,7 +219,7 @@ export default function WhereIveLived({ children }: WhereIveLivedProps) {
     <section aria-label="Where I've lived">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className={`${caseSerif.className} text-[clamp(1.25rem,3vw,1.875rem)] font-normal leading-[1.15] tracking-[-0.02em] text-gray-900`}>
+          <h2 className="[font-family:'General_Sans',ui-sans-serif,sans-serif] text-[clamp(1.25rem,3vw,1.875rem)] font-normal leading-[1.15] tracking-[-0.02em] text-gray-900">
             Next stop: your team?
           </h2>
           <p

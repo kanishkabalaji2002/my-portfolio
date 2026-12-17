@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { caseSerif } from "@/lib/fonts";
 
 const FIRST_LINE = "> scanning kanishka.exe...";
 
@@ -259,7 +258,7 @@ export function SuperpowersTerminal() {
     >
       <div className="relative z-10 text-center">
         <h2
-          className={`mb-4 leading-[1.08] tracking-[-0.03em] text-gray-900 ${caseSerif.className}`}
+          className="[font-family:'General_Sans',ui-sans-serif,sans-serif] mb-4 leading-[1.08] tracking-[-0.03em] text-gray-900"
           style={{ fontSize: "clamp(22px, 2.8vw, 36px)", fontWeight: 500 }}
         >
           honestly though.

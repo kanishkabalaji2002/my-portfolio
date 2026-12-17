@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { caseSerif, monoFont } from "@/lib/fonts";
+import { monoFont } from "@/lib/fonts";
 import { publicBlobVideo } from "@/lib/publicBlobVideos";
 import { projectsForLens } from "@/lib/portfolioLens";
 import { ROLE_ORDER, type ViewKey } from "@/content/modes";
@@ -317,7 +317,7 @@ export default function Projects() {
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <div className="flex items-baseline justify-between gap-4">
                       <h3
-                        className={`${caseSerif.className} text-[1.25rem] font-normal tracking-tight text-gray-950 sm:text-[1.4rem]`}
+                        className="[font-family:'General_Sans',ui-sans-serif,sans-serif] text-[1.25rem] font-semibold tracking-tight text-gray-950 sm:text-[1.4rem]"
                         style={{ letterSpacing: "-0.02em" }}
                       >
                         {project.shortTitle}

@@ -21,12 +21,12 @@
   --ink3:#7a7268;
   --ink4:#b0a898;
   --border:#d5cfc4;
-  --serif:'DM Serif Display', serif;
+  --serif:'General Sans', sans-serif;
   --mono:'Geist Mono', ui-monospace, monospace;
   --body:'General Sans', sans-serif;
 }
 html{scroll-behavior:smooth}
-h1,h3,h4{font-family:'DM Serif Display', serif;font-weight:400}
+h1,h3,h4{font-family:'General Sans', sans-serif;font-weight:400}
 body{background:var(--cream);color:var(--ink);font-family:'General Sans', sans-serif;overflow-x:hidden;margin-left:260px}
 
 /* NAV: same structure as the Wroteback case study sidebar (260px, Back link, General Sans links) */
@@ -45,9 +45,9 @@ nav{position:fixed;top:0;left:0;width:260px;height:100vh;padding:28px 20px 32px;
 .hero-left{padding:32px 36px 32px;display:flex;flex-direction:column;gap:20px;border-right:1px solid var(--border);position:relative;padding-top:64px}
 .hero-right{background:var(--cream2);display:flex;align-items:center;justify-content:center;padding:48px 40px;position:relative;overflow:hidden;align-self:stretch;min-height:0}
 
-.watermark{position:absolute;bottom:-20px;right:-20px;font-family:'DM Serif Display', serif;font-size:clamp(80px,14vw,200px);font-weight:400;color:rgba(26,23,20,.055);line-height:1;letter-spacing:-.04em;user-select:none;pointer-events:none;white-space:nowrap}
+.watermark{position:absolute;bottom:-20px;right:-20px;font-family:'General Sans', sans-serif;font-size:clamp(80px,14vw,200px);font-weight:400;color:rgba(26,23,20,.055);line-height:1;letter-spacing:-.04em;user-select:none;pointer-events:none;white-space:nowrap}
 
-.hero-title{font-family:'DM Serif Display', serif;font-weight:400;line-height:.92;letter-spacing:-.03em;margin-top:0}
+.hero-title{font-family:'General Sans', sans-serif;font-weight:400;line-height:.92;letter-spacing:-.03em;margin-top:0}
 .hero-title .line1{font-size:clamp(40px,5.5vw,80px);color:var(--ink);display:block}
 .hero-title .line2{font-size:clamp(40px,5.5vw,80px);color:var(--rust);font-style:normal;display:block}
 .hero-title .line3{font-size:clamp(40px,5.5vw,80px);color:var(--ink);display:block}
@@ -75,7 +75,7 @@ section{padding:100px 48px}
 .s-eyebrow-text{font-family:'Geist Mono', ui-monospace, monospace;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rust)}
 .s-eyebrow-num{font-family:'Geist Mono', ui-monospace, monospace;font-size:10px;color:var(--ink4)}
 
-h2{font-family:'DM Serif Display', serif;font-size:clamp(36px,5vw,64px);font-weight:400;line-height:1.02;letter-spacing:-.03em;color:var(--ink);margin-bottom:20px}
+h2{font-family:'General Sans', sans-serif;font-size:clamp(36px,5vw,64px);font-weight:400;line-height:1.02;letter-spacing:-.03em;color:var(--ink);margin-bottom:20px}
 h2 em{font-style:normal;font-weight:600;color:var(--rust)}
 
 .media{border-radius:4px;background:var(--cream2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
@@ -84,7 +84,7 @@ h2 em{font-style:normal;font-weight:600;color:var(--rust)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);margin-bottom:72px}
 .stat{padding:36px 28px;border-right:1px solid var(--border)}
 .stat:last-child{border-right:none}
-.stat-n{font-family:'DM Serif Display', serif;font-size:64px;font-weight:400;line-height:1;color:var(--ink);margin-bottom:6px}
+.stat-n{font-family:'General Sans', sans-serif;font-size:64px;font-weight:400;line-height:1;color:var(--ink);margin-bottom:6px}
 .stat-d{font-size:12px;color:var(--ink3);line-height:1.5;font-weight:400}
 
 .split{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
@@ -97,14 +97,14 @@ h2 em{font-style:normal;font-weight:600;color:var(--rust)}
 .bc-accent.green{background:#000000}
 .bc-accent.gray{background:var(--ink3)}
 .bn{font-family:'Geist Mono', ui-monospace, monospace;font-size:11px;color:var(--ink4);margin-bottom:16px}
-.bt{font-family:'DM Serif Display', serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:8px}
+.bt{font-family:'General Sans', sans-serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:8px}
 .bd{font-size:13px;color:var(--ink3);line-height:1.65;font-weight:400}
 
 .scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:44px 0 48px}
 .sc{background:var(--cream);border:1px solid var(--border);padding:28px 24px;transition:border-color .25s}
 .sc:hover{border-color:var(--rust)}
-.sc-n{font-family:'DM Serif Display', serif;font-style:normal;font-size:48px;font-weight:400;color:var(--cream3);line-height:1;margin-bottom:14px}
-.sc-t{font-family:'DM Serif Display', serif;font-size:16px;font-weight:400;color:var(--ink);margin-bottom:8px}
+.sc-n{font-family:'General Sans', sans-serif;font-style:normal;font-size:48px;font-weight:400;color:var(--cream3);line-height:1;margin-bottom:14px}
+.sc-t{font-family:'General Sans', sans-serif;font-size:16px;font-weight:400;color:var(--ink);margin-bottom:8px}
 .sc-d{font-size:13px;color:var(--ink3);line-height:1.6;font-weight:400}
 
 .findings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:44px}
@@ -117,10 +117,10 @@ h2 em{font-style:normal;font-weight:600;color:var(--rust)}
 .fi-text{font-size:13px;color:var(--ink2);line-height:1.6;font-weight:400}
 
 .bq{padding:100px 48px;background:var(--ink);position:relative;overflow:hidden}
-.bq-watermark{position:absolute;bottom:-40px;right:-20px;font-family:'DM Serif Display', serif;font-size:clamp(100px,20vw,280px);font-weight:400;color:rgba(255,255,255,.03);line-height:1;pointer-events:none;white-space:nowrap;letter-spacing:-.04em}
+.bq-watermark{position:absolute;bottom:-40px;right:-20px;font-family:'General Sans', sans-serif;font-size:clamp(100px,20vw,280px);font-weight:400;color:rgba(255,255,255,.03);line-height:1;pointer-events:none;white-space:nowrap;letter-spacing:-.04em}
 .bq-inner{max-width:800px;position:relative;z-index:1}
 .bq-rule{width:48px;height:1px;background:var(--rust);margin-bottom:32px}
-.bq-q{font-family:'DM Serif Display', serif;font-size:clamp(22px,3.5vw,40px);font-weight:400;font-style:normal;color:rgba(240,236,227,.9);line-height:1.35;letter-spacing:-.02em;margin-bottom:28px}
+.bq-q{font-family:'General Sans', sans-serif;font-size:clamp(22px,3.5vw,40px);font-weight:400;font-style:normal;color:rgba(240,236,227,.9);line-height:1.35;letter-spacing:-.02em;margin-bottom:28px}
 .bq-src{font-family:'Geist Mono', ui-monospace, monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(240,236,227,.3)}
 
 .changes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:40px}
@@ -130,19 +130,19 @@ h2 em{font-style:normal;font-weight:600;color:var(--rust)}
 .cb.rm{background:var(--rust-light);color:var(--rust)}
 .cb.ad{background:#e8f3ee;color:#1a5c3a}
 .cb.im{background:#eaecf8;color:#2d3a9c}
-.ct{font-family:'DM Serif Display', serif;font-size:15px;font-weight:400;color:var(--ink);margin-bottom:6px}
+.ct{font-family:'General Sans', sans-serif;font-size:15px;font-weight:400;color:var(--ink);margin-bottom:6px}
 .cd{font-size:12px;color:var(--ink3);line-height:1.6;font-weight:400}
 
 .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:48px}
 .rc{background:var(--cream2);border:1px solid var(--border);padding:40px 32px}
 .rc-n{font-family:'Geist Mono', ui-monospace, monospace;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:16px}
-.rc-t{font-family:'DM Serif Display', serif;font-size:22px;font-weight:400;color:var(--ink);margin-bottom:12px}
+.rc-t{font-family:'General Sans', sans-serif;font-size:22px;font-weight:400;color:var(--ink);margin-bottom:12px}
 .rc-d{font-size:14px;color:var(--ink3);line-height:1.75;font-weight:400}
 
 .bg-alt{background:var(--cream2)}
 
 footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cream);display:flex;align-items:center;justify-content:space-between}
-.fl{font-family:'DM Serif Display', serif;font-size:24px;font-weight:400;font-style:normal;color:var(--ink3)}
+.fl{font-family:'General Sans', sans-serif;font-size:24px;font-weight:400;font-style:normal;color:var(--ink3)}
 .fr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .fnames{font-family:'Geist Mono', ui-monospace, monospace;font-size:10px;color:var(--ink4);letter-spacing:.06em}
 .flink{font-family:'Geist Mono', ui-monospace, monospace;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);text-decoration:none;transition:color .2s}
@@ -181,15 +181,15 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
   footer{flex-direction:column;gap:20px;align-items:flex-start}
 }
 
-  /* Closing block, same as Wroteback: DM Serif title, General Sans body, slate button */
+  /* Closing block, same as Wroteback: General Sans title, General Sans body, slate button */
   .case-close{max-width:880px;margin:56px 0 0;padding:0;border:none;box-sizing:border-box}
-  .case-close .case-close-title{font-family:"DM Serif Display",serif !important;font-size:28px !important;line-height:1.2 !important;letter-spacing:-.02em !important;font-weight:400 !important;color:#1a1a18 !important;margin:0 0 12px !important}
+  .case-close .case-close-title{font-family:"General Sans",sans-serif !important;font-size:28px !important;line-height:1.2 !important;letter-spacing:-.02em !important;font-weight:400 !important;color:#1a1a18 !important;margin:0 0 12px !important}
   .case-close .case-close-body{font-family:"General Sans",sans-serif !important;font-size:15px !important;line-height:1.5 !important;font-weight:400 !important;color:rgba(50,64,79,.8) !important;margin:0 !important}
   .case-close .case-close-cta{display:inline-flex;align-items:center;margin-top:20px;padding:12px 22px;border-radius:999px;background:#111110;color:#fff !important;font-family:"General Sans",sans-serif;font-size:15px;font-weight:500;line-height:1.2;text-decoration:none;transition:opacity .15s}
   .case-close .case-close-cta:hover{opacity:.88}
   #reflection > .case-close{max-width:880px;margin:56px 0 0 calc((100% - 1200px) / 2)}
 
-  /* ---- Match the Wroteback case study: 880px column, DM Serif headings, General Sans body ---- */
+  /* ---- Match the Wroteback case study: 880px column, General Sans headings, General Sans body ---- */
   section { padding-left: 60px !important; padding-right: 48px !important; }
   .inner { max-width: 880px !important; margin-left: 0 !important; margin-right: auto !important; }
   /* Reflection takeaways: a 2-column list of heading + body, no boxes */
@@ -231,7 +231,7 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
   .hero-desc { max-width: 880px; }
 
   h1, h2, h3, .hero-title .line1, .hero-title .line2, .hero-title .line3 {
-    font-family: "DM Serif Display", serif !important;
+    font-family: "General Sans", sans-serif !important;
     font-weight: 400 !important;
     letter-spacing: -0.02em !important;
   }
@@ -248,7 +248,7 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
     font-weight: 400 !important;
   }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=General+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/case-study-nav.css">
@@ -351,28 +351,28 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
   <div class="inner">
     <div class="s-eyebrow rv"><div class="s-eyebrow-line"></div><span class="s-eyebrow-text">Overview</span><span class="s-eyebrow-num">01</span></div>
     <div style="padding:60px 60px 0">
-      <h2 style="font-family:'DM Serif Display', serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:400;line-height:1.05;letter-spacing:-.03em;color:#1a1714;margin-bottom:20px">Notes that <em style="color:#c94a2a;font-style:normal;font-weight:600">teach you back</em></h2>
+      <h2 style="font-family:'General Sans', sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:400;line-height:1.05;letter-spacing:-.03em;color:#1a1714;margin-bottom:20px">Notes that <em style="color:#c94a2a;font-style:normal;font-weight:600">teach you back</em></h2>
       <p style="font-size:1rem;line-height:1.75;color:#6b6560;font-weight:400;margin-bottom:0;max-width:560px">Most digital note tools are just storage. Notelify is built on the idea that reviewing and refining notes <em>is</em> the studying, and AI should be woven throughout, not bolted on.</p>
     </div>
     <div style="padding:0 60px 80px">
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:3rem 0 0;border-radius:16px;overflow:hidden;background:#f5f5f0;">
         <div style="padding:2rem 1.5rem;border-right:1px solid rgba(0,0,0,0.08);">
-          <p style="font-size:3.5rem;font-weight:400;color:#111827;line-height:1;margin-bottom:0.75rem;font-family:'DM Serif Display', serif;">2</p>
+          <p style="font-size:3.5rem;font-weight:400;color:#111827;line-height:1;margin-bottom:0.75rem;font-family:'General Sans', sans-serif;">2</p>
           <p style="font-family:'Geist Mono', ui-monospace, monospace;font-size:0.8rem;font-weight:600;color:#111827;margin-bottom:0.35rem;text-transform:uppercase;letter-spacing:0.08em;">Modes</p>
           <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;">Note Mode for capturing. Overview Mode for active recall.</p>
         </div>
         <div style="padding:2rem 1.5rem;border-right:1px solid rgba(0,0,0,0.08);">
-          <p style="font-size:3.5rem;font-weight:400;color:#111827;line-height:1;margin-bottom:0.75rem;font-family:'DM Serif Display', serif;">5</p>
+          <p style="font-size:3.5rem;font-weight:400;color:#111827;line-height:1;margin-bottom:0.75rem;font-family:'General Sans', sans-serif;">5</p>
           <p style="font-family:'Geist Mono', ui-monospace, monospace;font-size:0.8rem;font-weight:600;color:#111827;margin-bottom:0.35rem;text-transform:uppercase;letter-spacing:0.08em;">Participants</p>
           <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;">Think-aloud user study across 3 realistic scenarios.</p>
         </div>
         <div style="padding:2rem 1.5rem;border-right:1px solid rgba(0,0,0,0.08);">
-          <p style="font-size:3.5rem;font-weight:400;color:#111827;line-height:1;margin-bottom:0.75rem;font-family:'DM Serif Display', serif;">3</p>
+          <p style="font-size:3.5rem;font-weight:400;color:#111827;line-height:1;margin-bottom:0.75rem;font-family:'General Sans', sans-serif;">3</p>
           <p style="font-family:'Geist Mono', ui-monospace, monospace;font-size:0.8rem;font-weight:400;color:#111827;margin-bottom:0.35rem;text-transform:uppercase;letter-spacing:0.08em;">AI Interactions</p>
           <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;">Explain, List Examples, Refine : triggered by text highlight.</p>
         </div>
         <div style="padding:2rem 1.5rem;">
-          <p style="font-size:3.5rem;font-weight:400;color:#111827;line-height:1;margin-bottom:0.75rem;font-family:'DM Serif Display', serif;">∞</p>
+          <p style="font-size:3.5rem;font-weight:400;color:#111827;line-height:1;margin-bottom:0.75rem;font-family:'General Sans', sans-serif;">∞</p>
           <p style="font-family:'Geist Mono', ui-monospace, monospace;font-size:0.8rem;font-weight:600;color:#111827;margin-bottom:0.35rem;text-transform:uppercase;letter-spacing:0.08em;">Adaptive</p>
           <p style="font-size:0.82rem;color:#6b7280;line-height:1.6;">Most-revisited sections surface first during study sessions.</p>
         </div>
@@ -426,17 +426,17 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
     <div style="margin-top:48px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden">
       <div style="background:var(--cream);padding:32px 28px">
         <p style="font-family:'Geist Mono', ui-monospace, monospace;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:12px">Round 1</p>
-        <p style="font-family:'DM Serif Display', serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:10px">I built what made sense to me.</p>
+        <p style="font-family:'General Sans', sans-serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:10px">I built what made sense to me.</p>
         <p style="font-size:13px;color:var(--ink3);line-height:1.7;font-weight:400">Two modes, AI on highlight, a Summarize button. It felt complete. I was proud of it. That's usually when you're <em style="color:#c94a2a;font-style:normal;font-weight:600">most wrong</em>.</p>
       </div>
       <div style="background:var(--cream);padding:32px 28px">
         <p style="font-family:'Geist Mono', ui-monospace, monospace;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:12px">Round 2</p>
-        <p style="font-family:'DM Serif Display', serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:10px">I watched five people use it in silence.</p>
+        <p style="font-family:'General Sans', sans-serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:10px">I watched five people use it in silence.</p>
         <p style="font-size:13px;color:var(--ink3);line-height:1.7;font-weight:400"><em style="color:#c94a2a;font-style:normal;font-weight:600">Nobody highlighted.</em> Nobody found Summarize useful. One person asked why the AI disappeared when they switched modes. <em style="color:#c94a2a;font-style:normal;font-weight:600">Every assumption</em> I'd made was visible, and most of them were wrong.</p>
       </div>
       <div style="background:var(--cream);padding:32px 28px">
         <p style="font-family:'Geist Mono', ui-monospace, monospace;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:12px">Round 3</p>
-        <p style="font-family:'DM Serif Display', serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:10px">I rebuilt <em style="color:#c94a2a;font-style:normal;font-weight:600">only what the research earned.</em></p>
+        <p style="font-family:'General Sans', sans-serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:10px">I rebuilt <em style="color:#c94a2a;font-style:normal;font-weight:600">only what the research earned.</em></p>
         <p style="font-size:13px;color:var(--ink3);line-height:1.7;font-weight:400">Summarize went. The AI stayed across both modes. Highlight cues got clearer. <em style="color:#c94a2a;font-style:normal;font-weight:600">Seven changes</em>, <em style="color:#c94a2a;font-style:normal;font-weight:600">each one traceable</em> to a specific moment in testing. That's what the features below are built from.</p>
       </div>
     </div>
@@ -455,7 +455,7 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
 
     <div style="margin-bottom:32px">
       <p style="font-family:'Geist Mono', ui-monospace, monospace;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:10px">What I tested</p>
-      <p style="font-family:'DM Serif Display', serif;font-size:clamp(24px,3vw,40px);font-weight:400;color:var(--ink);line-height:1.1">Five features.</p>
+      <p style="font-family:'General Sans', sans-serif;font-size:clamp(24px,3vw,40px);font-weight:400;color:var(--ink);line-height:1.1">Five features.</p>
     </div>
 
     <div style="margin-bottom:64px">
@@ -560,17 +560,17 @@ footer{padding:52px 48px;border-top:1px solid var(--border);background:var(--cre
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:2rem 0">
       <div style="background:var(--cream);padding:32px 28px">
         <p style="font-family:'Geist Mono', ui-monospace, monospace;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#000000;margin-bottom:16px">What worked</p>
-        <p style="font-family:'DM Serif Display', serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:10px">Explain Clearly landed.</p>
+        <p style="font-family:'General Sans', sans-serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:10px">Explain Clearly landed.</p>
         <p style="font-size:13px;color:var(--ink3);line-height:1.7;font-weight:400">Every participant used it. Getting a deeper explanation without leaving the note felt natural and useful. <em style="color:#000000;font-style:normal;font-weight:600">This was the one thing we got right from the start.</em></p>
       </div>
       <div style="background:var(--cream);padding:32px 28px">
         <p style="font-family:'Geist Mono', ui-monospace, monospace;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:16px">What didn't</p>
-        <p style="font-family:'DM Serif Display', serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:10px">Three things broke immediately.</p>
+        <p style="font-family:'General Sans', sans-serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:10px">Three things broke immediately.</p>
         <p style="font-size:13px;color:var(--ink3);line-height:1.7;font-weight:400"><em style="color:var(--rust);font-style:normal;font-weight:600">Nobody highlighted.</em> Summarize made notes longer. And having two AI elements side by side created confusion about which one to use and when.</p>
       </div>
       <div style="background:var(--cream);padding:32px 28px">
         <p style="font-family:'Geist Mono', ui-monospace, monospace;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#000000;margin-bottom:16px">The insight</p>
-        <p style="font-family:'DM Serif Display', serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:10px">AI should follow the student, not the mode.</p>
+        <p style="font-family:'General Sans', sans-serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:10px">AI should follow the student, not the mode.</p>
         <p style="font-size:13px;color:var(--ink3);line-height:1.7;font-weight:400">Participants wanted help <em style="color:#000000;font-style:normal;font-weight:600">while writing</em>, not just while studying. The tool had to be present throughout, not gated behind a mode switch.</p>
       </div>
     </div>

@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const CASE_STUDY_SRC = "/signalux-case-study.html?embed=1";
+const CASE_STUDY_SRC = "/signalux-case-study.html?embed=1&v=gsans";
 
 const NAV = [
   { id: "intro", label: "Introduction" },

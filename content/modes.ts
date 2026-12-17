@@ -15,7 +15,7 @@ export const ROLE_LABEL: Record<Role, string> = {
 
 /** Homepage hero headline in Human mode. */
 export const HUMAN_HEADLINE =
-  "Kanishka Balaji is a product designer with strengths in interaction design, validated through rigorous research.";
+  "Hi! I'm Kanishka, a product designer who researches and builds.";
 
 export type Greeting = { word: string; line: string; sub: string };
 
@@ -32,7 +32,7 @@ export const GREETING: Record<Role | "none", Greeting> = {
   recruiter: {
     word: "recruiter",
     line: "here’s the impact first.",
-    sub: "Product designer for AI products. 10M+ users at Telefónica, a startup shipped in 2 weeks, and open to full-time roles in New York.",
+    sub: "Product designer for AI products. Designed for 10M+ users at Telefónica, designed a startup that shipped in 2 weeks, am now open to full-time roles.",
   },
   designer: {
     word: "designer",

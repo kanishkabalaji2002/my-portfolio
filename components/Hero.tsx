@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { caseSerif } from "@/lib/fonts";
 import { HUMAN_HEADLINE } from "@/content/modes";
 import { useMode } from "@/components/ModeContext";
 import AiGreeting from "@/components/AiGreeting";
@@ -48,7 +47,7 @@ export default function Hero() {
   return (
     <section className="flex flex-col overflow-x-clip bg-white pb-0">
       {/* Centered hero video — sits just below the fixed nav */}
-      <div className="flex w-full justify-center px-4 pt-2 sm:px-6 sm:pt-3 md:px-8 md:pt-4 lg:px-12">
+      <div className="flex w-full justify-center px-4 pt-14 sm:px-6 sm:pt-16 md:px-8 md:pt-20 lg:px-12 lg:pt-24">
         <div className="w-full max-w-xl overflow-hidden bg-white">
           <video
             ref={videoRef}
@@ -67,41 +66,53 @@ export default function Hero() {
       </div>
 
       <div className="flex flex-col items-center justify-center px-4 pb-10 pt-3 sm:px-6 sm:pt-4 md:px-8 md:pb-12 md:pt-4 lg:px-12 lg:pb-14 lg:pt-5">
-        <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-0 text-center">
-          <div className="mb-5 flex flex-wrap items-center justify-center gap-2 sm:mb-6 sm:gap-3">
-            <span className="inline-flex cursor-default select-none items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-[11px] font-normal leading-tight text-gray-700 sm:px-4 sm:py-2 sm:text-sm">
-              MHCID @ UW &apos;26
-            </span>
-            <span className="inline-flex cursor-default select-none items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-[11px] font-normal leading-tight text-gray-700 sm:px-4 sm:py-2 sm:text-sm">
-              Open to full time roles
-            </span>
-          </div>
-
+        <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-0">
           {isAi ? (
             <AiGreeting />
           ) : (
-          <>
-          <blockquote className="m-0 mb-3 w-full border-0 p-0 text-center [direction:ltr] sm:mb-4">
-            <p className={`w-full text-center text-[clamp(1.05rem,3.8vw,1.7rem)] leading-snug tracking-[-0.01em] text-[#111110] [text-wrap:pretty] hyphens-none md:leading-[1.5] lg:leading-[1.55] ${caseSerif.className}`}>
+          <div
+            className="mx-auto w-full max-w-[34rem]"
+            style={{
+              fontFamily: "'General Sans', ui-sans-serif, sans-serif",
+              fontSize: 20,
+              fontWeight: 400,
+              lineHeight: 1.625,
+              letterSpacing: "-0.01em",
+              color: "#4b5563",
+              textAlign: "center",
+            }}
+          >
+            <p
+              style={{
+                margin: "0 0 1.25rem",
+                width: "100%",
+                textAlign: "center",
+                fontWeight: 600,
+                color: "#111827",
+              }}
+            >
               {HUMAN_HEADLINE}
             </p>
-          </blockquote>
-          <div className="[font-family:'General_Sans',ui-sans-serif,sans-serif] m-0 w-full space-y-3 text-center text-[17px] font-normal leading-relaxed tracking-[-0.01em] text-[#4b5563] [text-wrap:pretty] sm:text-[18px]">
-            <p className="m-0">
-              Designed at{" "}
+            <p style={{ margin: "0 0 0.5rem", width: "100%", textAlign: "center" }}>
+              I&apos;ve designed with{" "}
               <CompanyInlineLink
                 href="https://www.borngroup.com/about/tech-mahindra/"
                 name="BORN"
-              />{" "}
-              and{" "}
-              <CompanyInlineLink
-                href="https://www.humanfactors.com"
-                name="Human Factors International"
               />
-              , contributing to how teams define problems, shape interactions, and ship products across B2B, B2C, and AI-driven spaces.
+              ,{" "}
+              <span className="whitespace-nowrap">
+                <CompanyInlineLink
+                  href="https://www.humanfactors.com"
+                  name="Human Factors International"
+                />
+              </span>
+              , and SafeYelli, asking &ldquo;but why?&rdquo; until it clicks.
+            </p>
+            <p style={{ margin: 0, width: "100%", textAlign: "center" }}>
+              On weekdays I build my shower thoughts, and on weekends I eat my
+              way through New York.
             </p>
           </div>
-          </>
           )}
         </div>
       </div>

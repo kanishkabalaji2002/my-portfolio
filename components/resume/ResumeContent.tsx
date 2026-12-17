@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
-import { caseSerif, monoFont } from "@/lib/fonts";
+import { monoFont } from "@/lib/fonts";
 import { RESUME_PDF_URL } from "@/lib/resumeUrl";
 
 /** General Sans (loaded in app/layout.tsx), the body face used in the Wroteback case study */
@@ -34,7 +34,7 @@ const WORK = [
     name: "SafeYelli",
     role: "Product Design Lead",
     date: "2021 – 2023",
-    href: "https://safeyelli.in/",
+    // Site is down, so this row stays unlinked.
   },
 ] as const;
 
@@ -107,7 +107,7 @@ function ExternalLinkIcon() {
 function SectionHeading({ children }: { children: ReactNode }) {
   return (
     <h2
-      className={`${caseSerif.className} mb-4 text-[1.25rem] font-normal tracking-tight text-gray-950 sm:text-[1.4rem]`}
+      className="[font-family:'General_Sans',ui-sans-serif,sans-serif] mb-4 text-[1.25rem] font-normal tracking-tight text-gray-950 sm:text-[1.4rem]"
       style={{ letterSpacing: "-0.02em" }}
     >
       {children}
@@ -126,7 +126,7 @@ function ResumeRow({
   logo: string;
   alt: string;
   name: string;
-  href: string;
+  href?: string;
   detail: string;
   date: string;
 }) {
@@ -135,15 +135,21 @@ function ResumeRow({
       <div className="relative h-8 w-8 overflow-hidden rounded-md bg-gray-100">
         <Image src={logo} alt={alt} fill className="object-cover" sizes="32px" />
       </div>
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group flex min-w-0 items-center gap-1.5 text-left text-[15px] font-medium text-[#111] transition-colors hover:text-gray-600 [font-family:'General_Sans',ui-sans-serif,sans-serif]"
-      >
-        <span className="truncate">{name}</span>
-        <ExternalLinkIcon />
-      </a>
+      {href ? (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex min-w-0 items-center gap-1.5 text-left text-[15px] font-medium text-[#111] transition-colors hover:text-gray-600 [font-family:'General_Sans',ui-sans-serif,sans-serif]"
+        >
+          <span className="truncate">{name}</span>
+          <ExternalLinkIcon />
+        </a>
+      ) : (
+        <span className="min-w-0 truncate text-left text-[15px] font-medium text-[#111] [font-family:'General_Sans',ui-sans-serif,sans-serif]">
+          {name}
+        </span>
+      )}
       <p
         className="min-w-0 text-left text-[15px] text-[#8A8A8A] sm:whitespace-nowrap"
         style={{ fontFamily: monoFont.style.fontFamily }}
@@ -251,7 +257,7 @@ export function ResumeContent() {
                       logo={job.logo}
                       alt={`${job.name} logo`}
                       name={job.name}
-                      href={job.href}
+                      href={"href" in job ? job.href : undefined}
                       detail={job.role}
                       date={job.date}
                     />

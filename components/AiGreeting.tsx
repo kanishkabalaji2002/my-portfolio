@@ -1,6 +1,5 @@
 "use client";
 
-import { caseSerif } from "@/lib/fonts";
 import { GREETING } from "@/content/modes";
 import { useMode } from "@/components/ModeContext";
 import RoleMenu from "@/components/RoleMenu";
@@ -13,7 +12,7 @@ export default function AiGreeting() {
   return (
     <div className="flex w-full flex-col items-center text-center">
       <h1
-        className={`m-0 text-[30px] font-normal leading-[1.15] text-[#141414] md:text-[44px] ${caseSerif.className}`}
+        className="[font-family:'General_Sans',ui-sans-serif,sans-serif] m-0 text-[20px] font-semibold leading-snug text-[#111110] sm:text-[22px] md:text-[24px]"
       >
         <span className="block">
           Hi, <RoleMenu word={copy.word} />

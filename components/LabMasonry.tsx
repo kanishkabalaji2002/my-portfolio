@@ -125,7 +125,7 @@ const LAB_TILES: LabTile[] = [
   {
     id: "grab-a-seat",
     title: "Designing a board game",
-    category: "play",
+    category: "built",
     ratio: 767 / 1024,
     image: "/lab-grab-a-seat.jpg",
   },
@@ -135,6 +135,20 @@ const LAB_TILES: LabTile[] = [
     category: "built",
     ratio: 767 / 1024,
     image: "/lab-mud-house.jpg",
+  },
+  {
+    id: "honey-b-process-reel",
+    title: "Honey B · Process reel",
+    category: "built",
+    ratio: 1920 / 1080,
+    video: "/lab-honey-b-process-reel.mp4",
+  },
+  {
+    id: "christmas-tree",
+    title: "Christmas tree",
+    category: "built",
+    ratio: 1920 / 1080,
+    video: "/lab-christmas-tree.mp4",
   },
   {
     id: "acm-digital-library",
@@ -516,6 +530,30 @@ export default function LabMasonry() {
       columns[1] = columns[1].filter((item) => item.number !== 18);
       columns[2].push(seventeen);
       columns[3].push(eighteen);
+    }
+  }
+
+  // Keep Christmas tree directly under Designing a board game.
+  {
+    const boardCol = columns.findIndex((col) =>
+      col.some((item) => item.tile.id === "grab-a-seat"),
+    );
+    const treeCol = columns.findIndex((col) =>
+      col.some((item) => item.tile.id === "christmas-tree"),
+    );
+    if (boardCol >= 0 && treeCol >= 0) {
+      const tree = columns[treeCol].find(
+        (item) => item.tile.id === "christmas-tree",
+      );
+      if (tree) {
+        columns[treeCol] = columns[treeCol].filter(
+          (item) => item.tile.id !== "christmas-tree",
+        );
+        const boardIdx = columns[boardCol].findIndex(
+          (item) => item.tile.id === "grab-a-seat",
+        );
+        columns[boardCol].splice(boardIdx + 1, 0, tree);
+      }
     }
   }
 

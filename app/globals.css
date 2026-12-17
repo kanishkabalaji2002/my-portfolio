@@ -220,6 +220,33 @@ iframe:focus-visible {
   box-shadow: none !important;
 }
 
+/* Homepage hero copy: one centered column, same start + same width for every paragraph */
+.hero-intro {
+  width: min(100%, 26rem);
+  margin-inline: auto;
+  font-family: "General Sans", ui-sans-serif, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.625;
+  letter-spacing: -0.01em;
+  color: #4b5563;
+  text-align: left;
+}
+.hero-intro p {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.hero-intro p + p {
+  margin-top: 0.5rem;
+}
+.hero-intro p:first-child {
+  margin-bottom: 1.25rem;
+}
+
 /* Hero intro video: no frame / chrome; darken blends YUV off-whites into the page */
 .hero-top-video {
   border: none !important;

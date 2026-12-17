@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { caseSerif } from "@/lib/fonts";
 import "./about-cursor-hero.css";
 
 /** General Sans (loaded in app/layout.tsx), the body face used across the case studies */
@@ -728,17 +727,9 @@ export function CursorHero() {
         }`}
       >
         <p
-          className={`mb-4 text-[#111] sm:mb-5 ${caseSerif.className}`}
-          style={{
-            fontSize: phoneLayout
-              ? "clamp(22px, 7vw, 30px)"
-              : "clamp(22px, 2.8vw, 36px)",
-            fontWeight: 400,
-            lineHeight: 1.08,
-            letterSpacing: "-0.03em",
-          }}
+          className="[font-family:'General_Sans',ui-sans-serif,sans-serif] mb-4 text-[20px] font-semibold leading-snug tracking-[-0.01em] text-[#111] sm:mb-5 sm:text-[22px] md:text-[24px]"
         >
-          designer. researcher. slightly obsessed with food.
+          Designer. Researcher. Slightly obsessed with food.
         </p>
         <p
           className="font-normal text-[#666]"

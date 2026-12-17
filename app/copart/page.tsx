@@ -4,7 +4,7 @@ export default function CopartPage() {
   return (
     <SiteNavIframeShell
       title=""
-      src="/copart-case-study.html?v=wroteback-type"
+      src="/copart-case-study.html?v=gsans"
       aria-label="Copart CashForCars case study"
     />
   );

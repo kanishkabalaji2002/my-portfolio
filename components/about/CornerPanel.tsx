@@ -1,7 +1,5 @@
 import { AboutIpod } from "@/components/about/AboutIpod";
 import { AboutPhotobooth } from "@/components/about/AboutPhotobooth";
-import { caseSerif } from "@/lib/fonts";
-
 /** General Sans (loaded in app/layout.tsx), the body face used across the case studies */
 const labSans = "[font-family:'General_Sans',ui-sans-serif,sans-serif]";
 
@@ -10,7 +8,7 @@ export function CornerPanel() {
   return (
     <div className="flex w-full flex-col items-center text-center">
       <h2
-        className={`${caseSerif.className} mb-2 leading-[1.08] tracking-[-0.03em] text-gray-900`}
+        className={`${labSans} mb-2 leading-[1.08] tracking-[-0.03em] text-gray-900`}
         style={{ fontSize: "clamp(22px, 2.8vw, 36px)", fontWeight: 400 }}
       >
         my little corner.
