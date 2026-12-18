@@ -15,7 +15,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Kanishka Balaji: Product Designer",
   description:
-    "Portfolio of Kanishka Balaji, a Product Designer pursuing a Masters in Human Computer Interaction at the University of Washington.",
+    "Portfolio of Kanishka Balaji, an early-career Product Designer who designs and builds AI products, and a University of Washington HCI + Design graduate.",
 };
 
 export default function RootLayout({
